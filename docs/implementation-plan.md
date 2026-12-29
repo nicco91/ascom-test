@@ -229,3 +229,5 @@ Local verification passed frozen installation, lint, formatting, types, 63 Vites
 ## PR #10 configuration and client review
 
 Inject DigistatConfig at the composition root and move browser HTTP validation into a dedicated client. The adapter owns credential requirements and authentication. The application checks both environment values before creating the repository.
+
+The patients client now owns HTTP status handling, no-store requests and validation of BFF responses. The hook forwards cancellation and applies cache and retry policy.
