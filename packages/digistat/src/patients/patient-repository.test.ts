@@ -1,23 +1,20 @@
 // @vitest-environment node
 import { afterEach, expect, test, vi } from "vitest";
-import { readPatients } from "./read-patients";
+import { createPatientRepository, DigistatReadError } from "../index";
 
 afterEach(() => {
-  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
 test("requests only the fixed list URL using server credentials", async () => {
-  vi.stubEnv("PATIENT_API_USERNAME", "synthetic");
-  vi.stubEnv("PATIENT_API_PASSWORD", "test");
   const upstream = vi.fn<typeof fetch>(async () =>
     Response.json([{ id: 1, parameters: null }]),
   );
   vi.stubGlobal("fetch", upstream);
-  expect(await readPatients(new AbortController().signal)).toEqual({
-    status: 200,
-    patients: [{ id: 1, parameters: null }],
-  });
+  const repository = createPatientRepository("synthetic", "test");
+  expect(await repository.getPatients(new AbortController().signal)).toEqual([
+    { id: 1, parameters: null },
+  ]);
   const request = upstream.mock.calls[0]?.[0];
   if (!(request instanceof Request)) throw new Error("Missing request");
   expect(request.url).toBe(
@@ -30,3 +27,12 @@ test("requests only the fixed list URL using server credentials", async () => {
   expect(request.redirect).toBe("error");
   expect(request.cache).toBe("no-store");
 });
+test.each([Response.json([{}]), new Response("private", { status: 403 })])(
+  "sanitizes invalid and unsuccessful responses",
+  async (response) => {
+    vi.stubGlobal("fetch", async () => response);
+    await expect(
+      createPatientRepository("test", "synthetic").getPatients(),
+    ).rejects.toEqual(new DigistatReadError());
+  },
+);

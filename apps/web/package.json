@@ -4,7 +4,6 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
-    "generate:api": "openapi-typescript https://mobile.digistat.it/CandidateApi/swagger/v1/swagger.json -o shared/api/openapi.generated.ts",
     "build": "next build",
     "typecheck": "next typegen && tsc",
     "start": "next start --hostname 127.0.0.1 --port 4173"
@@ -14,19 +13,18 @@
     "@ascom/ui": "workspace:*",
     "@tanstack/react-query": "^5.109.0",
     "next": "^16.5.3",
-    "openapi-fetch": "^0.17.0",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "@ascom/digistat": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "catalog:",
     "@testing-library/react": "catalog:",
-    "@types/node": "^26.0.0",
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "msw": "^2.15.0",
-    "openapi-typescript": "^7.13.0",
     "postcss": "^8.5.35",
     "typescript": "catalog:",
     "vitest": "catalog:"

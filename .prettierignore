@@ -2,4 +2,4 @@
 .codex/
 .husky/_/
 pnpm-lock.yaml
-apps/web/shared/api/openapi.generated.ts
+packages/digistat/src/generated/openapi.generated.ts

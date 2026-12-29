@@ -50,4 +50,4 @@ Keep stories in `apps/showcase/src/stories/<level>` and match the Storybook titl
 
 ## API types
 
-Run `pnpm --filter @ascom/web generate:api` with network access to regenerate the client types from the public Swagger document. Review and commit the generated diff. Never edit the generated file manually.
+Run `pnpm --filter @ascom/digistat generate:api` with network access to regenerate the client types from the public Swagger document. Review and commit the generated diff. Never edit the generated file manually.

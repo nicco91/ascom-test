@@ -190,3 +190,5 @@ Verified credential-free development returns 503 for GET /api/patients. The brow
 6. Verify boundaries, coverage, builds and documentation.
 
 Domain models and the repository contract now compile independently. Keep nullable parameter lists intact in the domain and normalize them for display in the web feature.
+
+The Digistat adapter implements the domain contract and owns OpenAPI generation. Its browser export is disabled. Credentials are supplied by the application.
