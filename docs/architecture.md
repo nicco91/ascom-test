@@ -51,3 +51,7 @@ Button uses the [shadcn New York registry source](https://ui.shadcn.com/r/styles
 Local differences require review on registry updates. Native buttons default to type="button" to prevent unintended submissions. The focus ring uses solid colors and an offset for contrast on white. Tailwind dark variants require an explicit class so system preferences cannot activate individual dark styles in the light theme.
 
 Group stories by Atomic Design level (Atoms, Molecules, Organisms, Templates, Pages). Matching folders and titles make examples easy to locate while keeping the UI package independent of the taxonomy. Add levels as examples appear. Colors and Button are the first atoms.
+
+## Shared UI delivery
+
+Build the known display, form and feedback components before API integration so reviewers can assess accessibility and interaction in Storybook independently. Adding each primitive with its first consumer would reduce upfront work. Accept possible adjustments during integration and limit each feature to components with a known use case.

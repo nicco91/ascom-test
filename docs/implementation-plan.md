@@ -8,7 +8,10 @@
 | --------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | workspace             | pnpm workspace, catalog, shared strict TS settings, Vite app and UI package boundary                         | Clean frozen install, type check, build and a tested app shell                                                        |
 | quality-checks        | ESLint, Prettier, Husky, lint-staged, commitlint, coverage thresholds, Cypress smoke test and GitHub Actions | Standard Linux PR checks run without credentials. Verify failures block merge once checks are registered              |
-| ui-foundation         | Tailwind theme, shadcn workspace setup, Lucide, Storybook and first reusable button                          | Component tests, keyboard behavior and Storybook build. Add later primitives with their first consumer                |
+| ui-foundation         | Tailwind theme, shadcn workspace setup, Lucide, Storybook and first reusable button                          | Component tests, keyboard behavior and Storybook build.                                                               |
+| ui-data-display       | Table, Badge, Skeleton and Separator                                                                         | Semantic tables, readable status labels, accessible loading examples and separator semantics                          |
+| ui-forms              | Input, Label, Select and Field                                                                               | Associated labels, keyboard selection, disabled states and accessible error descriptions                              |
+| ui-feedback           | Dialog, Alert Dialog, Alert, Spinner and Sonner                                                              | Focus containment and return, keyboard dismissal, confirmation and announced feedback                                 |
 | patient-api           | Local proxy, generated types, typed client, runtime validation and query for the list                        | Synthetic MSW tests for valid, nullable, empty, malformed and failed responses. Check secrets stay outside the bundle |
 | patient-list          | Responsive patient grid, readable dates, parameter counts and accessible alarms                              | Test loading, error, empty and populated states, including zero and multiple alarms                                   |
 | patient-grid-controls | Client-side filtering and sorting via TanStack Table                                                         | Cypress verifies combined controls, clearing filters, no matches, chronological dates and numeric counts              |
@@ -76,3 +79,18 @@ Moved showcase stories to `src/stories/atoms` and grouped Button and Colors unde
 Replaced the handwritten Button with shadcn New York registry source. The showcase covers six variants and eight sizes. Retained safe form defaults and high-contrast keyboard focus.
 
 Split Button examples into separate Sizes and Icons stories under Atoms/Button.
+
+## UI foundation completion and approved sequence revision
+
+[PR #5](https://github.com/nicco91/ascom-test/pull/5) merged into develop at `953050a`. Complete the three shared UI features before patient-api. Confirm component scope and any additional dependencies in each breakdown. Keep patient-specific composition, grid behavior and form validation in apps/web.
+
+## UI data display breakdown approved
+
+Build reusable display components in packages/ui and document them with synthetic examples in apps/showcase. Each task includes public exports, colocated tests and stories.
+
+1. Table (Molecules) – verify captions, column headers, empty content and narrow viewport scrolling.
+2. Badge (Atoms) – verify readable text and icon examples that convey meaning without relying on color.
+3. Skeleton (Atoms) – demonstrate loading with a single accessible status and decorative placeholders.
+4. Separator (Atoms) – cover horizontal, vertical, decorative and semantic use.
+
+Run focused tests per component, inspect Storybook at desktop and mobile widths, then run all workspace checks and both builds before opening the PR.
