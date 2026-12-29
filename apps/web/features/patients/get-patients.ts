@@ -1,4 +1,5 @@
-import { parsePatients } from "./patients";
+import { validatePatients } from "@ascom/domain";
+import { toPatientView } from "./patient-view";
 
 export async function getPatients(signal?: AbortSignal) {
   const response = await fetch(
@@ -7,5 +8,5 @@ export async function getPatients(signal?: AbortSignal) {
   );
   if (!response.ok)
     throw new Error(`Unable to load patients (HTTP ${response.status}).`);
-  return parsePatients(await response.json());
+  return validatePatients(await response.json()).map(toPatientView);
 }

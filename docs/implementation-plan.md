@@ -196,3 +196,5 @@ The Digistat adapter implements the domain contract and owns OpenAPI generation.
 A shared request guard compares the URL, Host and optional browser origin and fetch metadata. An explicit APP_ORIGIN pins the scheme, host and port. Invalid configuration is rejected.
 
 Cypress caught Next.js normalizing 127.0.0.1 to localhost on the request URL. Restore the loopback IP only when the Host header matches, keeping the port check. Covered with a regression test and four passing production Cypress cases.
+
+The Route Handler composes the repository and maps errors to private HTTP responses. The browser validates the REST payload before converting each domain patient into its display model.

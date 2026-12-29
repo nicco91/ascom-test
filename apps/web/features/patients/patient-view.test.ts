@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { parsePatients } from "./patients";
+import { toPatientView } from "./patient-view";
 
 test("keeps the original nullable record and calendar timestamp", () => {
   const record = {
@@ -9,7 +9,9 @@ test("keeps the original nullable record and calendar timestamp", () => {
     birthDate: "2001-02-03T00:00:00",
     parameters: null,
   };
-  expect(parsePatients([record])).toEqual([
-    { ...record, parameters: [], original: record },
-  ]);
+  expect(toPatientView(record)).toEqual({
+    ...record,
+    parameters: [],
+    original: record,
+  });
 });

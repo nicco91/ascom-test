@@ -1,3 +1,5 @@
+import { apiError } from "./api-response";
+
 function trustedOrigin(url: URL) {
   const configured = process.env.APP_ORIGIN;
   if (!configured) {
@@ -35,9 +37,6 @@ export function validateRequestOrigin(request: Request) {
     (origin !== null && origin !== url.origin) ||
     (site !== null && site !== "same-origin")
   ) {
-    return new Response(null, {
-      status: 403,
-      headers: { "Cache-Control": "private, no-store" },
-    });
+    return apiError(403);
   }
 }
