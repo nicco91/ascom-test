@@ -12,3 +12,4 @@ export * from "./components/field/field";
 export * from "./components/spinner/spinner";
 export * from "./components/alert/alert";
 export * from "./components/dialog/dialog";
+export * from "./components/alert-dialog/alert-dialog";
