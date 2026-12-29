@@ -27,3 +27,7 @@ The shell requires no credentials. Patient data, the API proxy, Storybook and Cy
 ## Optional agent setup
 
 The repository includes three optional skills and a Codex MCP configuration. See [Agent setup](docs/agent-setup.md) for sources, prerequisites and review guidance.
+
+## Code quality
+
+Run `pnpm lint` and `pnpm format:check` from the root. Use `pnpm format` to apply formatting.

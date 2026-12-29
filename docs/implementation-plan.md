@@ -4,16 +4,16 @@
 
 ## Approved sequence
 
-| Branch suffix | Deliverable | Acceptance evidence |
-| --- | --- | --- |
-| workspace | pnpm workspace, catalog, shared strict TS settings, Vite app and UI package boundary | Clean frozen install, type check, build and a tested app shell |
-| quality-checks | ESLint, Prettier, Husky, lint-staged, commitlint, coverage thresholds, Cypress smoke test and GitHub Actions | Standard Linux PR checks run without credentials. Verify failures block merge once checks are registered |
-| ui-foundation | Tailwind theme, shadcn workspace setup, Lucide, Storybook and first reusable button | Component tests, keyboard behavior and Storybook build. Add later primitives with their first consumer |
-| patient-api | Local proxy, generated types, typed client, runtime validation and query for the list | Synthetic MSW tests for valid, nullable, empty, malformed and failed responses. Check secrets stay outside the bundle |
-| patient-list | Responsive patient grid, readable dates, parameter counts and accessible alarms | Test loading, error, empty and populated states, including zero and multiple alarms |
-| patient-grid-controls | Client-side filtering and sorting via TanStack Table | Cypress verifies combined controls, clearing filters, no matches, chronological dates and numeric counts |
-| patient-details | Keyboard-accessible dialog with immediately editable fields and read-only parameter table | Row activation, focus restoration, missing parameters and alarm cues work with synthetic records |
-| patient-edit | Persist form changes, handle feedback and refresh | Intercept POST, verify unchanged fields and test cancel, duplicate submission, failure, retry and refreshed data |
+| Branch suffix         | Deliverable                                                                                                  | Acceptance evidence                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| workspace             | pnpm workspace, catalog, shared strict TS settings, Vite app and UI package boundary                         | Clean frozen install, type check, build and a tested app shell                                                        |
+| quality-checks        | ESLint, Prettier, Husky, lint-staged, commitlint, coverage thresholds, Cypress smoke test and GitHub Actions | Standard Linux PR checks run without credentials. Verify failures block merge once checks are registered              |
+| ui-foundation         | Tailwind theme, shadcn workspace setup, Lucide, Storybook and first reusable button                          | Component tests, keyboard behavior and Storybook build. Add later primitives with their first consumer                |
+| patient-api           | Local proxy, generated types, typed client, runtime validation and query for the list                        | Synthetic MSW tests for valid, nullable, empty, malformed and failed responses. Check secrets stay outside the bundle |
+| patient-list          | Responsive patient grid, readable dates, parameter counts and accessible alarms                              | Test loading, error, empty and populated states, including zero and multiple alarms                                   |
+| patient-grid-controls | Client-side filtering and sorting via TanStack Table                                                         | Cypress verifies combined controls, clearing filters, no matches, chronological dates and numeric counts              |
+| patient-details       | Keyboard-accessible dialog with immediately editable fields and read-only parameter table                    | Row activation, focus restoration, missing parameters and alarm cues work with synthetic records                      |
+| patient-edit          | Persist form changes, handle feedback and refresh                                                            | Intercept POST, verify unchanged fields and test cancel, duplicate submission, failure, retry and refreshed data      |
 
 Add colocated component tests, UI stories and documentation alongside each change. Run the entire available suite on every PR, including new checks as they land. Record verification, PR links and merge status here. Keep live writes out of automated tests.
 
@@ -36,4 +36,12 @@ Before installation, list any additional direct tooling dependencies for approva
 
 ## Workspace verification
 
-Verified a clean frozen install with Node.js 26.15.1 and pnpm 12.30.1, UI entry point resolution from the web app, strict type checking, one passing component test, browser startup on loopback and the production build. Review and merge are pending. Quality checks and CI follow in the next feature.
+Verified a clean frozen install with Node.js 26.15.1 and pnpm 12.30.1, UI entry point resolution from the web app, strict type checking, one passing component test, browser startup on loopback and the production build. Merged in [PR #3](https://github.com/nicco91/ascom-test/pull/3) at `06f10ca`.
+
+## Quality checks breakdown approved
+
+1. Configure workspace ESLint and standalone Prettier.
+2. Check staged files and Conventional Commits through Husky.
+3. Enforce coverage across production sources.
+4. Run an independent Cypress smoke test.
+5. Check PRs on Linux and require the registered check on both target branches.
