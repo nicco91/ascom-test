@@ -9,3 +9,4 @@ export * from "./components/input/input";
 export * from "./components/label/label";
 export * from "./components/select/select";
 export * from "./components/field/field";
+export * from "./components/spinner/spinner";

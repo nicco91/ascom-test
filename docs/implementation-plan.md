@@ -115,3 +115,13 @@ Showcase review renamed the populated table story to Default. Empty keeps its ac
 4. Field with descriptions, errors, horizontal layout and grouped controls.
 
 Added 15 stories across Atoms and Molecules. Verified label focus, keyboard selection, disabled option skipping and Escape focus restoration in the browser. At 320 px the horizontal field, grouped fields and invalid Input, Select and Field examples fit without page overflow. The keyboard unit test stubs only the missing jsdom scrollIntoView method.
+
+## UI feedback breakdown approved
+
+[PR #7](https://github.com/nicco91/ascom-test/pull/7) merged at `6204187`. Add official shadcn primitives with tests and stories in five commits.
+
+1. Spinner with accessible loading text and a busy button example.
+2. Alert with default and destructive feedback.
+3. Dialog with form and scrollable examples.
+4. Alert Dialog with explicit confirmation and cancellation.
+5. Sonner with five notification examples and the approved sonner dependency.
