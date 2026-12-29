@@ -13,7 +13,7 @@ Update README.md in the same task whenever prerequisites, setup, configuration, 
 ## Architecture and dependencies
 
 - Use a pnpm workspace, one committed lockfile, workspace: references for internal packages and the pnpm catalog in pnpm-workspace.yaml for shared dependency versions. Use pnpm for all package operations.
-- Build the TypeScript React app in apps/web with Next.js. Keep Route Handlers thin and authenticated data access in feature server modules. Organize by feature under src/features. Keep app setup in src/app and genuinely shared application code in src/shared.
+- Build the TypeScript React app in apps/web with Next.js. Keep Route Handlers thin and authenticated data access in feature server modules. Organize by feature under features. Keep app setup in app and genuinely shared application code in shared.
 - Keep reusable components, styles, tokens and generic hooks in packages/ui. The UI package must be independent of the app, patient domain and API. Compose its public exports in the app. Keep patient tables, edit dialogs and alarm logic in the patients feature.
 - Use Tailwind CSS and shadcn/ui wherever possible. Prefer existing components, utilities and semantic tokens. When a shadcn/ui component is available, start from its official registry source using the CLI and document any necessary adaptations. Justify any necessary custom CSS or custom primitives. Use lucide-react for icons. Provide at least one Storybook story per UI component and cover meaningful states.
 - Use TanStack Table for grid behavior, TanStack Query for server state, React Hook Form and Zod for forms and validation.

@@ -31,7 +31,7 @@ export default defineConfig(
     extends: [refresh.configs.vite],
   },
   {
-    files: ["apps/web/src/**/*.{ts,tsx}"],
+    files: ["apps/web/{app,features,shared}/**/*.{ts,tsx}"],
     plugins: { "@next/next": nextPlugin },
     settings: { next: { rootDir: "apps/web/" } },
     rules: nextPlugin.configs["core-web-vitals"].rules,

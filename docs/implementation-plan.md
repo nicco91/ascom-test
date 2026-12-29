@@ -179,3 +179,12 @@ The GET /api/patients Route Handler now owns upstream access. Synthetic MSW test
 Run Cypress against next start on loopback. Check that the actual server rejects unexpected query parameters and unsupported methods before upstream access. Exclude duplicate development route declarations when running production type generation.
 
 Verified credential-free development returns 503 for GET /api/patients. The browser assets excluded synthetic build credentials and the upstream host. Production Cypress passed all four cases.
+
+## PR #10 review breakdown approved
+
+1. Move app, features and shared to the web root and align tooling.
+2. Extract independent patient models, validation and repository contract.
+3. Isolate Digistat transport, generated types and mapping.
+4. Share trusted origin checks for HTTP and HTTPS.
+5. Compose the repository in a thin Route Handler and align browser reads.
+6. Verify boundaries, coverage, builds and documentation.

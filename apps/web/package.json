@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
-    "generate:api": "openapi-typescript https://mobile.digistat.it/CandidateApi/swagger/v1/swagger.json -o src/shared/api/openapi.generated.ts",
+    "generate:api": "openapi-typescript https://mobile.digistat.it/CandidateApi/swagger/v1/swagger.json -o shared/api/openapi.generated.ts",
     "build": "next build",
     "typecheck": "next typegen && tsc",
     "start": "next start --hostname 127.0.0.1 --port 4173"
