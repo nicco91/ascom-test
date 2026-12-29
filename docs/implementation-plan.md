@@ -66,3 +66,5 @@ Quality checks merged in PR #4 at `f0cea97`.
 Implemented the shared theme, workspace aliases, Storybook and Button. Verified Enter and Space increment the keyboard story counter and Tab skips the disabled control with a visible focus outline.
 
 Frozen install, lint, formatting, types, seven Vitest tests, coverage gates, Storybook build, production build and Cypress smoke passed locally. The six theme text pairs have contrast ratios of at least 6.47:1.
+
+[PR #5](https://github.com/nicco91/ascom-test/pull/5) review moved Storybook and all stories into apps/showcase. The UI package has no Storybook dependency.

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Plus, Search } from "lucide-react";
 import { useState } from "react";
-import { Button } from "../index";
+import { Button } from "@ascom/ui";
 
 export default {
   title: "Components/Button",

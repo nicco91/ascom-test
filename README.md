@@ -42,4 +42,6 @@ PRs to `develop` and `main` run **Workspace quality** on Linux. It checks commit
 
 ## Component development
 
-Run `pnpm storybook` and open http://127.0.0.1:6006 to inspect the shared theme and stories. Run `pnpm build-storybook` to generate the static site in `packages/ui/dist/storybook`.
+Run `pnpm storybook` and open http://127.0.0.1:6006 to inspect the shared theme and stories. Run `pnpm build-storybook` to generate the static site in `apps/showcase/dist/storybook`.
+
+Keep all stories in `apps/showcase/src`. Import shared components from `@ascom/ui` and load the public stylesheet in the Storybook preview.

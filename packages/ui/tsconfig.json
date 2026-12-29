@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["src", ".storybook"],
+  "include": ["src"],
   "compilerOptions": {
     "paths": {
       "@ascom/ui/*": ["./src/*"]
