@@ -46,8 +46,22 @@ The shadcn manifests route shared components into packages/ui. Use cn to merge c
 
 Storybook and all stories live in apps/showcase. The showcase consumes the public UI exports and stylesheet through a workspace dependency. Colocation would simplify discovery but require Storybook types in the UI package. Keep stories in sync with component changes in the same PR. It builds independently in CI to catch broken stories without bundling the explorer into the app. The workspace uses the platform binary for esbuild with its installation script disabled.
 
-Button uses the [shadcn New York registry source](https://ui.shadcn.com/r/styles/new-york-v4/button.json) from `pnpm dlx shadcn@latest add button --view` in packages/ui. Import Slot from the existing Radix package and cn from the local utility. Keep buttonVariants in a sibling module for React Fast Refresh and export both through the package entry point.
+Button uses the [shadcn New York registry source](https://ui.shadcn.com/r/styles/new-york-v4/button.json) from `pnpm dlx shadcn@latest add button --view` in packages/ui. Import Slot from radix-ui and cn from the local utility. Keep buttonVariants in a sibling module for React Fast Refresh and export both through the package entry point.
 
 Local differences require review on registry updates. Native buttons default to type="button" to prevent unintended submissions. The focus ring uses solid colors and an offset for contrast on white. Tailwind dark variants require an explicit class so system preferences cannot activate individual dark styles in the light theme.
 
 Group stories by Atomic Design level (Atoms, Molecules, Organisms, Templates, Pages). Matching folders and titles make examples easy to locate while keeping the UI package independent of the taxonomy. Add levels as examples appear. Colors and Button are the first atoms.
+
+## Shared UI delivery
+
+Build the known display, form and feedback components before API integration so reviewers can assess accessibility and interaction in Storybook independently. Adding each primitive with its first consumer would reduce upfront work. Accept possible adjustments during integration and limit each feature to components with a known use case.
+
+## Shared display components
+
+Keep the shadcn Table semantic and independent of grid state. Its scroll container accepts keyboard focus with a visible inset outline so narrow tables remain usable across browsers. This adds a tab stop even when all columns fit. Pass aria-labelledby referencing the caption to name the group.
+
+Use the umbrella radix-ui dependency for shared primitives to match the registry imports and avoid separate direct packages. This increases the install footprint. Badge shares the Button focus treatment and separates its variant helper for Fast Refresh.
+
+The display primitives use New York registry output from the shadcn CLI. Skeleton hides decorative content and limits animation to motion-safe contexts. Separator uses Radix semantics directly. The Vite SPA needs no React Server Component directive.
+
+Use the official shadcn New York Neutral light theme as the interim baseline in both consumers. The global border rule maps uncolored borders to the border token. Otherwise Tailwind uses currentColor and makes table dividers as dark as text. Defer custom branding until theme review.

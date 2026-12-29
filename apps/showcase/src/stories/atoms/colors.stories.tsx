@@ -10,7 +10,7 @@ export const SemanticColors: StoryObj = {
         Secondary: "bg-secondary text-secondary-foreground",
         Accent: "bg-accent text-accent-foreground",
         Muted: "bg-muted text-muted-foreground",
-        Destructive: "bg-destructive text-destructive-foreground",
+        Destructive: "bg-destructive text-white",
         Background: "bg-background text-foreground",
       }).map(([name, classes]) => (
         <li key={name} className={`rounded-lg p-5 font-medium ${classes}`}>

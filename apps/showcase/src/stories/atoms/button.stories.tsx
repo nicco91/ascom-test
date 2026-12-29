@@ -12,13 +12,13 @@ export default {
 export const Variants: StoryObj = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
-      <Button>Save</Button>
-      <Button variant="secondary">Cancel</Button>
-      <Button variant="outline">Export</Button>
-      <Button variant="ghost">More</Button>
-      <Button variant="destructive">Delete</Button>
+      <Button>Default</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="destructive">Destructive</Button>
       <Button variant="link" asChild>
-        <a href="#help">Help</a>
+        <a href="#help">Link</a>
       </Button>
     </div>
   ),
