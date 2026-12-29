@@ -34,6 +34,6 @@ Before installation, list any additional direct tooling dependencies for approva
 - Offer Male (M) and Female (F). Preserve null or unfamiliar codes when editing other fields.
 - Open the form directly without an Edit step. Keep parameters read-only. Confirm dismissal of unsaved changes.
 
-Workspace setup and frozen install verified with Node.js 26.15.1 and pnpm 12.30.1.
+## Workspace verification
 
-UI package resolution and strict type checking verified.
+Verified a clean frozen install with Node.js 26.15.1 and pnpm 12.30.1, UI entry point resolution from the web app, strict type checking, one passing component test, browser startup on loopback and the production build. Review and merge are pending. Quality checks and CI follow in the next feature.

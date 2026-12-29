@@ -8,9 +8,14 @@ Use Node.js 26.15.1 (see `.nvmrc`) and pnpm 12.30.1. From the repository root ru
 
 ## Local development and testing
 
-The planned React and TypeScript app runs locally through Vite. Its development proxy will read Basic Auth credentials from ignored local configuration. Never put credentials in browser variables or commit the original assignment.
+Run these commands from the workspace root.
 
-The UI package will provide Storybook examples. Vitest and Cypress will use synthetic data without credentials. Live read-only smoke tests will be optional. Verified prerequisites and commands will be added alongside the corresponding scripts.
+- `pnpm dev` starts the React shell on loopback. Open the URL printed by Vite.
+- `pnpm typecheck` checks the web and UI packages.
+- `pnpm test` runs Vitest once with jsdom.
+- `pnpm build` writes the production bundle to `apps/web/dist`.
+
+The shell requires no credentials. Patient data, the API proxy, Storybook and Cypress are planned for later features.
 
 ## Project guide
 
