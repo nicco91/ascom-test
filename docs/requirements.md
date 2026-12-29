@@ -46,3 +46,5 @@ Keep form controls independent of patient data and validation libraries. Support
 ## Shared feedback
 
 Provide named loading states, readable inline alerts and announced notifications. Modal dialogs must contain focus, support Escape and return focus to the trigger. Require explicit confirmation for destructive actions.
+
+Only GET /Patient/GetList is needed for the initial read integration. Defer authenticated writes to patient editing.

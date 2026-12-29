@@ -127,3 +127,15 @@ Added 15 stories across Atoms and Molecules. Verified label focus, keyboard sele
 5. Sonner with five notification examples and the approved sonner dependency.
 
 Verified focus cycling with Tab and Shift+Tab, Escape restoration, initial Cancel focus for destructive confirmation and a visible dismissible toast. The scrollable dialog fits a 320 × 480 viewport. Restarted the local showcase and matched all 44 stories to the static build, including 15 new feedback stories.
+
+## Patient API breakdown approved
+
+[PR #8](https://github.com/nicco91/ascom-test/pull/8) merged at `affeeb6`.
+
+1. Verify Swagger and generate TypeScript types.
+2. Restrict the authenticated local proxy to GetList.
+3. Add a typed HTTP client.
+4. Validate and map patient data.
+5. Provide the patient list query and synthetic MSW integration tests.
+
+Verified v1 declares GET for GetList without a response schema.

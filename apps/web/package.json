@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "generate:api": "openapi-typescript https://mobile.digistat.it/CandidateApi/swagger/v1/swagger.json -o src/shared/api/openapi.generated.ts",
     "build": "vite build",
     "typecheck": "tsc"
   },
@@ -20,6 +21,7 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "^6.0.0",
+    "openapi-typescript": "^7.13.0",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"
