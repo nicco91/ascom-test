@@ -25,3 +25,7 @@ Use the list record for details because the observed response includes parameter
 ## Patient grid
 
 Use a responsive semantic table with TanStack Table and shadcn/ui. Aligned columns support comparison and sorting across patients. The assignment also calls the read-only parameter list a grid. Cards would repeat field labels and make comparison harder. GetList returns the full collection, so client-side pagination would only change presentation. Start without pagination.
+
+## Local UI package
+
+Vite consumes the private UI package directly through its TypeScript entry point. This avoids a separate build and watch process. Consumers must support TypeScript source. Keep the entry point empty until the first reusable component ships.
