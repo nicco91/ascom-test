@@ -50,3 +50,14 @@ it("preserves link semantics and the child handler", () => {
   expect(follow).toHaveBeenCalledOnce();
   expect(screen.queryByRole("button")).toBeNull();
 });
+
+it("exposes a named icon action and forwards its handler", () => {
+  const search = vi.fn();
+  render(
+    <Button size="icon-xs" aria-label="Search" onClick={search}>
+      <svg aria-hidden="true" />
+    </Button>,
+  );
+  screen.getByRole("button", { name: "Search" }).click();
+  expect(search).toHaveBeenCalledOnce();
+});

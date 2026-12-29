@@ -27,15 +27,18 @@ export const Variants: StoryObj = {
 export const SizesAndIcons: StoryObj = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
+      <Button size="xs">Extra small</Button>
       <Button size="sm">Small</Button>
       <Button>
         <Plus aria-hidden />
         Add
       </Button>
       <Button size="lg">Large</Button>
-      <Button size="icon" aria-label="Search">
-        <Search aria-hidden />
-      </Button>
+      {(["icon-xs", "icon-sm", "icon", "icon-lg"] as const).map((size) => (
+        <Button key={size} size={size} aria-label="Search">
+          <Search aria-hidden />
+        </Button>
+      ))}
     </div>
   ),
 };

@@ -72,3 +72,5 @@ Frozen install, lint, formatting, types, seven Vitest tests, coverage gates, Sto
 Grouped Button and its tests under `packages/ui/src/components/button`. Both consumers retain the same public import.
 
 Moved showcase stories to `src/stories/atoms` and grouped Button and Colors under Atoms for PR #5.
+
+Replaced the handwritten Button with shadcn New York registry source. The showcase covers six variants and eight sizes. Retained safe form defaults and high-contrast keyboard focus.

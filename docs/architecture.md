@@ -46,6 +46,8 @@ The shadcn manifests route shared components into packages/ui. Use cn to merge c
 
 Storybook and all stories live in apps/showcase. The showcase consumes the public UI exports and stylesheet through a workspace dependency. Colocation would simplify discovery but require Storybook types in the UI package. Keep stories in sync with component changes in the same PR. It builds independently in CI to catch broken stories without bundling the explorer into the app. The workspace uses the platform binary for esbuild with its installation script disabled.
 
-Button follows the shadcn Radix pattern with class-variance-authority for typed variants. Default to type="button" to avoid unintended form submission. With asChild, put event handlers and attributes on the single child so its native semantics remain intact. This limits the wrapper API but avoids treating links as disabled buttons.
+Button uses the [shadcn New York registry source](https://ui.shadcn.com/r/styles/new-york-v4/button.json) from `pnpm dlx shadcn@latest add button --view` in packages/ui. Import Slot from the existing Radix package and cn from the local utility. Keep buttonVariants in a sibling module for React Fast Refresh and export both through the package entry point.
+
+Local differences require review on registry updates. Native buttons default to type="button" to prevent unintended submissions. The focus ring uses solid colors and an offset for contrast on white. Tailwind dark variants require an explicit class so system preferences cannot activate individual dark styles in the light theme.
 
 Group stories by Atomic Design level (Atoms, Molecules, Organisms, Templates, Pages). Matching folders and titles make examples easy to locate while keeping the UI package independent of the taxonomy. Add levels as examples appear. Colors and Button are the first atoms.
