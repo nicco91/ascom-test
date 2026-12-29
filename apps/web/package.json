@@ -10,17 +10,18 @@
   "dependencies": {
     "@ascom/ui": "workspace:*",
     "react": "catalog:",
-    "react-dom": "^19.2.0"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/react": "^16.3.0",
+    "@tailwindcss/vite": "catalog:",
+    "@testing-library/dom": "catalog:",
+    "@testing-library/react": "catalog:",
     "@types/node": "^26.0.0",
     "@types/react": "catalog:",
-    "@types/react-dom": "^19.2.0",
+    "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "^6.0.0",
     "typescript": "catalog:",
-    "vite": "^8.0.0",
+    "vite": "catalog:",
     "vitest": "catalog:"
   }
 }

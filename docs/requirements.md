@@ -18,3 +18,11 @@ Use English throughout the UI. Support responsive layouts, keyboard operation, v
 The [OpenAPI v1 document](https://mobile.digistat.it/CandidateApi/swagger/v1/swagger.json) specifies GET for GetList and POST with a Patient JSON body for Update. Both list a 200 response without a body schema. A read-only check confirmed a JSON array with camelCase keys, timestamps without an offset and numeric parameter values. The assignment describes values as strings. Use the numeric API format and render values as text.
 
 The schema permits null names, sex, parameter lists and parameter names and declares no required properties. Support M and F in the form. The API does not declare an exhaustive enum. Preserve unknown or null values unless explicitly changed. Confirm validation rules before editing. The response body and business error semantics of Update remain unverified. Creation is outside scope.
+
+## UI foundation
+
+Share light theme tokens between the app and Storybook. The reusable shadcn button must support keyboard activation, visible focus, disabled behavior and an accessible name for icon-only actions.
+
+Document each UI component in the separate showcase using the public UI package. Keep Storybook dependencies out of the UI package.
+
+Organize the showcase navigation by Atomic Design level. Expose Button and Colors under Atoms.

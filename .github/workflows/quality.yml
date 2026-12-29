@@ -30,5 +30,6 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm coverage
+      - run: pnpm build-storybook
       - name: Build and run Cypress
         run: pnpm test:e2e

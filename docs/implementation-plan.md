@@ -53,3 +53,26 @@ Coverage passed for the shell. A temporary untested UI module triggered the expe
 The Cypress smoke test passed against the production preview without credentials.
 
 The Workspace quality job targets PRs to develop and main. Register it as a required check after its first run. Verify protection before merging.
+
+## UI foundation breakdown approved
+
+Quality checks merged in PR #4 at `f0cea97`.
+
+1. Share a light Tailwind theme and typography through the UI package.
+2. Configure shadcn aliases, class utilities and Lucide.
+3. Build Storybook locally and in CI.
+4. Export a tested Button with keyboard support and stories.
+
+Implemented the shared theme, workspace aliases, Storybook and Button. Verified Enter and Space increment the keyboard story counter and Tab skips the disabled control with a visible focus outline.
+
+Frozen install, lint, formatting, types, seven Vitest tests, coverage gates, Storybook build, production build and Cypress smoke passed locally. The six theme text pairs have contrast ratios of at least 6.47:1.
+
+[PR #5](https://github.com/nicco91/ascom-test/pull/5) review moved Storybook and all stories into apps/showcase. The UI package has no Storybook dependency.
+
+Grouped Button and its tests under `packages/ui/src/components/button`. Both consumers retain the same public import.
+
+Moved showcase stories to `src/stories/atoms` and grouped Button and Colors under Atoms for PR #5.
+
+Replaced the handwritten Button with shadcn New York registry source. The showcase covers six variants and eight sizes. Retained safe form defaults and high-contrast keyboard focus.
+
+Split Button examples into separate Sizes and Icons stories under Atoms/Button.
