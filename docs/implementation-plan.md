@@ -143,3 +143,5 @@ Verified v1 declares GET for GetList without a response schema.
 Implemented the read-only development proxy with synthetic upstream tests.
 
 Added the same-origin openapi-fetch client. HTTP errors expose only the status.
+
+Implemented Zod validation and patient mapping with synthetic identity, date and parameter tests.
