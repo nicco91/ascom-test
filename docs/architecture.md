@@ -41,3 +41,5 @@ Cypress runs against a fresh production preview on a dedicated loopback port to 
 Use a single required GitHub Actions job with read-only repository access. This keeps the check name stable and avoids duplicate installs across jobs. A failure stops subsequent steps.
 
 The UI package owns the light Tailwind theme. Importing its CSS in each Vite consumer keeps styles consistent without a separate CSS build. Explicit source scanning includes workspace components even through symlinks.
+
+The shadcn manifests route shared components into packages/ui. Use cn to merge conditional classes and consumer overrides. This adds clsx and tailwind-merge but avoids maintaining Tailwind conflict rules.
