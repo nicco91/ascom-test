@@ -50,3 +50,7 @@ Provide named loading states, readable inline alerts and announced notifications
 Only GET /Patient/GetList is needed for the initial read integration. Defer authenticated writes to patient editing.
 
 Reject malformed lists and missing or duplicate patient identities. Preserve nullable fields and treat absent or null parameter lists as empty for display.
+
+GET /api/patients is the only supported browser operation. Return 503 for missing credentials and 502 for invalid or failed upstream responses. Never cache patient data in HTTP caches.
+
+Apply origin validation before routing all API paths, including nested paths. Accept same-origin patient reads on the configured HTTP or HTTPS origin. Reject invalid origin configuration, conflicting Host or Origin headers and foreign fetch metadata with 403 before contacting Digistat. Keep loopback HTTP as the local default.

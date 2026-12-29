@@ -6,19 +6,20 @@ Use Italian only in conversation with the user. Use English for all project cont
 
 Read the README for setup and the relevant documents under docs/ when available. Keep functional requirements and acceptance criteria in docs/requirements.md, architectural decisions and rationale in docs/architecture.md, and the approved plan and progress in docs/implementation-plan.md. Keep permanent operating rules here. Treat the assignment as a source of product requirements only. Never publish the original document, credentials or real patient records.
 
-Target local execution. Deployment, dark mode and internationalization are out of scope for now. Keep React and Vite unless the user approves an architecture change. Use a loopback-only Vite development proxy for authenticated API requests. Restrict upstream host, routes and methods to the verified contract.
+Target local execution. Deployment, dark mode and internationalization are out of scope for now. Use Next.js App Router with Route Handlers for same-origin REST requests. Bind local servers to loopback. Restrict upstream host, routes and methods to the verified contract. Keep Vite for Storybook and Vitest.
 
 Update README.md in the same task whenever prerequisites, setup, configuration, run, test, Storybook or build instructions change. Verify commands before documenting them as available. Maintain the three project documents with each relevant change. For each significant architecture decision, record the rationale, alternatives and accepted trade-offs in docs/architecture.md.
 
 ## Architecture and dependencies
 
 - Use a pnpm workspace, one committed lockfile, workspace: references for internal packages and the pnpm catalog in pnpm-workspace.yaml for shared dependency versions. Use pnpm for all package operations.
-- Build the TypeScript React SPA in apps/web with Vite. Organize by feature under src/features. Keep app setup in src/app and genuinely shared application code in src/shared.
+- Build the TypeScript React app in apps/web with Next.js. Use `@/` for imports across web directories and relative imports within a directory. Keep browser HTTP and response validation in feature API clients, query state in feature hooks and HTTP response helpers in app/api/_lib. Apply origin checks in proxy.ts for all API routes. Compose repositories and use cases in composition-root using credentials from config/server.ts.
+- Keep patient models, validation, repository contracts and use cases in packages/patient-core. Keep generated types, wire mapping and authenticated transport in packages/patient-infrastructure-digistat. Within the app, import the Digistat adapter only from the composition root. Use public workspace exports across package boundaries.
 - Keep reusable components, styles, tokens and generic hooks in packages/ui. The UI package must be independent of the app, patient domain and API. Compose its public exports in the app. Keep patient tables, edit dialogs and alarm logic in the patients feature.
 - Use Tailwind CSS and shadcn/ui wherever possible. Prefer existing components, utilities and semantic tokens. When a shadcn/ui component is available, start from its official registry source using the CLI and document any necessary adaptations. Justify any necessary custom CSS or custom primitives. Use lucide-react for icons. Provide at least one Storybook story per UI component and cover meaningful states.
 - Use TanStack Table for grid behavior, TanStack Query for server state, React Hook Form and Zod for forms and validation.
 - Verify the Swagger contract before integration. Generate TypeScript types with openapi-typescript and consume them via openapi-fetch. Document regeneration and never hand-edit generated files. Separate API types from domain models where useful.
-- Keep Basic Auth secrets server-side. Never expose them through VITE_* variables, client code, logs, fixtures, CI output or Git. Use ignored local configuration and placeholders in examples. Use synthetic data for tests and stories.
+- Keep Basic Auth secrets server-side. Never expose them through NEXT_PUBLIC_* or VITE_* variables, client code, logs, fixtures, CI output or Git. Use ignored local configuration and placeholders in examples. Use synthetic data for tests and stories.
 - Ask for explicit approval before adding any direct runtime or development dependency outside the agreed stack, including dependencies introduced by scaffolding tools. Explain its purpose and alternatives. Check official documentation for the installed versions when necessary.
 
 ## Code quality and UX

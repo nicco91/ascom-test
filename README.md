@@ -1,4 +1,4 @@
-# Patient management SPA
+# Patient management app
 
 A frontend engineering exercise for browsing patient records, identifying parameter alarms and editing demographic details.
 
@@ -10,12 +10,20 @@ Use Node.js 26.15.1 (see `.nvmrc`) and pnpm 12.30.1. From the repository root ru
 
 Run these commands from the workspace root.
 
-- `pnpm dev` starts the React shell on loopback. Open the URL printed by Vite.
-- `pnpm typecheck` checks the web, showcase and UI packages.
-- `pnpm test` runs Vitest once with jsdom.
-- `pnpm build` writes the production bundle to `apps/web/dist`.
+- `pnpm dev` starts the Next.js App Router on loopback. Open the URL printed by Next.js.
+- `pnpm typecheck` checks both apps and every workspace package.
+- `pnpm test` runs Vitest once with jsdom and Node environments.
+- `pnpm build` writes the production bundle to `apps/web/.next`.
 
-The shell requires no credentials. For local reads copy apps/web/.env.example to apps/web/.env.local, fill in both Basic Auth values and restart Vite. Use 127.0.0.1. Only GET /api/Patient/GetList is proxied. Missing credentials return 503. Preview and production builds have no proxy.
+The shell requires no credentials. For local patient reads copy `apps/web/.env.example` to `apps/web/.env.local`, set both Basic Auth values and restart Next.js. The browser requests `GET /api/patients` on 127.0.0.1. Missing credentials return 503. Keep the application local.
+
+Leave `APP_ORIGIN` unset for HTTP on 127.0.0.1 with the current port. To restrict requests to a specific origin, set it to the full origin including scheme and non-default port, e.g. `http://127.0.0.1:3000`. HTTPS requires a matching HTTPS server. This setting does not enable TLS or authenticate users.
+
+After building, run `pnpm --filter @ascom/web start` for the local production server at `http://127.0.0.1:4173`. Both modes require a Node.js server for the REST endpoint. The app has no user authorization and must remain local.
+
+## Package checks
+
+Run `pnpm --filter @ascom/patient-core typecheck` or `pnpm --filter @ascom/patient-infrastructure-digistat typecheck` to check either library independently. Run `pnpm exec vitest run packages/patient-core packages/patient-infrastructure-digistat` for their synthetic tests.
 
 ## Project guide
 
@@ -34,9 +42,9 @@ Run `pnpm lint` and `pnpm format:check` from the root. Use `pnpm format` to appl
 
 Installation runs Husky through the prepare script. The pre-commit hook lints staged code and formats supported staged files. The commit-msg hook requires Conventional Commits such as `fix(web): restore keyboard focus`.
 
-Run `pnpm coverage` to test both source trees with V8. Minimum coverage is 80% for statements, functions and lines and 75% for branches.
+Run `pnpm coverage` to test all workspace source trees with V8. Minimum coverage is 80% for statements, functions and lines and 75% for branches.
 
-Run `pnpm test:e2e` to build the app, serve it at `http://127.0.0.1:4173`, run Cypress in headless mode and stop the preview. Keep that port free. Installation downloads the Cypress binary.
+Run `pnpm test:e2e` to build the app, serve it at `http://127.0.0.1:4173`, run Cypress in headless mode and stop the Next.js server. Keep that port free. The test server pins APP_ORIGIN to this address. Installation downloads the Cypress binary.
 
 PRs to `develop` and `main` run **Workspace quality** on Linux. It checks commit messages, lint, formatting, types, tests with coverage, the Storybook and production builds and Cypress. No API credentials are required.
 
@@ -48,4 +56,4 @@ Keep stories in `apps/showcase/src/stories/<level>` and match the Storybook titl
 
 ## API types
 
-Run `pnpm --filter @ascom/web generate:api` with network access to regenerate the client types from the public Swagger document. Review and commit the generated diff. Never edit the generated file manually.
+Run `pnpm --filter @ascom/patient-infrastructure-digistat generate:api` with network access to regenerate the client types from the public Swagger document. Review and commit the generated diff. Never edit the generated file manually.

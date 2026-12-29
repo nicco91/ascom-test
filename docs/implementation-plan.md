@@ -13,6 +13,7 @@
 | ui-forms              | Input, Label, Select and Field                                                                               | Associated labels, keyboard selection, disabled states and accessible error descriptions                              |
 | ui-feedback           | Dialog, Alert Dialog, Alert, Spinner and Sonner                                                              | Focus containment and return, keyboard dismissal, confirmation and announced feedback                                 |
 | patient-api           | Local proxy, generated types, typed client, runtime validation and query for the list                        | Synthetic MSW tests for valid, nullable, empty, malformed and failed responses. Check secrets stay outside the bundle |
+| nextjs-migration      | Next.js App Router, server-side OpenAPI client and read-only REST endpoint                                   | Shell and route tests, production Cypress run and static bundle inspection                                            |
 | patient-list          | Responsive patient grid, readable dates, parameter counts and accessible alarms                              | Test loading, error, empty and populated states, including zero and multiple alarms                                   |
 | patient-grid-controls | Client-side filtering and sorting via TanStack Table                                                         | Cypress verifies combined controls, clearing filters, no matches, chronological dates and numeric counts              |
 | patient-details       | Keyboard-accessible dialog with immediately editable fields and read-only parameter table                    | Row activation, focus restoration, missing parameters and alarm cues work with synthetic records                      |
@@ -155,3 +156,78 @@ Standardized web source and test filenames on kebab-case, including the app entr
 Centralized proxy actions and verified that unlisted reads and writes never reach the upstream.
 
 PR #9 Linux coverage reported a late React update after Sonner dismissal. The regression test now disables automatic dismissal, flushes scheduled work inside act and unmounts before restoring real timers.
+
+## Next.js migration breakdown approved
+
+PR #9 merged at `2a1b11d`. Insert the migration before patient-list. Approved dependencies are next, @tailwindcss/postcss, postcss and eslint-config-next.
+
+1. Prepare Next.js tooling in the web workspace.
+2. Switch the shell to App Router with shared styles and a client query provider.
+3. Isolate the authenticated OpenAPI client on the server.
+4. Expose GET /api/patients and migrate the browser query.
+5. Verify the production server with Cypress and CI.
+6. Align setup, architecture and contributor guidance.
+
+Keep Vite for Storybook and Vitest. No deployment or write endpoint is included.
+
+Switched the web shell to App Router with shared CSS and an isolated query provider. The development server responded on loopback and the production build and shell tests passed.
+
+Added the server-side typed Digistat read operation. Validate the original array before forwarding it and normalize display fields only in the browser.
+
+The GET /api/patients Route Handler now owns upstream access. Synthetic MSW tests exercise both sides of the HTTP boundary.
+
+Run Cypress against next start on loopback. Check that the actual server rejects unexpected query parameters and unsupported methods before upstream access. Exclude duplicate development route declarations when running production type generation.
+
+Verified credential-free development returns 503 for GET /api/patients. The browser assets excluded synthetic build credentials and the upstream host. Production Cypress passed all four cases.
+
+## PR #10 review breakdown approved
+
+1. Move app, features and shared to the web root and align tooling.
+2. Extract independent patient models, validation and repository contract.
+3. Isolate Digistat transport, generated types and mapping.
+4. Share trusted origin checks for HTTP and HTTPS.
+5. Compose the repository in a thin Route Handler and align browser reads.
+6. Verify boundaries, coverage, builds and documentation.
+
+Domain models and the repository contract now compile independently. Keep nullable parameter lists intact in the domain and normalize them for display in the web feature.
+
+The Digistat adapter implements the domain contract and owns OpenAPI generation. Its browser export is disabled. Credentials are supplied by the application.
+
+A shared request guard compares the URL, Host and optional browser origin and fetch metadata. An explicit APP_ORIGIN pins the scheme, host and port. Invalid configuration is rejected.
+
+Cypress caught Next.js normalizing 127.0.0.1 to localhost on the request URL. Restore the loopback IP only when the Host header matches, keeping the port check. Covered with a regression test and four passing production Cypress cases.
+
+The Route Handler composes the repository and maps errors to private HTTP responses. The browser validates the REST payload before converting each domain patient into its display model.
+
+Both libraries passed independent type checks and ten focused tests. ESLint probes rejected framework imports in the domain and Digistat imports in browser features. The browser export was inaccessible and the static build excluded synthetic credentials. Frozen install, lint, formatting, types, 62 tests with 96.8% branch coverage, both builds and four Cypress checks passed.
+
+## PR #10 frontend simplification
+
+Move repository composition to shared/server and group client reads and hooks under features/patients/api and features/patients/hooks. Remove the intermediate view model. The query regression test verifies the entire domain record, including omitted, null and empty parameter lists.
+
+## PR #10 composition and proxy review approved
+
+1. Rename the core and Digistat infrastructure packages and group models and contracts.
+2. Resolve web imports through the same alias in Next.js and Vitest.
+3. Add an injected patient list use case.
+4. Compose server dependencies in a dedicated composition root.
+5. Apply the origin guard to all API paths through Next.js Proxy.
+6. Simplify the route and query, verify boundaries and update documentation.
+
+Vitest resolves @/ to the web root, matching the TypeScript alias used by Next.js. Keep same-directory imports relative.
+
+The core use case accepts a PatientRepository and forwards cancellation and errors. Its tests require no network or framework.
+
+Only the composition root imports the Digistat adapter. A core read error lets the HTTP layer classify failed reads independently of the provider. Credentials are checked at request time.
+
+Next.js Proxy applies the origin policy to /api/:path* before routing. Endpoint handlers retain query and method checks. Cypress probes both the patient endpoint and an unrelated nested API path.
+
+The browser hook owns the same-origin fetch. Its MSW tests verify failures do not expose response bodies. The Route Handler uses the service from the composition root and retains endpoint-specific checks.
+
+Local verification passed frozen installation, lint, formatting, types, 63 Vitest tests with 96.73% branch coverage, both builds and five Cypress checks. The development server returned 503 without credentials. Static assets contained neither the synthetic credentials nor the upstream hostname.
+
+## PR #10 configuration and client review
+
+Inject DigistatConfig at the composition root and move browser HTTP validation into a dedicated client. The adapter owns credential requirements and authentication. The application checks both environment values before creating the repository.
+
+The patients client now owns HTTP status handling, no-store requests and validation of BFF responses. The hook forwards cancellation and applies cache and retry policy.

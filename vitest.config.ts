@@ -1,12 +1,21 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  resolve: { alias: { "@": `${import.meta.dirname}/apps/web` } },
   test: {
     environment: "jsdom",
-    include: ["{apps,packages}/*/{src,server}/**/*.test.{ts,tsx}"],
+    include: [
+      "apps/web/proxy.test.ts",
+      "apps/web/{app,features,security,composition-root,config}/**/*.test.{ts,tsx}",
+      "{apps,packages}/*/src/**/*.test.{ts,tsx}",
+    ],
     coverage: {
       provider: "v8",
-      include: ["{apps,packages}/*/{src,server}/**/*.{ts,tsx}"],
+      include: [
+        "apps/web/proxy.ts",
+        "apps/web/{app,features,security,composition-root,config}/**/*.{ts,tsx}",
+        "{apps,packages}/*/src/**/*.{ts,tsx}",
+      ],
       exclude: [
         "**/*.d.ts",
         "**/*.test.{ts,tsx}",
