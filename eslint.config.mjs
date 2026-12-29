@@ -36,5 +36,29 @@ export default defineConfig(
     settings: { next: { rootDir: "apps/web/" } },
     rules: nextPlugin.configs["core-web-vitals"].rules,
   },
+  {
+    files: ["packages/domain/src/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            "@ascom/*",
+            "next",
+            "next/*",
+            "react",
+            "react/*",
+            "openapi-fetch",
+            "node:*",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["apps/web/{app,features,shared}/**/*.{ts,tsx}"],
+    ignores: ["apps/web/app/api/**", "apps/web/**/server/**"],
+    rules: { "no-restricted-imports": ["error", "@ascom/digistat"] },
+  },
   prettier,
 );

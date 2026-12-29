@@ -198,3 +198,5 @@ A shared request guard compares the URL, Host and optional browser origin and fe
 Cypress caught Next.js normalizing 127.0.0.1 to localhost on the request URL. Restore the loopback IP only when the Host header matches, keeping the port check. Covered with a regression test and four passing production Cypress cases.
 
 The Route Handler composes the repository and maps errors to private HTTP responses. The browser validates the REST payload before converting each domain patient into its display model.
+
+Both libraries passed independent type checks and ten focused tests. ESLint probes rejected framework imports in the domain and Digistat imports in browser features. The browser export was inaccessible and the static build excluded synthetic credentials. Frozen install, lint, formatting, types, 62 tests with 96.8% branch coverage, both builds and four Cypress checks passed.

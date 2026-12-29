@@ -2,19 +2,29 @@
 
 These decisions describe the approved target. See [implementation status](implementation-plan.md) for what exists today.
 
-| Decision                                     | Rationale                                                                                                   | Alternative and trade-off                                                                                                        |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Next.js App Router and Route Handlers        | Share the same REST boundary in development and production builds. Keep authentication in the Node runtime. | Vite is lighter for a static SPA but requires a separate production backend. Next.js adds server runtime and build dependencies. |
-| pnpm workspace with apps/web and packages/ui | Keep patient logic in feature modules and reusable UI independent. Share versions through the catalog.      | A single package needs less configuration but provides a weaker boundary.                                                        |
-| Tailwind, shadcn/ui, Lucide and Storybook    | Reuse accessible primitives, semantic tokens and documented component states.                               | Custom primitives increase maintenance. Copied components still need tests and updates.                                          |
-| TanStack Table and Query                     | Separate grid behavior from remote data and refresh stale records after updates.                            | Handwritten state would reduce dependencies but require custom sorting, caching and synchronization.                             |
-| React Hook Form and Zod                      | Keep form state and runtime validation explicit.                                                            | Native validation needs less setup but offers less control over shared rules and error messages.                                 |
-| openapi-typescript and openapi-fetch         | Type requests against the published API contract.                                                           | Manual types avoid generation but can drift. Regenerate after schema changes and verify runtime assumptions.                     |
-| Vitest, Testing Library, MSW and Cypress     | Exercise component behavior and complete flows with deterministic data.                                     | Mocks can diverge from the service. Separate read-only smoke tests can verify connectivity without changing shared records.      |
+| Decision                                  | Rationale                                                                                                   | Alternative and trade-off                                                                                                        |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Next.js App Router and Route Handlers     | Share the same REST boundary in development and production builds. Keep authentication in the Node runtime. | Vite is lighter for a static SPA but requires a separate production backend. Next.js adds server runtime and build dependencies. |
+| pnpm workspace with private packages      | Keep patient logic in feature modules and reusable UI independent. Share versions through the catalog.      | A single package needs less configuration but provides a weaker boundary.                                                        |
+| Tailwind, shadcn/ui, Lucide and Storybook | Reuse accessible primitives, semantic tokens and documented component states.                               | Custom primitives increase maintenance. Copied components still need tests and updates.                                          |
+| TanStack Table and Query                  | Separate grid behavior from remote data and refresh stale records after updates.                            | Handwritten state would reduce dependencies but require custom sorting, caching and synchronization.                             |
+| React Hook Form and Zod                   | Keep form state and runtime validation explicit.                                                            | Native validation needs less setup but offers less control over shared rules and error messages.                                 |
+| openapi-typescript and openapi-fetch      | Type requests against the published API contract.                                                           | Manual types avoid generation but can drift. Regenerate after schema changes and verify runtime assumptions.                     |
+| Vitest, Testing Library, MSW and Cypress  | Exercise component behavior and complete flows with deterministic data.                                     | Mocks can diverge from the service. Separate read-only smoke tests can verify connectivity without changing shared records.      |
 
 ## Request boundary
 
 The browser reads GET /api/patients. Both Next.js servers bind to 127.0.0.1. Reject foreign hosts and origins, cross-site requests and unexpected query strings before making authenticated requests. Keep credentials out of public environment variables, logs and fixtures. These checks do not authorize users. Before hosting on Vercel, add user authentication, authorization and a trusted production origin policy. Keep deployment out of scope.
+
+## Package boundaries
+
+Use the optional Next.js root layout convention in apps/web to keep app, features and shared adjacent. Libraries retain src directories. TypeScript paths resolve shadcn aliases from the web root. ESLint, Vitest and coverage include those directories explicitly.
+
+- @ascom/domain owns Patient, Parameter, their Zod validation and PatientRepository. It has no framework, generated types or transport dependency. Preserve nullable values to avoid changing unedited fields.
+- @ascom/digistat depends on the domain and implements its repository contract. The wire fields already match the model, so the mapper validates unknown input and checks generated type compatibility without copying fields. The package disables browser resolution. It receives credentials from the server at runtime.
+- apps/web owns configuration, HTTP status codes, the REST endpoint and presentation mapping. Bind the repository in server code and keep the original patient alongside normalized display values. This adds workspace wiring but isolates upstream changes from UI code. A separate use-case package would duplicate the only read operation.
+
+The request guard pins APP_ORIGIN when configured. Compare scheme, host and port and reject mismatched browser metadata. By default accept only HTTP on 127.0.0.1 for local development and production tests. Next.js rewrites loopback IPs to localhost in request URLs, so restore the IP only for matching Host headers. An HTTPS origin requires actual HTTPS and trusted hosting configuration. Never infer a trusted origin from arbitrary forwarded headers.
 
 ## Dealing with incomplete response schemas
 
@@ -34,7 +44,7 @@ Next.js transpiles @ascom/ui and Storybook consumes the private UI package direc
 
 Run Prettier separately to keep formatting independent from ESLint diagnostics. The Prettier config disables conflicting lint rules without running a formatter inside ESLint.
 
-Use one Vitest run across app and UI sources so untested modules count toward workspace thresholds. V8 collects coverage in Node without an instrumentation step. Keep its provider version aligned with Vitest.
+Use one Vitest run across both apps and every package so untested modules count toward workspace thresholds. V8 collects coverage in Node without an instrumentation step. Keep its provider version aligned with Vitest.
 
 Cypress runs against next start on a dedicated loopback port after a production build. Exercise local rejection paths directly. Intercept browser reads and edits with synthetic data so tests cannot reach the shared API.
 
@@ -62,7 +72,7 @@ Keep the shadcn Table semantic and independent of grid state. Its scroll contain
 
 Use the umbrella radix-ui dependency for shared primitives to match the registry imports and avoid separate direct packages. This increases the install footprint. Badge shares the Button focus treatment and separates its variant helper for Fast Refresh.
 
-The display primitives use New York registry output from the shadcn CLI. Skeleton hides decorative content and limits animation to motion-safe contexts. Separator uses Radix semantics directly. The Vite SPA needs no React Server Component directive.
+The display primitives use New York registry output from the shadcn CLI. Skeleton hides decorative content and limits animation to motion-safe contexts. Separator uses Radix semantics directly.
 
 Use the official shadcn New York Neutral light theme as the interim baseline in both consumers. The global border rule maps uncolored borders to the border token. Otherwise Tailwind uses currentColor and makes table dividers as dark as text. Defer custom branding until theme review.
 
@@ -90,4 +100,4 @@ Use a single in-memory QueryClient per application. Disable automatic retries fo
 
 Keep the upstream base URL in a server-side constant so local configuration cannot redirect Basic Auth credentials to another host.
 
-The typed upstream client stays in the patients server module. The browser uses fetch against a stable local REST path. Both boundaries share Zod validation because Swagger omits the list response schema. Revalidating the array costs an extra pass but protects the UI from malformed local responses.
+The typed upstream client stays in @ascom/digistat. The browser uses fetch against a stable local REST path. Both boundaries share Zod validation because Swagger omits the list response schema. Revalidating the array costs an extra pass but protects the UI from malformed local responses.
