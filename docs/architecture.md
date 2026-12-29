@@ -81,3 +81,5 @@ Keep Radix focus management and native portals. Bound modal content to the dynam
 Expose Sonner through the UI entry point so consumers can mount a single Toaster and call toast. Fix the theme to light instead of adding next-themes for system preferences outside project scope. Keep persistent errors next to the relevant action since toasts are temporary.
 
 Regenerate directly from the public v1 schema and commit the output so builds and tests work offline after installation.
+
+The Vite development middleware creates a fresh fixed HTTPS request instead of forwarding arbitrary headers or paths. It refuses redirects and cross-origin requests and suppresses upstream error bodies. Buffering the list costs memory but lets the proxy handle incomplete responses before sending headers.

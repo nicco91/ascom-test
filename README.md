@@ -15,7 +15,7 @@ Run these commands from the workspace root.
 - `pnpm test` runs Vitest once with jsdom.
 - `pnpm build` writes the production bundle to `apps/web/dist`.
 
-The shell requires no credentials. Patient data and the API proxy are planned for later features.
+The shell requires no credentials. For local reads copy apps/web/.env.example to apps/web/.env.local, fill in both Basic Auth values and restart Vite. Use 127.0.0.1. Only GET /api/Patient/GetList is proxied. Missing credentials return 503. Preview and production builds have no proxy.
 
 ## Project guide
 

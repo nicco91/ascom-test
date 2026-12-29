@@ -139,3 +139,5 @@ Verified focus cycling with Tab and Shift+Tab, Escape restoration, initial Cance
 5. Provide the patient list query and synthetic MSW integration tests.
 
 Verified v1 declares GET for GetList without a response schema.
+
+Implemented the read-only development proxy with synthetic upstream tests.
