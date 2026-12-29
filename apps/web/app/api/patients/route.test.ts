@@ -22,6 +22,7 @@ function request(headers: Record<string, string> = {}, query = "") {
 }
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 beforeEach(() => {
+  vi.stubEnv("APP_ORIGIN", undefined);
   vi.stubEnv("PATIENT_API_USERNAME", "test");
   vi.stubEnv("PATIENT_API_PASSWORD", "synthetic");
 });

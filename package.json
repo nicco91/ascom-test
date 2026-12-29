@@ -16,7 +16,7 @@
     "format:check": "prettier --check .",
     "prepare": "husky",
     "coverage": "vitest run --coverage",
-    "test:e2e": "pnpm build && start-server-and-test \"pnpm --filter @ascom/web start\" http://127.0.0.1:4173 \"cypress run\"",
+    "test:e2e": "pnpm build && APP_ORIGIN=http://127.0.0.1:4173 start-server-and-test \"pnpm --filter @ascom/web start\" http://127.0.0.1:4173 \"cypress run\"",
     "storybook": "pnpm --filter @ascom/showcase storybook",
     "build-storybook": "pnpm --filter @ascom/showcase build-storybook"
   },

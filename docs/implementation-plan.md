@@ -192,3 +192,7 @@ Verified credential-free development returns 503 for GET /api/patients. The brow
 Domain models and the repository contract now compile independently. Keep nullable parameter lists intact in the domain and normalize them for display in the web feature.
 
 The Digistat adapter implements the domain contract and owns OpenAPI generation. Its browser export is disabled. Credentials are supplied by the application.
+
+A shared request guard compares the URL, Host and optional browser origin and fetch metadata. An explicit APP_ORIGIN pins the scheme, host and port. Invalid configuration is rejected.
+
+Cypress caught Next.js normalizing 127.0.0.1 to localhost on the request URL. Restore the loopback IP only when the Host header matches, keeping the port check. Covered with a regression test and four passing production Cypress cases.

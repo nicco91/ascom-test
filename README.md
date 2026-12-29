@@ -17,6 +17,8 @@ Run these commands from the workspace root.
 
 The shell requires no credentials. For local patient reads copy `apps/web/.env.example` to `apps/web/.env.local`, set both Basic Auth values and restart Next.js. The browser requests `GET /api/patients` on 127.0.0.1. Missing credentials return 503. Keep the application local.
 
+Leave `APP_ORIGIN` unset for HTTP on 127.0.0.1 with the current port. To restrict requests to a specific origin, set it to the full origin including scheme and non-default port, e.g. `http://127.0.0.1:3000`. HTTPS requires a matching HTTPS server. This setting does not enable TLS or authenticate users.
+
 After building, run `pnpm --filter @ascom/web start` for the local production server at `http://127.0.0.1:4173`. Both modes require a Node.js server for the REST endpoint. The app has no user authorization and must remain local.
 
 ## Project guide
@@ -38,7 +40,7 @@ Installation runs Husky through the prepare script. The pre-commit hook lints st
 
 Run `pnpm coverage` to test both source trees with V8. Minimum coverage is 80% for statements, functions and lines and 75% for branches.
 
-Run `pnpm test:e2e` to build the app, serve it at `http://127.0.0.1:4173`, run Cypress in headless mode and stop the Next.js server. Keep that port free. Installation downloads the Cypress binary.
+Run `pnpm test:e2e` to build the app, serve it at `http://127.0.0.1:4173`, run Cypress in headless mode and stop the Next.js server. Keep that port free. The test server pins APP_ORIGIN to this address. Installation downloads the Cypress binary.
 
 PRs to `develop` and `main` run **Workspace quality** on Linux. It checks commit messages, lint, formatting, types, tests with coverage, the Storybook and production builds and Cypress. No API credentials are required.
 
