@@ -213,3 +213,5 @@ Move repository composition to shared/server and group client reads and hooks un
 4. Compose server dependencies in a dedicated composition root.
 5. Apply the origin guard to all API paths through Next.js Proxy.
 6. Simplify the route and query, verify boundaries and update documentation.
+
+Vitest resolves @/ to the web root, matching the TypeScript alias used by Next.js. Keep same-directory imports relative.

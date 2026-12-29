@@ -1,10 +1,10 @@
-import { getPatientRepository } from "../../../shared/server/patient-repository";
+import { getPatientRepository } from "@/shared/server/patient-repository";
 import {
   apiError,
   PRIVATE_HEADERS,
   upstreamError,
-} from "../../../shared/server/api-response";
-import { validateRequestOrigin } from "../../../shared/server/validate-request-origin";
+} from "@/shared/server/api-response";
+import { validateRequestOrigin } from "@/shared/server/validate-request-origin";
 
 export function HEAD() {
   return new Response(null, {
