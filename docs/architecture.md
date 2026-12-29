@@ -75,3 +75,5 @@ Use shadcn New York registry primitives and keep validation in consumers. This r
 Use the shadcn New York registry and the existing Radix and Lucide packages. Use motion-safe animation for loading indicators and hide decorative spinners when adjacent text already names the operation.
 
 Keep destructive alert descriptions at full opacity for legibility on white. Pair the color with an icon and explanatory text.
+
+Keep Radix focus management and native portals. Bound modal content to the dynamic viewport and allow scrolling to keep actions reachable on short screens. Enlarge the icon close target to 24 pixels and use the foreground token for its focus ring.
