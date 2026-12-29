@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ascom/ui": "workspace:*",
+    "openapi-fetch": "^0.17.0",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
