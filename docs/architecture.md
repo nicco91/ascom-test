@@ -15,3 +15,13 @@ These decisions describe the approved target. See [implementation status](implem
 ## Request boundary
 
 The browser calls a local API path. Bind Vite to loopback, restrict the proxy to the approved HTTPS upstream and verified routes and methods, and inject credentials only on the server. Keep secrets out of client variables, logs and fixtures. A proxy alone does not provide end-user authorization. Revisit access control before any deployment.
+
+## Dealing with incomplete response schemas
+
+Generate types from the upstream contract without editing generated output. Use openapi-fetch for the documented routes and Zod to validate list responses at runtime. A type assertion would hide malformed responses. An OpenAPI overlay would introduce a second contract to maintain. Use explicit display fallbacks for missing values and keep the original record separate from the display model.
+
+Use the list record for details because the observed response includes parameters. Avoid a second fetch for each dialog. The trade-off is possible staleness during concurrent edits. Submit only the three editable changes merged into the original Patient payload. Refresh the list after HTTP success and distinguish a failed refresh from a failed save. Do not assume Update returns JSON or retry writes automatically.
+
+## Patient grid
+
+Use a responsive semantic table with TanStack Table and shadcn/ui. Aligned columns support comparison and sorting across patients. The assignment also calls the read-only parameter list a grid. Cards would repeat field labels and make comparison harder. GetList returns the full collection, so client-side pagination would only change presentation. Start without pagination.

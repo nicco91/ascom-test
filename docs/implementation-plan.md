@@ -1,10 +1,35 @@
-# Implementation status
+# Implementation plan
 
-| Scope | Status |
-| --- | --- |
-| Repository bootstrap | Development rules, requirements, architecture and README prepared |
-| Application implementation | Awaiting a proposed and approved overall plan |
+**Overall plan approved.** Repository bootstrap is complete. Confirm each task breakdown separately before coding. Each row represents a separate PR from `feature/<name>` to `develop`. Start only after approval of the overall plan and the current breakdown. Merge by merge commit after green checks and explicit user approval of the reviewed revision.
 
-No application feature has been approved for implementation. Record approved features here with their scope, acceptance criteria, task breakdown, verification evidence and PR links as work progresses.
+## Approved sequence
 
-Each feature requires approval of its breakdown before coding and explicit user approval of its PR before merge. Keep one feature in progress at a time.
+| Branch suffix | Deliverable | Acceptance evidence |
+| --- | --- | --- |
+| workspace | pnpm workspace, catalog, shared strict TS settings, Vite app and UI package boundary | Clean frozen install, type check, build and a tested app shell |
+| quality-checks | ESLint, Prettier, Husky, lint-staged, commitlint, coverage thresholds, Cypress smoke test and GitHub Actions | Standard Linux PR checks run without credentials. Verify failures block merge once checks are registered |
+| ui-foundation | Tailwind theme, shadcn workspace setup, Lucide, Storybook and first reusable button | Component tests, keyboard behavior and Storybook build. Add later primitives with their first consumer |
+| patient-api | Local proxy, generated types, typed client, runtime validation and query for the list | Synthetic MSW tests for valid, nullable, empty, malformed and failed responses. Check secrets stay outside the bundle |
+| patient-list | Responsive patient grid, readable dates, parameter counts and accessible alarms | Test loading, error, empty and populated states, including zero and multiple alarms |
+| patient-grid-controls | Client-side filtering and sorting via TanStack Table | Cypress verifies combined controls, clearing filters, no matches, chronological dates and numeric counts |
+| patient-details | Keyboard-accessible dialog with immediately editable fields and read-only parameter table | Row activation, focus restoration, missing parameters and alarm cues work with synthetic records |
+| patient-edit | Persist form changes, handle feedback and refresh | Intercept POST, verify unchanged fields and test cancel, duplicate submission, failure, retry and refreshed data |
+
+Add colocated component tests, UI stories and documentation alongside each change. Run the entire available suite on every PR, including new checks as they land. Record verification, PR links and merge status here. Keep live writes out of automated tests.
+
+## First breakdown proposed for approval
+
+1. **chore(workspace)** Pin Node and pnpm, define workspace globs, shared catalog and lockfile, and document prerequisites. Verify a frozen install.
+2. **chore(ui)** Add shared strict TypeScript configuration and the UI package with an explicit public entry point. Verify package resolution and type checking.
+3. **feat(web)** Add the Vite shell, workspace dependency, Vitest and Testing Library test, root scripts and verified README commands. Verify clean install, browser startup, tests, type checking and production build.
+
+Before installation, list any additional direct tooling dependencies for approval. Keep local agent tooling separate from the application PR. The initial CI and hook setup must not be reported as passing before it exists.
+
+## Interaction defaults
+
+- One case-insensitive search across given and family names, plus an alarm filter. Combine filters, preserve them on refresh and allow clearing both.
+- Sort all displayed fields, using the original date, numeric count and alarm boolean. Keep selection tied to patient ID.
+- Show a readable English calendar date without timezone conversion. Preserve the original timestamp in updates.
+- Use a responsive data table without pagination. Revisit client-side pagination only if list size warrants it.
+- Offer Male (M) and Female (F). Preserve null or unfamiliar codes when editing other fields.
+- Open the form directly without an Edit step. Keep parameters read-only. Confirm dismissal of unsaved changes.
