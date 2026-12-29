@@ -22,13 +22,13 @@ Use the optional Next.js root layout convention in apps/web to keep app, feature
 
 - @ascom/domain owns Patient, Parameter, their Zod validation and PatientRepository. It has no framework, generated types or transport dependency. Preserve nullable values to avoid changing unedited fields.
 - @ascom/digistat depends on the domain and implements its repository contract. The wire fields already match the model, so the mapper validates unknown input and checks generated type compatibility without copying fields. The package disables browser resolution. It receives credentials from the server at runtime.
-- apps/web owns configuration, HTTP status codes, the REST endpoint and presentation mapping. Bind the repository in server code and keep the original patient alongside normalized display values. This adds workspace wiring but isolates upstream changes from UI code. A separate use-case package would duplicate the only read operation.
+- apps/web owns configuration, HTTP status codes, the REST endpoint and presentation. Compose repositories in apps/web/shared/server so feature code stays browser-facing. Cache validated patients directly to preserve missing, null and empty values without duplicating each record in a view model. This adds workspace wiring but isolates upstream changes from UI code. A separate use-case package would duplicate the only read operation.
 
 The request guard pins APP_ORIGIN when configured. Compare scheme, host and port and reject mismatched browser metadata. By default accept only HTTP on 127.0.0.1 for local development and production tests. Next.js rewrites loopback IPs to localhost in request URLs, so restore the IP only for matching Host headers. An HTTPS origin requires actual HTTPS and trusted hosting configuration. Never infer a trusted origin from arbitrary forwarded headers.
 
 ## Dealing with incomplete response schemas
 
-Generate types from the upstream contract without editing generated output. Use openapi-fetch for the documented routes and Zod to validate list responses at runtime. A type assertion would hide malformed responses. An OpenAPI overlay would introduce a second contract to maintain. Use explicit display fallbacks for missing values and keep the original record separate from the display model.
+Generate types from the upstream contract without editing generated output. Use openapi-fetch for the documented routes and Zod to validate list responses at runtime. A type assertion would hide malformed responses. An OpenAPI overlay would introduce a second contract to maintain. Apply display fallbacks at render time.
 
 Use the list record for details because the observed response includes parameters. Avoid a second fetch for each dialog. The trade-off is possible staleness during concurrent edits. Submit only the three editable changes merged into the original Patient payload. Refresh the list after HTTP success and distinguish a failed refresh from a failed save. Do not assume Update returns JSON or retry writes automatically.
 
@@ -94,7 +94,7 @@ Regenerate directly from the public v1 schema and commit the output so builds an
 
 The Route Handler uses a fixed HTTPS endpoint through openapi-fetch and refuses redirects. Read credentials for each request and disable HTTP caching. Map missing configuration to 503 and upstream failures to 502 with empty bodies. This loses upstream diagnostics in the browser but avoids disclosing sensitive data.
 
-Require distinct integer patient IDs for stable selection and edits even though Swagger marks all fields optional. Reject unexpected properties per additionalProperties false to avoid silently dropping data. Normalize absent parameter lists to empty arrays while retaining the validated original and unmodified date-time strings.
+Require distinct integer patient IDs for stable selection and edits even though Swagger marks all fields optional. Reject unexpected properties per additionalProperties false to avoid silently dropping data. Use `parameters ?? []` when rendering lists and preserve the original date-time strings.
 
 Use a single in-memory QueryClient per application. Disable automatic retries for list reads to surface configuration and schema errors immediately, accepting manual recovery for transient failures.
 

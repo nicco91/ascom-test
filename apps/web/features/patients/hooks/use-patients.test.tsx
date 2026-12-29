@@ -30,22 +30,17 @@ function read(response: Response) {
   }).result;
 }
 
-test("loads parameters and normalizes missing and nullable lists", async () => {
-  const parameters = [{ id: 4, name: null, value: 12.5, alarm: true }];
-  const result = read(
-    HttpResponse.json([
-      { id: 1, parameters },
-      { id: 2, parameters: null, familyName: null, sex: null },
-      { id: 3 },
-    ]),
-  );
+test("preserves domain records, including null, absent and empty parameters", async () => {
+  const patients = [
+    { id: 1, parameters: [{ id: 4, name: null, value: 12.5, alarm: true }] },
+    { id: 2, parameters: null, familyName: null, sex: null },
+    { id: 3, sex: "X", givenName: null, birthDate: "2001-02-03T00:00:00" },
+    { id: 4, parameters: [] },
+  ];
+  const result = read(HttpResponse.json(patients));
   expect(result.current.isPending).toBe(true);
   await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data?.map((row) => row.parameters)).toEqual([
-    parameters,
-    [],
-    [],
-  ]);
+  expect(result.current.data).toStrictEqual(patients);
 });
 test("accepts an empty collection", async () => {
   const result = read(HttpResponse.json([]));

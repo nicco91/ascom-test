@@ -200,3 +200,7 @@ Cypress caught Next.js normalizing 127.0.0.1 to localhost on the request URL. Re
 The Route Handler composes the repository and maps errors to private HTTP responses. The browser validates the REST payload before converting each domain patient into its display model.
 
 Both libraries passed independent type checks and ten focused tests. ESLint probes rejected framework imports in the domain and Digistat imports in browser features. The browser export was inaccessible and the static build excluded synthetic credentials. Frozen install, lint, formatting, types, 62 tests with 96.8% branch coverage, both builds and four Cypress checks passed.
+
+## PR #10 frontend simplification
+
+Move repository composition to shared/server and group client reads and hooks under features/patients/api and features/patients/hooks. Remove the intermediate view model. The query regression test verifies the entire domain record, including omitted, null and empty parameter lists.

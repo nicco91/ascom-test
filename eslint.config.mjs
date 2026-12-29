@@ -57,7 +57,7 @@ export default defineConfig(
   },
   {
     files: ["apps/web/{app,features,shared}/**/*.{ts,tsx}"],
-    ignores: ["apps/web/app/api/**", "apps/web/**/server/**"],
+    ignores: ["apps/web/app/api/**", "apps/web/shared/server/**"],
     rules: { "no-restricted-imports": ["error", "@ascom/digistat"] },
   },
   prettier,

@@ -1,4 +1,4 @@
-import { getPatientRepository } from "../../../features/patients/server/patient-repository";
+import { getPatientRepository } from "../../../shared/server/patient-repository";
 import {
   apiError,
   PRIVATE_HEADERS,
