@@ -37,3 +37,5 @@ Installation runs Husky through the prepare script. The pre-commit hook lints st
 Run `pnpm coverage` to test both source trees with V8. Minimum coverage is 80% for statements, functions and lines and 75% for branches.
 
 Run `pnpm test:e2e` to build the app, serve it at `http://127.0.0.1:4173`, run Cypress in headless mode and stop the preview. Keep that port free. Installation downloads the Cypress binary.
+
+PRs to `develop` and `main` run **Workspace quality** on Linux. It checks commit messages, lint, formatting, types, tests with coverage, the production build and Cypress. No API credentials are required.

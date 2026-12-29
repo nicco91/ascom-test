@@ -37,3 +37,5 @@ Run Prettier separately to keep formatting independent from ESLint diagnostics. 
 Use one Vitest run across app and UI sources so untested modules count toward workspace thresholds. V8 collects coverage in Node without an instrumentation step. Keep its provider version aligned with Vitest.
 
 Cypress runs against a fresh production preview on a dedicated loopback port to avoid interfering with the development server. This costs a build per run. Intercept future API calls because preview has no authenticated development proxy.
+
+Use a single required GitHub Actions job with read-only repository access. This keeps the check name stable and avoids duplicate installs across jobs. A failure stops subsequent steps.

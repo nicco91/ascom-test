@@ -51,3 +51,5 @@ Verified lint and formatting. Both hooks rejected invalid input in isolated prob
 Coverage passed for the shell. A temporary untested UI module triggered the expected threshold failure.
 
 The Cypress smoke test passed against the production preview without credentials.
+
+The Workspace quality job targets PRs to develop and main. Register it as a required check after its first run. Verify protection before merging.
