@@ -45,3 +45,5 @@ Verified a clean frozen install with Node.js 26.15.1 and pnpm 12.30.1, UI entry 
 3. Enforce coverage across production sources.
 4. Run an independent Cypress smoke test.
 5. Check PRs on Linux and require the registered check on both target branches.
+
+Verified lint and formatting. Both hooks rejected invalid input in isolated probes.

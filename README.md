@@ -31,3 +31,5 @@ The repository includes three optional skills and a Codex MCP configuration. See
 ## Code quality
 
 Run `pnpm lint` and `pnpm format:check` from the root. Use `pnpm format` to apply formatting.
+
+Installation runs Husky through the prepare script. The pre-commit hook lints staged code and formats supported staged files. The commit-msg hook requires Conventional Commits such as `fix(web): restore keyboard focus`.
