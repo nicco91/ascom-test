@@ -215,3 +215,5 @@ Move repository composition to shared/server and group client reads and hooks un
 6. Simplify the route and query, verify boundaries and update documentation.
 
 Vitest resolves @/ to the web root, matching the TypeScript alias used by Next.js. Keep same-directory imports relative.
+
+The core use case accepts a PatientRepository and forwards cancellation and errors. Its tests require no network or framework.
