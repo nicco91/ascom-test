@@ -32,6 +32,7 @@ export default defineConfig(
   },
   {
     files: [
+      "apps/web/proxy*.ts",
       "apps/web/{app,features,security,composition-root,config}/**/*.{ts,tsx}",
     ],
     plugins: { "@next/next": nextPlugin },
@@ -59,6 +60,7 @@ export default defineConfig(
   },
   {
     files: [
+      "apps/web/proxy*.ts",
       "apps/web/{app,features,security,composition-root,config}/**/*.{ts,tsx}",
     ],
     ignores: ["apps/web/composition-root/**"],

@@ -5,12 +5,14 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     include: [
+      "apps/web/proxy.test.ts",
       "apps/web/{app,features,security,composition-root,config}/**/*.test.{ts,tsx}",
       "{apps,packages}/*/src/**/*.test.{ts,tsx}",
     ],
     coverage: {
       provider: "v8",
       include: [
+        "apps/web/proxy.ts",
         "apps/web/{app,features,security,composition-root,config}/**/*.{ts,tsx}",
         "{apps,packages}/*/src/**/*.{ts,tsx}",
       ],

@@ -4,7 +4,6 @@ import {
   PRIVATE_HEADERS,
   upstreamError,
 } from "@/app/api/_lib/api-response";
-import { validateRequestOrigin } from "@/security/validate-request-origin";
 
 export function HEAD() {
   return new Response(null, {
@@ -14,8 +13,6 @@ export function HEAD() {
 }
 
 export async function GET(request: Request) {
-  const rejection = validateRequestOrigin(request);
-  if (rejection) return rejection;
   if (new URL(request.url).search) return apiError(400);
 
   const services = getPatientServices();

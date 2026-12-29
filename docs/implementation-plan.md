@@ -219,3 +219,5 @@ Vitest resolves @/ to the web root, matching the TypeScript alias used by Next.j
 The core use case accepts a PatientRepository and forwards cancellation and errors. Its tests require no network or framework.
 
 Only the composition root imports the Digistat adapter. A core read error lets the HTTP layer classify failed reads independently of the provider. Credentials are checked at request time.
+
+Next.js Proxy applies the origin policy to /api/:path* before routing. Endpoint handlers retain query and method checks. Cypress probes both the patient endpoint and an unrelated nested API path.

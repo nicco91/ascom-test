@@ -4,6 +4,8 @@
     "next-env.d.ts",
     "app",
     "features",
+    "proxy.ts",
+    "proxy.test.ts",
     "security",
     "composition-root",
     "config",
