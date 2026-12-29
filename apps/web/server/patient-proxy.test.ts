@@ -46,12 +46,21 @@ test("rejects unauthorized routes, origins, methods and missing configuration lo
   expect(await probe(path, {}, {})).toEqual([503, ""]);
   expect(upstream).not.toHaveBeenCalled();
 });
+test("blocks unlisted patient actions before forwarding credentials", async () => {
+  expect(await probe("/api/Patient/Update", { method: "POST" })).toEqual([
+    404,
+    "",
+  ]);
+  expect(await probe("/api/Patient/Get/1")).toEqual([404, ""]);
+  expect(upstream).not.toHaveBeenCalled();
+});
 test("uses fixed upstream and server authorization", async () => {
   upstream.mockResolvedValueOnce(Response.json([]));
   expect(await probe()).toEqual([200, "[]"]);
   expect(upstream).toHaveBeenCalledWith(
     "https://mobile.digistat.it/CandidateApi/Patient/GetList",
     expect.objectContaining({
+      method: "GET",
       redirect: "error",
       headers: {
         Authorization:

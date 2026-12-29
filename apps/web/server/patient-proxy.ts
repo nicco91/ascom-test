@@ -2,6 +2,9 @@ import type { Connect } from "vite";
 
 const PATIENT_API_BASE_URL = "https://mobile.digistat.it/CandidateApi";
 
+const PATIENT_PATH = "/Patient";
+const PATIENT_ROUTES = [{ method: "GET", action: "GetList" }];
+
 export function patientProxy(
   env: Record<string, string>,
 ): Connect.NextHandleFunction {
@@ -22,12 +25,17 @@ export function patientProxy(
         req.headers["sec-fetch-site"] !== "same-origin")
     )
       return fail(403);
-    if (path !== "/api/Patient/GetList") return fail(404);
-    if (req.method !== "GET") return fail(405);
+    const route = PATIENT_ROUTES.find(
+      ({ action }) => path === `/api${PATIENT_PATH}/${action}`,
+    );
+    if (!route) return fail(404);
+    if (req.method !== route.method) return fail(405);
     const { PATIENT_API_USERNAME: user, PATIENT_API_PASSWORD: password } = env;
     if (!user || !password) return fail(503);
     try {
-      const upstream = await fetch(`${PATIENT_API_BASE_URL}/Patient/GetList`, {
+      const url = `${PATIENT_API_BASE_URL}${PATIENT_PATH}/${route.action}`;
+      const upstream = await fetch(url, {
+        method: route.method,
         headers: {
           Authorization:
             "Basic " + Buffer.from(user + ":" + password).toString("base64"),

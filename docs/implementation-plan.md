@@ -151,3 +151,5 @@ Wired TanStack Query into the application root. The list hook propagates cancell
 Local verification passed frozen installation, lint, formatting, types, 42 Vitest tests with coverage, both builds and two Cypress shell tests. A production build excluded synthetic credentials. openapi-typescript 7.13 declares TypeScript 5 as a peer. Regeneration was reproducible with workspace TypeScript 6.0.3.
 
 Standardized web source and test filenames on kebab-case, including the app entry component. Public identifiers remain unchanged.
+
+Centralized proxy actions and verified that unlisted reads and writes never reach the upstream.
