@@ -217,3 +217,5 @@ Move repository composition to shared/server and group client reads and hooks un
 Vitest resolves @/ to the web root, matching the TypeScript alias used by Next.js. Keep same-directory imports relative.
 
 The core use case accepts a PatientRepository and forwards cancellation and errors. Its tests require no network or framework.
+
+Only the composition root imports the Digistat adapter. A core read error lets the HTTP layer classify failed reads independently of the provider. Credentials are checked at request time.

@@ -1,4 +1,4 @@
-import { apiError } from "./api-response";
+import { apiError } from "@/app/api/_lib/api-response";
 
 function trustedOrigin(url: URL) {
   const configured = process.env.APP_ORIGIN;

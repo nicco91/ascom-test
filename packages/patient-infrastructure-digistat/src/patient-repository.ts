@@ -1,12 +1,6 @@
-import type { PatientRepository } from "@ascom/patient-core";
+import { PatientReadError, type PatientRepository } from "@ascom/patient-core";
 import { createDigistatClient } from "./client";
 import { mapPatients } from "./patient-mapper";
-
-export class DigistatReadError extends Error {
-  constructor() {
-    super("Unable to read patients from Digistat.");
-  }
-}
 
 export function createPatientRepository(
   username: string,
@@ -23,9 +17,9 @@ export function createPatientRepository(
         if (response.status === 200) return mapPatients(data);
       } catch {
         // Upstream errors and validation details can contain patient data.
-        throw new DigistatReadError();
+        throw new PatientReadError();
       }
-      throw new DigistatReadError();
+      throw new PatientReadError();
     },
   };
 }

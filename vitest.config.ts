@@ -5,13 +5,13 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     include: [
-      "apps/web/{app,features,shared}/**/*.test.{ts,tsx}",
+      "apps/web/{app,features,security,composition-root,config}/**/*.test.{ts,tsx}",
       "{apps,packages}/*/src/**/*.test.{ts,tsx}",
     ],
     coverage: {
       provider: "v8",
       include: [
-        "apps/web/{app,features,shared}/**/*.{ts,tsx}",
+        "apps/web/{app,features,security,composition-root,config}/**/*.{ts,tsx}",
         "{apps,packages}/*/src/**/*.{ts,tsx}",
       ],
       exclude: [

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { afterEach, expect, test, vi } from "vitest";
-import { createPatientRepository, DigistatReadError } from "./index";
+import { PatientReadError } from "@ascom/patient-core";
+import { createPatientRepository } from "./index";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -33,6 +34,6 @@ test.each([Response.json([{}]), new Response("private", { status: 403 })])(
     vi.stubGlobal("fetch", async () => response);
     await expect(
       createPatientRepository("test", "synthetic").getPatients(),
-    ).rejects.toEqual(new DigistatReadError());
+    ).rejects.toEqual(new PatientReadError());
   },
 );

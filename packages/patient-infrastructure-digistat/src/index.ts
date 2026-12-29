@@ -1,4 +1,1 @@
-export {
-  createPatientRepository,
-  DigistatReadError,
-} from "./patient-repository";
+export { createPatientRepository } from "./patient-repository";

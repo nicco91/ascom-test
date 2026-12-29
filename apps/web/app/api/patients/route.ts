@@ -1,10 +1,10 @@
-import { getPatientRepository } from "@/shared/server/patient-repository";
+import { getPatientServices } from "@/composition-root/patients";
 import {
   apiError,
   PRIVATE_HEADERS,
   upstreamError,
-} from "@/shared/server/api-response";
-import { validateRequestOrigin } from "@/shared/server/validate-request-origin";
+} from "@/app/api/_lib/api-response";
+import { validateRequestOrigin } from "@/security/validate-request-origin";
 
 export function HEAD() {
   return new Response(null, {
@@ -18,10 +18,10 @@ export async function GET(request: Request) {
   if (rejection) return rejection;
   if (new URL(request.url).search) return apiError(400);
 
-  const repository = getPatientRepository();
-  if (!repository) return apiError(503);
+  const services = getPatientServices();
+  if (!services) return apiError(503);
   try {
-    const patients = await repository.getPatients(request.signal);
+    const patients = await services.getPatients(request.signal);
     return Response.json(patients, { headers: PRIVATE_HEADERS });
   } catch (error) {
     return upstreamError(error);

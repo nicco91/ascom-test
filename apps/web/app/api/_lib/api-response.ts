@@ -1,4 +1,4 @@
-import { DigistatReadError } from "@ascom/patient-infrastructure-digistat";
+import { PatientReadError } from "@ascom/patient-core";
 
 export const PRIVATE_HEADERS = { "Cache-Control": "private, no-store" };
 
@@ -7,6 +7,6 @@ export function apiError(status: number) {
 }
 
 export function upstreamError(error: unknown) {
-  if (error instanceof DigistatReadError) return apiError(502);
+  if (error instanceof PatientReadError) return apiError(502);
   throw error;
 }

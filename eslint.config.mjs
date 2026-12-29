@@ -31,7 +31,9 @@ export default defineConfig(
     extends: [refresh.configs.vite],
   },
   {
-    files: ["apps/web/{app,features,shared}/**/*.{ts,tsx}"],
+    files: [
+      "apps/web/{app,features,security,composition-root,config}/**/*.{ts,tsx}",
+    ],
     plugins: { "@next/next": nextPlugin },
     settings: { next: { rootDir: "apps/web/" } },
     rules: nextPlugin.configs["core-web-vitals"].rules,
@@ -56,8 +58,10 @@ export default defineConfig(
     },
   },
   {
-    files: ["apps/web/{app,features,shared}/**/*.{ts,tsx}"],
-    ignores: ["apps/web/app/api/**", "apps/web/shared/server/**"],
+    files: [
+      "apps/web/{app,features,security,composition-root,config}/**/*.{ts,tsx}",
+    ],
+    ignores: ["apps/web/composition-root/**"],
     rules: {
       "no-restricted-imports": [
         "error",
