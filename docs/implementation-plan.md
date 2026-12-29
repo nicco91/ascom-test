@@ -53,3 +53,12 @@ Coverage passed for the shell. A temporary untested UI module triggered the expe
 The Cypress smoke test passed against the production preview without credentials.
 
 The Workspace quality job targets PRs to develop and main. Register it as a required check after its first run. Verify protection before merging.
+
+## UI foundation breakdown approved
+
+Quality checks merged in PR #4 at `f0cea97`.
+
+1. Share a light Tailwind theme and typography through the UI package.
+2. Configure shadcn aliases, class utilities and Lucide.
+3. Build Storybook locally and in CI.
+4. Export a tested Button with keyboard support and stories.

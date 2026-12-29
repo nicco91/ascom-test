@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
   },
   "scripts": {
     "typecheck": "tsc"
   },
   "devDependencies": {
+    "tailwindcss": "^4.3.5",
     "typescript": "catalog:"
   }
 }
