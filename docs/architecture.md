@@ -43,3 +43,5 @@ Use a single required GitHub Actions job with read-only repository access. This 
 The UI package owns the light Tailwind theme. Importing its CSS in each Vite consumer keeps styles consistent without a separate CSS build. Explicit source scanning includes workspace components even through symlinks.
 
 The shadcn manifests route shared components into packages/ui. Use cn to merge conditional classes and consumer overrides. This adds clsx and tailwind-merge but avoids maintaining Tailwind conflict rules.
+
+Storybook runs within packages/ui using the same Tailwind plugin as the app. It builds independently in CI to catch broken stories without bundling the explorer into the app. The workspace uses the platform binary for esbuild with its installation script disabled.

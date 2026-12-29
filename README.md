@@ -15,7 +15,7 @@ Run these commands from the workspace root.
 - `pnpm test` runs Vitest once with jsdom.
 - `pnpm build` writes the production bundle to `apps/web/dist`.
 
-The shell requires no credentials. Patient data, the API proxy and Storybook are planned for later features.
+The shell requires no credentials. Patient data and the API proxy are planned for later features.
 
 ## Project guide
 
@@ -38,4 +38,8 @@ Run `pnpm coverage` to test both source trees with V8. Minimum coverage is 80% f
 
 Run `pnpm test:e2e` to build the app, serve it at `http://127.0.0.1:4173`, run Cypress in headless mode and stop the preview. Keep that port free. Installation downloads the Cypress binary.
 
-PRs to `develop` and `main` run **Workspace quality** on Linux. It checks commit messages, lint, formatting, types, tests with coverage, the production build and Cypress. No API credentials are required.
+PRs to `develop` and `main` run **Workspace quality** on Linux. It checks commit messages, lint, formatting, types, tests with coverage, the Storybook and production builds and Cypress. No API credentials are required.
+
+## Component development
+
+Run `pnpm storybook` and open http://127.0.0.1:6006 to inspect the shared theme and stories. Run `pnpm build-storybook` to generate the static site in `packages/ui/dist/storybook`.

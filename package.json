@@ -16,7 +16,9 @@
     "format:check": "prettier --check .",
     "prepare": "husky",
     "coverage": "vitest run --coverage",
-    "test:e2e": "pnpm build && start-server-and-test \"apps/web/node_modules/.bin/vite preview apps/web --host 127.0.0.1 --port 4173 --strictPort\" http://127.0.0.1:4173 \"cypress run\""
+    "test:e2e": "pnpm build && start-server-and-test \"apps/web/node_modules/.bin/vite preview apps/web --host 127.0.0.1 --port 4173 --strictPort\" http://127.0.0.1:4173 \"cypress run\"",
+    "storybook": "pnpm --filter @ascom/ui storybook",
+    "build-storybook": "pnpm --filter @ascom/ui build-storybook"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

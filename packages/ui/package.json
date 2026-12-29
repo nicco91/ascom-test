@@ -8,14 +8,24 @@
     "./lib/utils": "./src/lib/utils.ts"
   },
   "scripts": {
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "storybook": "storybook dev --host 127.0.0.1 --port 6006 --no-open",
+    "build-storybook": "storybook build -o dist/storybook"
   },
   "devDependencies": {
+    "@storybook/react-vite": "^11.1.1",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "storybook": "^11.1.1",
     "tailwindcss": "^4.3.5",
     "typescript": "catalog:",
-    "react": "catalog:",
-    "@types/react": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "react-dom": "catalog:",
+    "vite": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@testing-library/dom": "catalog:",
+    "@testing-library/react": "catalog:"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.6",
