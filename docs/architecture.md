@@ -33,3 +33,5 @@ Vite consumes the private UI package directly through its TypeScript entry point
 ## Quality tooling
 
 Run Prettier separately to keep formatting independent from ESLint diagnostics. The Prettier config disables conflicting lint rules without running a formatter inside ESLint.
+
+Use one Vitest run across app and UI sources so untested modules count toward workspace thresholds. V8 collects coverage in Node without an instrumentation step. Keep its provider version aligned with Vitest.
