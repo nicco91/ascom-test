@@ -10,7 +10,7 @@ Use Node.js 26.15.1 (see `.nvmrc`) and pnpm 12.30.1. From the repository root ru
 
 Run these commands from the workspace root.
 
-- `pnpm dev` starts the Next.js App Router on loopback. Open the URL printed by Vite.
+- `pnpm dev` starts the Next.js App Router on loopback. Open the URL printed by Next.js.
 - `pnpm typecheck` checks the web, showcase and UI packages.
 - `pnpm test` runs Vitest once with jsdom.
 - `pnpm build` writes the production bundle to `apps/web/.next`.
@@ -36,7 +36,7 @@ Installation runs Husky through the prepare script. The pre-commit hook lints st
 
 Run `pnpm coverage` to test both source trees with V8. Minimum coverage is 80% for statements, functions and lines and 75% for branches.
 
-Run `pnpm test:e2e` to build the app, serve it at `http://127.0.0.1:4173`, run Cypress in headless mode and stop the preview. Keep that port free. Installation downloads the Cypress binary.
+Run `pnpm test:e2e` to build the app, serve it at `http://127.0.0.1:4173`, run Cypress in headless mode and stop the Next.js server. Keep that port free. Installation downloads the Cypress binary.
 
 PRs to `develop` and `main` run **Workspace quality** on Linux. It checks commit messages, lint, formatting, types, tests with coverage, the Storybook and production builds and Cypress. No API credentials are required.
 
