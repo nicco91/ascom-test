@@ -2,7 +2,12 @@ import { Buffer } from "node:buffer";
 import createClient from "openapi-fetch";
 import type { paths } from "./generated/openapi.generated";
 
-export function createDigistatClient(username: string, password: string) {
+export interface DigistatConfig {
+  readonly username: string;
+  readonly password: string;
+}
+
+export function createDigistatClient({ username, password }: DigistatConfig) {
   return createClient<paths>({
     baseUrl: "https://mobile.digistat.it/CandidateApi",
     headers: {

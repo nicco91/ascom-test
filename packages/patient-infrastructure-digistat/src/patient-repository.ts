@@ -1,12 +1,11 @@
 import { PatientReadError, type PatientRepository } from "@ascom/patient-core";
-import { createDigistatClient } from "./client";
+import { createDigistatClient, type DigistatConfig } from "./client";
 import { mapPatients } from "./patient-mapper";
 
 export function createPatientRepository(
-  username: string,
-  password: string,
+  config: DigistatConfig,
 ): PatientRepository {
-  const api = createDigistatClient(username, password);
+  const api = createDigistatClient(config);
   return {
     async getPatients(signal) {
       const timeout = AbortSignal.timeout(15000);

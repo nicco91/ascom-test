@@ -5,9 +5,6 @@ import { getPatientCredentials } from "@/config/server";
 export function getPatientServices() {
   const credentials = getPatientCredentials();
   if (!credentials) return;
-  const repository = createPatientRepository(
-    credentials.username,
-    credentials.password,
-  );
+  const repository = createPatientRepository(credentials);
   return { getPatients: createGetPatients(repository) };
 }

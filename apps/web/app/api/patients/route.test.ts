@@ -48,6 +48,9 @@ test("rejects unsupported inputs and missing credentials locally", async () => {
   expect((await GET(request("?url=x"))).status).toBe(400);
   vi.stubEnv("PATIENT_API_PASSWORD", undefined);
   expect((await GET(request())).status).toBe(503);
+  vi.stubEnv("PATIENT_API_PASSWORD", "synthetic");
+  vi.stubEnv("PATIENT_API_USERNAME", "");
+  expect((await GET(request())).status).toBe(503);
   expect(upstream).not.toHaveBeenCalled();
 });
 test.each([

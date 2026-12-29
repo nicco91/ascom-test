@@ -12,7 +12,10 @@ test("requests only the fixed list URL using server credentials", async () => {
     Response.json([{ id: 1, parameters: null }]),
   );
   vi.stubGlobal("fetch", upstream);
-  const repository = createPatientRepository("synthetic", "test");
+  const repository = createPatientRepository({
+    username: "synthetic",
+    password: "test",
+  });
   expect(await repository.getPatients(new AbortController().signal)).toEqual([
     { id: 1, parameters: null },
   ]);
@@ -33,7 +36,10 @@ test.each([Response.json([{}]), new Response("private", { status: 403 })])(
   async (response) => {
     vi.stubGlobal("fetch", async () => response);
     await expect(
-      createPatientRepository("test", "synthetic").getPatients(),
+      createPatientRepository({
+        username: "test",
+        password: "synthetic",
+      }).getPatients(),
     ).rejects.toEqual(new PatientReadError());
   },
 );
