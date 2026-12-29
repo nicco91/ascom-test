@@ -53,4 +53,4 @@ Reject malformed lists and missing or duplicate patient identities. Preserve nul
 
 GET /api/patients is the only supported browser operation. Return 503 for missing credentials and 502 for invalid or failed upstream responses. Never cache patient data in HTTP caches.
 
-Accept same-origin patient reads on the configured HTTP or HTTPS origin. Reject invalid origin configuration, conflicting Host or Origin headers and foreign fetch metadata with 403 before contacting Digistat. Keep loopback HTTP as the local default.
+Apply origin validation before routing all API paths, including nested paths. Accept same-origin patient reads on the configured HTTP or HTTPS origin. Reject invalid origin configuration, conflicting Host or Origin headers and foreign fetch metadata with 403 before contacting Digistat. Keep loopback HTTP as the local default.

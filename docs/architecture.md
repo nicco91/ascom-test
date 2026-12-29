@@ -18,13 +18,13 @@ The browser reads GET /api/patients. Both Next.js servers bind to 127.0.0.1. Rej
 
 ## Package boundaries
 
-Use the optional Next.js root layout convention in apps/web to keep app, features and shared adjacent. Libraries retain src directories. TypeScript paths resolve shadcn aliases from the web root. ESLint, Vitest and coverage include those directories explicitly.
+Next.js, TypeScript and Vitest resolve `@/` to apps/web. Keep relative imports within each directory. This avoids deep paths when moving route handlers or feature code. Libraries retain src directories and publish narrow workspace exports.
 
-- @ascom/patient-core owns Patient, Parameter, their Zod validation and PatientRepository. It has no framework, generated types or transport dependency. Preserve nullable values to avoid changing unedited fields.
+- @ascom/patient-core owns Patient, Parameter, their Zod validation, PatientRepository and the getPatients use case. Inject the repository manually to test cancellation and failures without HTTP or a dependency injection container. The use case currently delegates a single read and provides a place for future application rules.
 - @ascom/patient-infrastructure-digistat depends on the domain and implements its repository contract. The wire fields already match the model, so the mapper validates unknown input and checks generated type compatibility without copying fields. The package disables browser resolution. It receives credentials from the server at runtime.
-- apps/web owns configuration, HTTP status codes, the REST endpoint and presentation. Compose repositories in apps/web/shared/server so feature code stays browser-facing. Cache validated patients directly to preserve missing, null and empty values without duplicating each record in a view model. This adds workspace wiring but isolates upstream changes from UI code. A separate use-case package would duplicate the only read operation.
+- apps/web/composition-root/patients.ts binds the use case to Digistat for each request using server configuration. Only this module imports the adapter. A core PatientReadError allows the HTTP layer to map failures without knowing the provider. The hook reads the local REST endpoint and stores validated patients directly, preserving absent and nullable values.
 
-The request guard pins APP_ORIGIN when configured. Compare scheme, host and port and reject mismatched browser metadata. By default accept only HTTP on 127.0.0.1 for local development and production tests. Next.js rewrites loopback IPs to localhost in request URLs, so restore the IP only for matching Host headers. An HTTPS origin requires actual HTTPS and trusted hosting configuration. Never infer a trusted origin from arbitrary forwarded headers.
+Next.js Proxy applies the origin guard to `/api/:path*`. This covers future routes by default. Keep method and input validation in the handlers. Tests exercise the guard independently and through the production server. The request guard pins APP_ORIGIN when configured. Compare scheme, host and port and reject mismatched browser metadata. By default accept only HTTP on 127.0.0.1 for local development and production tests. Next.js rewrites loopback IPs to localhost in request URLs, so restore the IP only for matching Host headers. An HTTPS origin requires actual HTTPS and trusted hosting configuration. Never infer a trusted origin from arbitrary forwarded headers.
 
 ## Dealing with incomplete response schemas
 

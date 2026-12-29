@@ -221,3 +221,7 @@ The core use case accepts a PatientRepository and forwards cancellation and erro
 Only the composition root imports the Digistat adapter. A core read error lets the HTTP layer classify failed reads independently of the provider. Credentials are checked at request time.
 
 Next.js Proxy applies the origin policy to /api/:path* before routing. Endpoint handlers retain query and method checks. Cypress probes both the patient endpoint and an unrelated nested API path.
+
+The browser hook owns the same-origin fetch. Its MSW tests verify failures do not expose response bodies. The Route Handler uses the service from the composition root and retains endpoint-specific checks.
+
+Local verification passed frozen installation, lint, formatting, types, 63 Vitest tests with 96.73% branch coverage, both builds and five Cypress checks. The development server returned 503 without credentials. Static assets contained neither the synthetic credentials nor the upstream hostname.

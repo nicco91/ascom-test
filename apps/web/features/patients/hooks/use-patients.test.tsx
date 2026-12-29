@@ -49,10 +49,18 @@ test("accepts an empty collection", async () => {
 test.each([
   ["malformed payload", HttpResponse.json({})],
   ["invalid JSON", new HttpResponse("{")],
-  ["HTTP failure", new HttpResponse(null, { status: 500 })],
   ["network failure", HttpResponse.error()],
 ] as const)("reports %s", async (_, response) => {
   const result = read(response);
   await waitFor(() => expect(result.current.isError).toBe(true));
+  expect(result.current.data).toBeUndefined();
+});
+
+test("reports the HTTP status without exposing the response body", async () => {
+  const result = read(new HttpResponse("private", { status: 503 }));
+  await waitFor(() => expect(result.current.isError).toBe(true));
+  expect(result.current.error?.message).toBe(
+    "Unable to load patients (HTTP 503).",
+  );
   expect(result.current.data).toBeUndefined();
 });
