@@ -2,9 +2,9 @@
 
 A frontend engineering exercise for browsing patient records, identifying parameter alarms and editing demographic details.
 
-## Current status
+## Setup
 
-The repository contains the project documentation and development rules. The pnpm workspace has not been scaffolded yet. There are no install, development, Storybook, build or test scripts to run at this revision.
+Use Node.js 26.15.1 (see `.nvmrc`) and pnpm 12.30.1. From the repository root run `pnpm install --frozen-lockfile`.
 
 ## Local development and testing
 
