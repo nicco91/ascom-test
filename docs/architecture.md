@@ -63,3 +63,5 @@ Keep the shadcn Table semantic and independent of grid state. Its scroll contain
 Use the umbrella radix-ui dependency for shared primitives to match the registry imports and avoid separate direct packages. This increases the install footprint. Badge shares the Button focus treatment and separates its variant helper for Fast Refresh.
 
 The display primitives use New York registry output from the shadcn CLI. Skeleton hides decorative content and limits animation to motion-safe contexts. Separator uses Radix semantics directly. The Vite SPA needs no React Server Component directive.
+
+Use the official shadcn New York Neutral light theme as the interim baseline in both consumers. The global border rule maps uncolored borders to the border token. Otherwise Tailwind uses currentColor and makes table dividers as dark as text. Defer custom branding until theme review.

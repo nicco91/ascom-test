@@ -36,3 +36,5 @@ Status badges must communicate meaning through text even when color and decorati
 Keep Skeleton decorative and respect reduced motion. Provide one accessible loading status per group of placeholders.
 
 Separators are decorative by default. Allow semantic boundaries and both orientations.
+
+Use the shared shadcn Neutral light theme in the app and showcase pending design review. Table dividers use the theme border color.

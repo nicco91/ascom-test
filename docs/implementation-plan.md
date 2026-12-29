@@ -100,3 +100,5 @@ Run focused tests per component, inspect Storybook at desktop and mobile widths,
 Added Table, Badge, Skeleton and Separator from the official shadcn registry. The approved radix-ui package supplies both Slot and Separator. Nine new stories cover the four components.
 
 Reviewed the showcase at 320 and 1280 pixels. A temporary Cypress probe observed ArrowRight without scrolling in Electron and Chrome. Direct browser verification confirmed that Tab focuses the narrow table and the arrow keys scroll its contents in both directions. Keep native keyboard scrolling in the browser review.
+
+Applied the default shadcn Neutral light theme. Compared Table against the registry and verified in Storybook that row dividers use the border token while text uses foreground.
