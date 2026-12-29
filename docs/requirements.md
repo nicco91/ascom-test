@@ -30,3 +30,5 @@ Organize the showcase navigation by Atomic Design level. Expose Button and Color
 ## Shared display components
 
 Use semantic headings, captions and keyboard-accessible horizontal scrolling for tables. Demonstrate empty content and narrow layouts in the showcase.
+
+Status badges must communicate meaning through text even when color and decorative icons are unavailable.
