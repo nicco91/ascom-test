@@ -102,3 +102,5 @@ Added Table, Badge, Skeleton and Separator from the official shadcn registry. Th
 Reviewed the showcase at 320 and 1280 pixels. A temporary Cypress probe observed ArrowRight without scrolling in Electron and Chrome. Direct browser verification confirmed that Tab focuses the narrow table and the arrow keys scroll its contents in both directions. Keep native keyboard scrolling in the browser review.
 
 Applied the default shadcn Neutral light theme. Compared Table against the registry and verified in Storybook that row dividers use the border token while text uses foreground.
+
+Showcase review renamed the populated table story to Default. Empty keeps its accessible caption visually hidden and Narrow demonstrates horizontal scrolling in a constrained container. Variants stories label each example with its variant name.

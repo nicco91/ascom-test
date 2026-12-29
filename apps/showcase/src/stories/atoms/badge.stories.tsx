@@ -9,13 +9,13 @@ export default {
 export const Variants: StoryObj = {
   render: () => (
     <div className="flex flex-wrap gap-3">
-      <Badge>Active</Badge>
-      <Badge variant="secondary">Draft</Badge>
-      <Badge variant="outline">Pending</Badge>
-      <Badge variant="destructive">Overdue</Badge>
-      <Badge variant="ghost">Archived</Badge>
+      <Badge>Default</Badge>
+      <Badge variant="secondary">Secondary</Badge>
+      <Badge variant="outline">Outline</Badge>
+      <Badge variant="ghost">Ghost</Badge>
+      <Badge variant="destructive">Destructive</Badge>
       <Badge variant="link" asChild>
-        <a href="#history">History</a>
+        <a href="#history">Link</a>
       </Badge>
     </div>
   ),

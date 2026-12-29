@@ -22,7 +22,12 @@ const items = [
 function inventory(rows: typeof items) {
   return (
     <Table aria-labelledby="inventory-title">
-      <TableCaption id="inventory-title">Inventory by location</TableCaption>
+      <TableCaption
+        id="inventory-title"
+        className={rows.length === 0 ? "sr-only" : undefined}
+      >
+        Inventory by location
+      </TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead scope="col">Item</TableHead>
@@ -65,7 +70,7 @@ function inventory(rows: typeof items) {
     </Table>
   );
 }
-export const Inventory: StoryObj = { render: () => inventory(items) };
+export const Default: StoryObj = { render: () => inventory(items) };
 export const Empty: StoryObj = { render: () => inventory([]) };
 export const Narrow: StoryObj = {
   render: () => <div className="max-w-64">{inventory(items)}</div>,
