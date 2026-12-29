@@ -1,4 +1,4 @@
-# Patient management SPA
+# Patient management app
 
 A frontend engineering exercise for browsing patient records, identifying parameter alarms and editing demographic details.
 
@@ -10,12 +10,12 @@ Use Node.js 26.15.1 (see `.nvmrc`) and pnpm 12.30.1. From the repository root ru
 
 Run these commands from the workspace root.
 
-- `pnpm dev` starts the React shell on loopback. Open the URL printed by Vite.
+- `pnpm dev` starts the Next.js App Router on loopback. Open the URL printed by Vite.
 - `pnpm typecheck` checks the web, showcase and UI packages.
 - `pnpm test` runs Vitest once with jsdom.
-- `pnpm build` writes the production bundle to `apps/web/dist`.
+- `pnpm build` writes the production bundle to `apps/web/.next`.
 
-The shell requires no credentials. For local reads copy apps/web/.env.example to apps/web/.env.local, fill in both Basic Auth values and restart Vite. Use 127.0.0.1. Only GET /api/Patient/GetList is proxied. Missing credentials return 503. Preview and production builds have no proxy.
+The shell requires no credentials.
 
 ## Project guide
 
