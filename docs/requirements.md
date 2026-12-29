@@ -50,3 +50,5 @@ Provide named loading states, readable inline alerts and announced notifications
 Only GET /Patient/GetList is needed for the initial read integration. Defer authenticated writes to patient editing.
 
 Reject malformed lists and missing or duplicate patient identities. Preserve nullable fields and treat absent or null parameter lists as empty for display.
+
+GET /api/patients is the only supported browser operation. Return 503 for missing credentials and 502 for invalid or failed upstream responses. Never cache patient data in HTTP caches.

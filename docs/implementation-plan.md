@@ -172,3 +172,5 @@ Keep Vite for Storybook and Vitest. No deployment or write endpoint is included.
 Switched the web shell to App Router with shared CSS and an isolated query provider. The development server responded on loopback and the production build and shell tests passed.
 
 Added the server-side typed Digistat read operation. Validate the original array before forwarding it and normalize display fields only in the browser.
+
+The GET /api/patients Route Handler now owns upstream access. Synthetic MSW tests exercise both sides of the HTTP boundary.

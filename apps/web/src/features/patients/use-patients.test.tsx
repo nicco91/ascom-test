@@ -16,7 +16,7 @@ afterAll(() => server.close());
 function read(response: Response) {
   server.use(
     http.get(
-      new URL("/api/Patient/GetList", window.location.origin).href,
+      new URL("/api/patients", window.location.origin).href,
       () => response,
     ),
   );

@@ -1,9 +1,11 @@
 import { parsePatients } from "./patients";
-import { api } from "../../shared/api/client";
 
 export async function getPatients(signal?: AbortSignal) {
-  const { data, response } = await api.GET("/Patient/GetList", { signal });
+  const response = await fetch(
+    new URL("/api/patients", window.location.origin),
+    { signal, cache: "no-store" },
+  );
   if (!response.ok)
     throw new Error(`Unable to load patients (HTTP ${response.status}).`);
-  return parsePatients(data);
+  return parsePatients(await response.json());
 }

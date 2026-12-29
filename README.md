@@ -15,7 +15,7 @@ Run these commands from the workspace root.
 - `pnpm test` runs Vitest once with jsdom.
 - `pnpm build` writes the production bundle to `apps/web/.next`.
 
-The shell requires no credentials.
+The shell requires no credentials. For local patient reads copy `apps/web/.env.example` to `apps/web/.env.local`, set both Basic Auth values and restart Next.js. The browser requests `GET /api/patients` on 127.0.0.1. Missing credentials return 503. Keep the application local.
 
 ## Project guide
 
