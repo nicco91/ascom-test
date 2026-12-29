@@ -3,12 +3,3 @@
 .env
 .env.*
 !.env.example
-
-# Local copies installed by pnpm setup:agent
-/.agents/skills/
-
-# Personal coding assistant settings
-/.codex/config.toml
-/.claude/
-/.mcp.json
-/.vscode/mcp.json

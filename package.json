@@ -1,7 +1,0 @@
-{
-  "name": "ascom-test",
-  "private": true,
-  "scripts": {
-    "setup:agent": "node scripts/setup-agent.mjs"
-  }
-}
