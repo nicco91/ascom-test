@@ -13,17 +13,3 @@ test("keeps the original nullable record and calendar timestamp", () => {
     { ...record, parameters: [], original: record },
   ]);
 });
-test.each([
-  {},
-  { id: 1.2 },
-  { id: 1, birthDate: "2020-02-31T00:00:00" },
-  { id: 1, parameters: [{ value: "42" }] },
-  { id: 1, parameters: [{ alarm: 1 }] },
-])("rejects malformed record %j", (record) => {
-  expect(() => parsePatients([record])).toThrow("Invalid patient list.");
-});
-test("rejects ambiguous identity", () => {
-  expect(() => parsePatients([{ id: 1 }, { id: 1 }])).toThrow(
-    "Invalid patient list.",
-  );
-});

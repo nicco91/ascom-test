@@ -1,5 +1,5 @@
 export default {
   agentRules: false,
   experimental: { agentUpgrade: false },
-  transpilePackages: ["@ascom/ui"],
+  transpilePackages: ["@ascom/domain", "@ascom/ui"],
 };

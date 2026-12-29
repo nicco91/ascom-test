@@ -188,3 +188,5 @@ Verified credential-free development returns 503 for GET /api/patients. The brow
 4. Share trusted origin checks for HTTP and HTTPS.
 5. Compose the repository in a thin Route Handler and align browser reads.
 6. Verify boundaries, coverage, builds and documentation.
+
+Domain models and the repository contract now compile independently. Keep nullable parameter lists intact in the domain and normalize them for display in the web feature.

@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import createClient from "openapi-fetch";
 import type { paths } from "../../../shared/api/openapi.generated";
-import { validatePatients } from "../patients";
+import { validatePatients } from "@ascom/domain";
 
 const BASE_URL = "https://mobile.digistat.it/CandidateApi";
 
