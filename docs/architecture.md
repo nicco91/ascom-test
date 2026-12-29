@@ -77,3 +77,5 @@ Use the shadcn New York registry and the existing Radix and Lucide packages. Use
 Keep destructive alert descriptions at full opacity for legibility on white. Pair the color with an icon and explanatory text.
 
 Keep Radix focus management and native portals. Bound modal content to the dynamic viewport and allow scrolling to keep actions reachable on short screens. Enlarge the icon close target to 24 pixels and use the foreground token for its focus ring.
+
+Expose Sonner through the UI entry point so consumers can mount a single Toaster and call toast. Fix the theme to light instead of adding next-themes for system preferences outside project scope. Keep persistent errors next to the relevant action since toasts are temporary.

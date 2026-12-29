@@ -125,3 +125,5 @@ Added 15 stories across Atoms and Molecules. Verified label focus, keyboard sele
 3. Dialog with form and scrollable examples.
 4. Alert Dialog with explicit confirmation and cancellation.
 5. Sonner with five notification examples and the approved sonner dependency.
+
+Verified focus cycling with Tab and Shift+Tab, Escape restoration, initial Cancel focus for destructive confirmation and a visible dismissible toast. The scrollable dialog fits a 320 × 480 viewport. Restarted the local showcase and matched all 44 stories to the static build, including 15 new feedback stories.
