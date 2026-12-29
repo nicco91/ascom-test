@@ -3,3 +3,6 @@
 .env
 .env.*
 !.env.example
+
+# Local copies installed by pnpm setup:agent
+/.agents/skills/

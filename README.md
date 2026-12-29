@@ -18,3 +18,7 @@ The UI package will provide Storybook examples. Vitest and Cypress will use synt
 - [Architecture and trade-offs](docs/architecture.md)
 - [Implementation status and approvals](docs/implementation-plan.md)
 - [Contributor and agent instructions](AGENTS.md)
+
+## Optional agent setup
+
+With Node.js, Git and pnpm installed, run `pnpm setup:agent` to install or verify the three project skills. See [Agent setup](docs/agent-setup.md) for prerequisites, MCP configuration and troubleshooting. This step is optional for application development.
