@@ -3,7 +3,7 @@ import { renderHook, cleanup, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vitest";
-import { usePatients } from "./usePatients";
+import { usePatients } from "./use-patients";
 
 const server = setupServer();
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));

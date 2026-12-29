@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getPatients } from "./getPatients";
+import { getPatients } from "./get-patients";
 
 export function usePatients() {
   return useQuery({

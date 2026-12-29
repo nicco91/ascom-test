@@ -23,6 +23,8 @@ Update README.md in the same task whenever prerequisites, setup, configuration, 
 
 ## Code quality and UX
 
+- Use kebab-case for project file and directory names, including components, hooks and tests. Preserve dot suffixes such as .test.tsx and .stories.tsx, standard filenames such as README.md and AGENTS.md, and names required by tooling. Use PascalCase for React components and types, camelCase for functions, hooks and variables, and UPPER_SNAKE_CASE for global constants.
+
 - Enable strict TypeScript. Prefer unknown with narrowing over any. Justify assertions. Never silence compiler, lint or test failures to pass checks.
 - Use function components and hooks. Keep state near its consumers, derive values during render and avoid speculative memoization. Separate data access from presentation.
 - Prefer simple solutions, avoid repetition and premature abstractions, and remove dead or commented-out code. Keep unrelated refactors out of scope. Use ESLint and Prettier.

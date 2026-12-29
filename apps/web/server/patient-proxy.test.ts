@@ -2,7 +2,7 @@
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { afterEach, expect, test, vi } from "vitest";
-import { patientProxy } from "./patientProxy";
+import { patientProxy } from "./patient-proxy";
 
 const request = globalThis.fetch;
 const upstream = vi.fn<typeof fetch>();

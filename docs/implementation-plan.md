@@ -149,3 +149,5 @@ Implemented Zod validation and patient mapping with synthetic identity, date and
 Wired TanStack Query into the application root. The list hook propagates cancellation and surfaces failures immediately. MSW 2 matches Vitest and uses Node interception, so browser worker installation is disabled.
 
 Local verification passed frozen installation, lint, formatting, types, 42 Vitest tests with coverage, both builds and two Cypress shell tests. A production build excluded synthetic credentials. openapi-typescript 7.13 declares TypeScript 5 as a peer. Regeneration was reproducible with workspace TypeScript 6.0.3.
+
+Standardized web source and test filenames on kebab-case, including the app entry component. Public identifiers remain unchanged.
