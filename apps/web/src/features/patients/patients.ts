@@ -20,10 +20,14 @@ const list = z
   .array(patient)
   .refine((rows) => new Set(rows.map((row) => row.id)).size === rows.length);
 
-export function parsePatients(input: unknown) {
+export function validatePatients(input: unknown) {
   const result = list.safeParse(input);
   if (!result.success) throw new Error("Invalid patient list.");
-  return result.data.map((original) => ({
+  return result.data;
+}
+
+export function parsePatients(input: unknown) {
+  return validatePatients(input).map((original) => ({
     ...original,
     parameters: original.parameters ?? [],
     original,

@@ -170,3 +170,5 @@ PR #9 merged at `2a1b11d`. Insert the migration before patient-list. Approved de
 Keep Vite for Storybook and Vitest. No deployment or write endpoint is included.
 
 Switched the web shell to App Router with shared CSS and an isolated query provider. The development server responded on loopback and the production build and shell tests passed.
+
+Added the server-side typed Digistat read operation. Validate the original array before forwarding it and normalize display fields only in the browser.
