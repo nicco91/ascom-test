@@ -14,8 +14,17 @@ The installer retrieves React Best Practices and Web Design Guidelines from [Ver
 
 A mismatch stops setup without replacing the affected directory. Inspect local changes and move the directory outside the project before reinstalling. To upgrade, review the upstream diff, update the commit and expected hashes in the installer and test a fresh installation before opening a PR.
 
-## Codex MCP servers
+## Using your preferred assistant
 
-Review `.codex/config.toml` before trusting the project. Codex launches Context7 for library documentation and shadcn for registry queries via npx. First startup requires npm registry access. Run `codex mcp list` in the trusted project to verify both entries. Start a new session if necessary.
+The installer only writes skills to `.agents/skills/`. If your assistant does not discover that directory, use its own instructions to register the skills you need. See [AGENTS.md](../AGENTS.md) for shared project conventions.
 
-Keep credentials in local environment variables. Never include credentials or patient records in tool requests. The MCP configuration is shared so collaborators can use the same server versions without copying personal settings.
+## Optional MCP servers
+
+Configure these in your preferred client only if useful. The installer does not configure or launch MCP servers.
+
+| Server | Purpose | Tested command |
+| --- | --- | --- |
+| Context7 | Library documentation | `npx -y @upstash/context7-mcp@4.9.21` |
+| shadcn | UI registry searches | `npx -y shadcn@4.24.1 mcp` |
+
+Keep personal settings and credentials local. Never include credentials or patient records in tool requests.
