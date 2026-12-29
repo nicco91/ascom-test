@@ -2,19 +2,19 @@
 
 These decisions describe the approved target. See [implementation status](implementation-plan.md) for what exists today.
 
-| Decision                                     | Rationale                                                                                              | Alternative and trade-off                                                                                                   |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| React SPA with Vite and a local proxy        | Keep Basic Auth on the development server and make same-origin requests from the browser.              | Next.js route handlers could support deployment. A static Vite build needs a separate proxy to provide equivalent behavior. |
-| pnpm workspace with apps/web and packages/ui | Keep patient logic in feature modules and reusable UI independent. Share versions through the catalog. | A single package needs less configuration but provides a weaker boundary.                                                   |
-| Tailwind, shadcn/ui, Lucide and Storybook    | Reuse accessible primitives, semantic tokens and documented component states.                          | Custom primitives increase maintenance. Copied components still need tests and updates.                                     |
-| TanStack Table and Query                     | Separate grid behavior from remote data and refresh stale records after updates.                       | Handwritten state would reduce dependencies but require custom sorting, caching and synchronization.                        |
-| React Hook Form and Zod                      | Keep form state and runtime validation explicit.                                                       | Native validation needs less setup but offers less control over shared rules and error messages.                            |
-| openapi-typescript and openapi-fetch         | Type requests against the published API contract.                                                      | Manual types avoid generation but can drift. Regenerate after schema changes and verify runtime assumptions.                |
-| Vitest, Testing Library, MSW and Cypress     | Exercise component behavior and complete flows with deterministic data.                                | Mocks can diverge from the service. Separate read-only smoke tests can verify connectivity without changing shared records. |
+| Decision                                     | Rationale                                                                                                   | Alternative and trade-off                                                                                                        |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Next.js App Router and Route Handlers        | Share the same REST boundary in development and production builds. Keep authentication in the Node runtime. | Vite is lighter for a static SPA but requires a separate production backend. Next.js adds server runtime and build dependencies. |
+| pnpm workspace with apps/web and packages/ui | Keep patient logic in feature modules and reusable UI independent. Share versions through the catalog.      | A single package needs less configuration but provides a weaker boundary.                                                        |
+| Tailwind, shadcn/ui, Lucide and Storybook    | Reuse accessible primitives, semantic tokens and documented component states.                               | Custom primitives increase maintenance. Copied components still need tests and updates.                                          |
+| TanStack Table and Query                     | Separate grid behavior from remote data and refresh stale records after updates.                            | Handwritten state would reduce dependencies but require custom sorting, caching and synchronization.                             |
+| React Hook Form and Zod                      | Keep form state and runtime validation explicit.                                                            | Native validation needs less setup but offers less control over shared rules and error messages.                                 |
+| openapi-typescript and openapi-fetch         | Type requests against the published API contract.                                                           | Manual types avoid generation but can drift. Regenerate after schema changes and verify runtime assumptions.                     |
+| Vitest, Testing Library, MSW and Cypress     | Exercise component behavior and complete flows with deterministic data.                                     | Mocks can diverge from the service. Separate read-only smoke tests can verify connectivity without changing shared records.      |
 
 ## Request boundary
 
-The browser calls a local API path. Bind Vite to loopback, restrict the proxy to the approved HTTPS upstream and verified routes and methods, and inject credentials only on the server. Keep secrets out of client variables, logs and fixtures. A proxy alone does not provide end-user authorization. Revisit access control before any deployment.
+The browser reads GET /api/patients. Both Next.js servers bind to 127.0.0.1. Reject foreign hosts and origins, cross-site requests and unexpected query strings before making authenticated requests. Keep credentials out of public environment variables, logs and fixtures. These checks do not authorize users. Before hosting on Vercel, add user authentication, authorization and a trusted production origin policy. Keep deployment out of scope.
 
 ## Dealing with incomplete response schemas
 
@@ -28,7 +28,7 @@ Use a responsive semantic table with TanStack Table and shadcn/ui. Aligned colum
 
 ## Local UI package
 
-Vite consumes the private UI package directly through its TypeScript entry point. This avoids a separate build and watch process. Consumers must support TypeScript source. Group each component and its tests in a dedicated directory to keep related files together as the library grows. A single package entry point hides those internal paths from consumers.
+Next.js transpiles @ascom/ui and Storybook consumes the private UI package directly through its TypeScript entry point. This avoids a separate build and watch process. Consumers must support TypeScript source. Group each component and its tests in a dedicated directory to keep related files together as the library grows. A single package entry point hides those internal paths from consumers.
 
 ## Quality tooling
 
@@ -36,11 +36,11 @@ Run Prettier separately to keep formatting independent from ESLint diagnostics. 
 
 Use one Vitest run across app and UI sources so untested modules count toward workspace thresholds. V8 collects coverage in Node without an instrumentation step. Keep its provider version aligned with Vitest.
 
-Cypress runs against a fresh production preview on a dedicated loopback port to avoid interfering with the development server. This costs a build per run. Intercept future API calls because preview has no authenticated development proxy.
+Cypress runs against next start on a dedicated loopback port after a production build. Exercise local rejection paths directly. Intercept browser reads and edits with synthetic data so tests cannot reach the shared API.
 
 Use a single required GitHub Actions job with read-only repository access. This keeps the check name stable and avoids duplicate installs across jobs. A failure stops subsequent steps.
 
-The UI package owns the light Tailwind theme. Importing its CSS in each Vite consumer keeps styles consistent without a separate CSS build. Explicit source scanning includes workspace components even through symlinks.
+The UI package owns the light Tailwind theme. Importing its CSS in each consumer keeps styles consistent without a separate CSS build. Explicit source scanning includes workspace components even through symlinks.
 
 The shadcn manifests route shared components into packages/ui. Use cn to merge conditional classes and consumer overrides. This adds clsx and tailwind-merge but avoids maintaining Tailwind conflict rules.
 
@@ -82,7 +82,7 @@ Expose Sonner through the UI entry point so consumers can mount a single Toaster
 
 Regenerate directly from the public v1 schema and commit the output so builds and tests work offline after installation.
 
-The Vite development middleware creates a fresh fixed HTTPS request instead of forwarding arbitrary headers or paths. It refuses redirects and cross-origin requests and suppresses upstream error bodies. Buffering the list costs memory but lets the proxy handle incomplete responses before sending headers.
+The Route Handler uses a fixed HTTPS endpoint through openapi-fetch and refuses redirects. Read credentials for each request and disable HTTP caching. Map missing configuration to 503 and upstream failures to 502 with empty bodies. This loses upstream diagnostics in the browser but avoids disclosing sensitive data.
 
 Require distinct integer patient IDs for stable selection and edits even though Swagger marks all fields optional. Reject unexpected properties per additionalProperties false to avoid silently dropping data. Normalize absent parameter lists to empty arrays while retaining the validated original and unmodified date-time strings.
 
@@ -90,4 +90,4 @@ Use a single in-memory QueryClient per application. Disable automatic retries fo
 
 Keep the upstream base URL in a server-side constant so local configuration cannot redirect Basic Auth credentials to another host.
 
-The proxy shares the Patient path between local and upstream URLs. Each allowed action declares its method once. Build the upstream URL from this list to prevent forwarding arbitrary request paths. The browser client retains the full OpenAPI operation path for type checking.
+The typed upstream client stays in the patients server module. The browser uses fetch against a stable local REST path. Both boundaries share Zod validation because Swagger omits the list response schema. Revalidating the array costs an extra pass but protects the UI from malformed local responses.

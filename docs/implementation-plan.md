@@ -13,6 +13,7 @@
 | ui-forms              | Input, Label, Select and Field                                                                               | Associated labels, keyboard selection, disabled states and accessible error descriptions                              |
 | ui-feedback           | Dialog, Alert Dialog, Alert, Spinner and Sonner                                                              | Focus containment and return, keyboard dismissal, confirmation and announced feedback                                 |
 | patient-api           | Local proxy, generated types, typed client, runtime validation and query for the list                        | Synthetic MSW tests for valid, nullable, empty, malformed and failed responses. Check secrets stay outside the bundle |
+| nextjs-migration      | Next.js App Router, server-side OpenAPI client and read-only REST endpoint                                   | Shell and route tests, production Cypress run and static bundle inspection                                            |
 | patient-list          | Responsive patient grid, readable dates, parameter counts and accessible alarms                              | Test loading, error, empty and populated states, including zero and multiple alarms                                   |
 | patient-grid-controls | Client-side filtering and sorting via TanStack Table                                                         | Cypress verifies combined controls, clearing filters, no matches, chronological dates and numeric counts              |
 | patient-details       | Keyboard-accessible dialog with immediately editable fields and read-only parameter table                    | Row activation, focus restoration, missing parameters and alarm cues work with synthetic records                      |
@@ -176,3 +177,5 @@ Added the server-side typed Digistat read operation. Validate the original array
 The GET /api/patients Route Handler now owns upstream access. Synthetic MSW tests exercise both sides of the HTTP boundary.
 
 Run Cypress against next start on loopback. Check that the actual server rejects unexpected query parameters and unsupported methods before upstream access. Exclude duplicate development route declarations when running production type generation.
+
+Verified credential-free development returns 503 for GET /api/patients. The browser assets excluded synthetic build credentials and the upstream host. Production Cypress passed all four cases.

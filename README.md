@@ -17,6 +17,8 @@ Run these commands from the workspace root.
 
 The shell requires no credentials. For local patient reads copy `apps/web/.env.example` to `apps/web/.env.local`, set both Basic Auth values and restart Next.js. The browser requests `GET /api/patients` on 127.0.0.1. Missing credentials return 503. Keep the application local.
 
+After building, run `pnpm --filter @ascom/web start` for the local production server at `http://127.0.0.1:4173`. Both modes require a Node.js server for the REST endpoint. The app has no user authorization and must remain local.
+
 ## Project guide
 
 - [Requirements and acceptance criteria](docs/requirements.md)
