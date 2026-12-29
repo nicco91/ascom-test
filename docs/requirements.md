@@ -24,3 +24,5 @@ The schema permits null names, sex, parameter lists and parameter names and decl
 Share light theme tokens between the app and Storybook. The reusable button must support keyboard activation, visible focus, disabled behavior and an accessible name for icon-only actions.
 
 Document each UI component in the separate showcase using the public UI package. Keep Storybook dependencies out of the UI package.
+
+Organize the showcase navigation by Atomic Design level. Expose Button and Colors under Atoms.

@@ -47,3 +47,5 @@ The shadcn manifests route shared components into packages/ui. Use cn to merge c
 Storybook and all stories live in apps/showcase. The showcase consumes the public UI exports and stylesheet through a workspace dependency. Colocation would simplify discovery but require Storybook types in the UI package. Keep stories in sync with component changes in the same PR. It builds independently in CI to catch broken stories without bundling the explorer into the app. The workspace uses the platform binary for esbuild with its installation script disabled.
 
 Button follows the shadcn Radix pattern with class-variance-authority for typed variants. Default to type="button" to avoid unintended form submission. With asChild, put event handlers and attributes on the single child so its native semantics remain intact. This limits the wrapper API but avoids treating links as disabled buttons.
+
+Group stories by Atomic Design level (Atoms, Molecules, Organisms, Templates, Pages). Matching folders and titles make examples easy to locate while keeping the UI package independent of the taxonomy. Add levels as examples appear. Colors and Button are the first atoms.

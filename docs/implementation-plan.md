@@ -70,3 +70,5 @@ Frozen install, lint, formatting, types, seven Vitest tests, coverage gates, Sto
 [PR #5](https://github.com/nicco91/ascom-test/pull/5) review moved Storybook and all stories into apps/showcase. The UI package has no Storybook dependency.
 
 Grouped Button and its tests under `packages/ui/src/components/button`. Both consumers retain the same public import.
+
+Moved showcase stories to `src/stories/atoms` and grouped Button and Colors under Atoms for PR #5.

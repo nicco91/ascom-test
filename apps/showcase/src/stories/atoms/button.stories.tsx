@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@ascom/ui";
 
 export default {
-  title: "Components/Button",
+  title: "Atoms/Button",
   component: Button,
   parameters: { layout: "centered" },
 } satisfies Meta<typeof Button>;

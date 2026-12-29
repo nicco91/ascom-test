@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-export default { title: "Foundations/Colors" } satisfies Meta;
+export default { title: "Atoms/Colors" } satisfies Meta;
 
 export const SemanticColors: StoryObj = {
   render: () => (
