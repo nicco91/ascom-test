@@ -1,0 +1,28 @@
+{
+  "name": "@ascom/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ascom/ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^26.0.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "jsdom": "^29.0.0",
+    "typescript": "catalog:",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.0"
+  }
+}
