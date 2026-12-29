@@ -8,3 +8,4 @@ export * from "./components/separator/separator";
 export * from "./components/input/input";
 export * from "./components/label/label";
 export * from "./components/select/select";
+export * from "./components/field/field";

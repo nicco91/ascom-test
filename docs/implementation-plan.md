@@ -113,3 +113,5 @@ Showcase review renamed the populated table story to Default. Empty keeps its ac
 2. Label with associated enabled and disabled controls.
 3. Select with keyboard selection, disabled options, groups and validation.
 4. Field with descriptions, errors, horizontal layout and grouped controls.
+
+Added 15 stories across Atoms and Molecules. Verified label focus, keyboard selection, disabled option skipping and Escape focus restoration in the browser. At 320 px the horizontal field, grouped fields and invalid Input, Select and Field examples fit without page overflow. The keyboard unit test stubs only the missing jsdom scrollIntoView method.
