@@ -153,3 +153,5 @@ Local verification passed frozen installation, lint, formatting, types, 42 Vites
 Standardized web source and test filenames on kebab-case, including the app entry component. Public identifiers remain unchanged.
 
 Centralized proxy actions and verified that unlisted reads and writes never reach the upstream.
+
+PR #9 Linux coverage reported a late React update after Sonner dismissal. The regression test now disables automatic dismissal, flushes scheduled work inside act and unmounts before restoring real timers.
