@@ -32,3 +32,5 @@ Organize the showcase navigation by Atomic Design level. Expose Button and Color
 Use semantic headings, captions and keyboard-accessible horizontal scrolling for tables. Demonstrate empty content and narrow layouts in the showcase.
 
 Status badges must communicate meaning through text even when color and decorative icons are unavailable.
+
+Keep Skeleton decorative and respect reduced motion. Provide one accessible loading status per group of placeholders.
