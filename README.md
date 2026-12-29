@@ -11,7 +11,7 @@ Use Node.js 26.15.1 (see `.nvmrc`) and pnpm 12.30.1. From the repository root ru
 Run these commands from the workspace root.
 
 - `pnpm dev` starts the React shell on loopback. Open the URL printed by Vite.
-- `pnpm typecheck` checks the web and UI packages.
+- `pnpm typecheck` checks the web, showcase and UI packages.
 - `pnpm test` runs Vitest once with jsdom.
 - `pnpm build` writes the production bundle to `apps/web/dist`.
 

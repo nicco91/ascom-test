@@ -28,7 +28,7 @@ Use a responsive semantic table with TanStack Table and shadcn/ui. Aligned colum
 
 ## Local UI package
 
-Vite consumes the private UI package directly through its TypeScript entry point. This avoids a separate build and watch process. Consumers must support TypeScript source. Keep the entry point empty until the first reusable component ships.
+Vite consumes the private UI package directly through its TypeScript entry point. This avoids a separate build and watch process. Consumers must support TypeScript source. Group each component and its tests in a dedicated directory to keep related files together as the library grows. A single package entry point hides those internal paths from consumers.
 
 ## Quality tooling
 

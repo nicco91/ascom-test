@@ -68,3 +68,5 @@ Implemented the shared theme, workspace aliases, Storybook and Button. Verified 
 Frozen install, lint, formatting, types, seven Vitest tests, coverage gates, Storybook build, production build and Cypress smoke passed locally. The six theme text pairs have contrast ratios of at least 6.47:1.
 
 [PR #5](https://github.com/nicco91/ascom-test/pull/5) review moved Storybook and all stories into apps/showcase. The UI package has no Storybook dependency.
+
+Grouped Button and its tests under `packages/ui/src/components/button`. Both consumers retain the same public import.

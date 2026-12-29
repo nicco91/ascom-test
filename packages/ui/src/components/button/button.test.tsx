@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Button } from "../index";
+import { Button } from "../../index";
 
 afterEach(cleanup);
 
