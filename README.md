@@ -18,3 +18,7 @@ The UI package will provide Storybook examples. Vitest and Cypress will use synt
 - [Architecture and trade-offs](docs/architecture.md)
 - [Implementation status and approvals](docs/implementation-plan.md)
 - [Contributor and agent instructions](AGENTS.md)
+
+## Optional agent setup
+
+The repository includes three optional skills and a Codex MCP configuration. See [Agent setup](docs/agent-setup.md) for sources, prerequisites and review guidance.
