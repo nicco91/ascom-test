@@ -85,3 +85,5 @@ Regenerate directly from the public v1 schema and commit the output so builds an
 The Vite development middleware creates a fresh fixed HTTPS request instead of forwarding arbitrary headers or paths. It refuses redirects and cross-origin requests and suppresses upstream error bodies. Buffering the list costs memory but lets the proxy handle incomplete responses before sending headers.
 
 Require distinct integer patient IDs for stable selection and edits even though Swagger marks all fields optional. Reject unexpected properties per additionalProperties false to avoid silently dropping data. Normalize absent parameter lists to empty arrays while retaining the validated original and unmodified date-time strings.
+
+Use a single in-memory QueryClient per application. Disable automatic retries for list reads to surface configuration and schema errors immediately, accepting manual recovery for transient failures.

@@ -145,3 +145,7 @@ Implemented the read-only development proxy with synthetic upstream tests.
 Added the same-origin openapi-fetch client. HTTP errors expose only the status.
 
 Implemented Zod validation and patient mapping with synthetic identity, date and parameter tests.
+
+Wired TanStack Query into the application root. The list hook propagates cancellation and surfaces failures immediately. MSW 2 matches Vitest and uses Node interception, so browser worker installation is disabled.
+
+Local verification passed frozen installation, lint, formatting, types, 42 Vitest tests with coverage, both builds and two Cypress shell tests. A production build excluded synthetic credentials. openapi-typescript 7.13 declares TypeScript 5 as a peer. Regeneration was reproducible with workspace TypeScript 6.0.3.

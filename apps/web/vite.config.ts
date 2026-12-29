@@ -1,6 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { patientProxy } from "./server/patientProxy";
+import { patientProxy } from "./server/patientProxy.ts";
 import { defineConfig, loadEnv } from "vite";
 
 export default defineConfig({
