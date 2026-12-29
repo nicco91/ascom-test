@@ -15,7 +15,7 @@ Run these commands from the workspace root.
 - `pnpm test` runs Vitest once with jsdom.
 - `pnpm build` writes the production bundle to `apps/web/dist`.
 
-The shell requires no credentials. Patient data, the API proxy, Storybook and Cypress are planned for later features.
+The shell requires no credentials. Patient data, the API proxy and Storybook are planned for later features.
 
 ## Project guide
 
@@ -27,3 +27,15 @@ The shell requires no credentials. Patient data, the API proxy, Storybook and Cy
 ## Optional agent setup
 
 The repository includes three optional skills and a Codex MCP configuration. See [Agent setup](docs/agent-setup.md) for sources, prerequisites and review guidance.
+
+## Code quality
+
+Run `pnpm lint` and `pnpm format:check` from the root. Use `pnpm format` to apply formatting.
+
+Installation runs Husky through the prepare script. The pre-commit hook lints staged code and formats supported staged files. The commit-msg hook requires Conventional Commits such as `fix(web): restore keyboard focus`.
+
+Run `pnpm coverage` to test both source trees with V8. Minimum coverage is 80% for statements, functions and lines and 75% for branches.
+
+Run `pnpm test:e2e` to build the app, serve it at `http://127.0.0.1:4173`, run Cypress in headless mode and stop the preview. Keep that port free. Installation downloads the Cypress binary.
+
+PRs to `develop` and `main` run **Workspace quality** on Linux. It checks commit messages, lint, formatting, types, tests with coverage, the production build and Cypress. No API credentials are required.

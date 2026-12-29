@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "typecheck": "tsc",
-    "test": "vitest run"
+    "typecheck": "tsc"
   },
   "dependencies": {
     "@ascom/ui": "workspace:*",
@@ -20,9 +19,8 @@
     "@types/react": "catalog:",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.0",
-    "jsdom": "^29.0.0",
     "typescript": "catalog:",
     "vite": "^8.0.0",
-    "vitest": "^4.1.0"
+    "vitest": "catalog:"
   }
 }
