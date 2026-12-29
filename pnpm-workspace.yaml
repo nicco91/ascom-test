@@ -7,3 +7,6 @@ catalog:
   react: ^19.2.0
   "@types/react": ^19.2.0
   vitest: 4.1.12
+
+allowBuilds:
+  cypress: true

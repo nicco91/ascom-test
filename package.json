@@ -10,18 +10,20 @@
     "dev": "pnpm --filter @ascom/web dev",
     "build": "pnpm -r build",
     "test": "vitest run",
-    "typecheck": "tsc && pnpm -r typecheck",
+    "typecheck": "tsc && tsc -p cypress && pnpm -r typecheck",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "test:e2e": "pnpm build && start-server-and-test \"apps/web/node_modules/.bin/vite preview apps/web --host 127.0.0.1 --port 4173 --strictPort\" http://127.0.0.1:4173 \"cypress run\""
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@vitest/coverage-v8": "4.1.12",
+    "cypress": "^16.7.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -30,6 +32,7 @@
     "jsdom": "29.1.1",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
+    "start-server-and-test": "^3.0.13",
     "typescript": "catalog:",
     "typescript-eslint": "^8.77.0",
     "vitest": "catalog:"
