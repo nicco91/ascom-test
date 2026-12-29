@@ -87,3 +87,5 @@ The Vite development middleware creates a fresh fixed HTTPS request instead of f
 Require distinct integer patient IDs for stable selection and edits even though Swagger marks all fields optional. Reject unexpected properties per additionalProperties false to avoid silently dropping data. Normalize absent parameter lists to empty arrays while retaining the validated original and unmodified date-time strings.
 
 Use a single in-memory QueryClient per application. Disable automatic retries for list reads to surface configuration and schema errors immediately, accepting manual recovery for transient failures.
+
+Keep the upstream base URL in a server-side constant so local configuration cannot redirect Basic Auth credentials to another host.

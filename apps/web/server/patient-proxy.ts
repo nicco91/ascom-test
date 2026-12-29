@@ -1,5 +1,7 @@
 import type { Connect } from "vite";
 
+const PATIENT_API_BASE_URL = "https://mobile.digistat.it/CandidateApi";
+
 export function patientProxy(
   env: Record<string, string>,
 ): Connect.NextHandleFunction {
@@ -25,17 +27,14 @@ export function patientProxy(
     const { PATIENT_API_USERNAME: user, PATIENT_API_PASSWORD: password } = env;
     if (!user || !password) return fail(503);
     try {
-      const upstream = await fetch(
-        "https://mobile.digistat.it/CandidateApi/Patient/GetList",
-        {
-          headers: {
-            Authorization:
-              "Basic " + Buffer.from(user + ":" + password).toString("base64"),
-          },
-          redirect: "error",
-          signal: AbortSignal.timeout(15000),
+      const upstream = await fetch(`${PATIENT_API_BASE_URL}/Patient/GetList`, {
+        headers: {
+          Authorization:
+            "Basic " + Buffer.from(user + ":" + password).toString("base64"),
         },
-      );
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+      });
       if (upstream.status !== 200)
         return fail(upstream.ok ? 502 : upstream.status);
       const body = await upstream.text();
