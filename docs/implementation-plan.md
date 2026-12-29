@@ -104,3 +104,12 @@ Reviewed the showcase at 320 and 1280 pixels. A temporary Cypress probe observed
 Applied the default shadcn Neutral light theme. Compared Table against the registry and verified in Storybook that row dividers use the border token while text uses foreground.
 
 Showcase review renamed the populated table story to Default. Empty keeps its accessible caption visually hidden and Narrow demonstrates horizontal scrolling in a constrained container. Variants stories label each example with its variant name.
+
+## UI forms breakdown approved
+
+[PR #6](https://github.com/nicco91/ascom-test/pull/6) merged at `1d0e335`. Deliver four independent shadcn components with colocated tests and showcase stories.
+
+1. Input with editable, disabled, read-only and invalid examples.
+2. Label with associated enabled and disabled controls.
+3. Select with keyboard selection, disabled options, groups and validation.
+4. Field with descriptions, errors, horizontal layout and grouped controls.

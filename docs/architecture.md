@@ -65,3 +65,7 @@ Use the umbrella radix-ui dependency for shared primitives to match the registry
 The display primitives use New York registry output from the shadcn CLI. Skeleton hides decorative content and limits animation to motion-safe contexts. Separator uses Radix semantics directly. The Vite SPA needs no React Server Component directive.
 
 Use the official shadcn New York Neutral light theme as the interim baseline in both consumers. The global border rule maps uncolored borders to the border token. Otherwise Tailwind uses currentColor and makes table dividers as dark as text. Defer custom branding until theme review.
+
+## Shared forms
+
+Use shadcn New York registry primitives and keep validation in consumers. This requires explicit associations between controls and messages but avoids coupling the shared package to a form library. Use a solid, offset focus ring for text and select controls to maintain contrast on the Neutral theme.
