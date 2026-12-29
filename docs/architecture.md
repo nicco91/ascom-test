@@ -73,3 +73,5 @@ Use shadcn New York registry primitives and keep validation in consumers. This r
 ## Shared feedback
 
 Use the shadcn New York registry and the existing Radix and Lucide packages. Use motion-safe animation for loading indicators and hide decorative spinners when adjacent text already names the operation.
+
+Keep destructive alert descriptions at full opacity for legibility on white. Pair the color with an icon and explanatory text.
