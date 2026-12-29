@@ -18,3 +18,4 @@ catalog:
 allowBuilds:
   cypress: true
   esbuild: false
+  msw: false

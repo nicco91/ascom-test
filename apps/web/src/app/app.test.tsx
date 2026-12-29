@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
-import { App } from "./App";
+import { App } from "./app";
 
 test("identifies the patient management page in the main landmark", () => {
   render(<App />);

@@ -79,3 +79,15 @@ Keep destructive alert descriptions at full opacity for legibility on white. Pai
 Keep Radix focus management and native portals. Bound modal content to the dynamic viewport and allow scrolling to keep actions reachable on short screens. Enlarge the icon close target to 24 pixels and use the foreground token for its focus ring.
 
 Expose Sonner through the UI entry point so consumers can mount a single Toaster and call toast. Fix the theme to light instead of adding next-themes for system preferences outside project scope. Keep persistent errors next to the relevant action since toasts are temporary.
+
+Regenerate directly from the public v1 schema and commit the output so builds and tests work offline after installation.
+
+The Vite development middleware creates a fresh fixed HTTPS request instead of forwarding arbitrary headers or paths. It refuses redirects and cross-origin requests and suppresses upstream error bodies. Buffering the list costs memory but lets the proxy handle incomplete responses before sending headers.
+
+Require distinct integer patient IDs for stable selection and edits even though Swagger marks all fields optional. Reject unexpected properties per additionalProperties false to avoid silently dropping data. Normalize absent parameter lists to empty arrays while retaining the validated original and unmodified date-time strings.
+
+Use a single in-memory QueryClient per application. Disable automatic retries for list reads to surface configuration and schema errors immediately, accepting manual recovery for transient failures.
+
+Keep the upstream base URL in a server-side constant so local configuration cannot redirect Basic Auth credentials to another host.
+
+The proxy shares the Patient path between local and upstream URLs. Each allowed action declares its method once. Build the upstream URL from this list to prevent forwarding arbitrary request paths. The browser client retains the full OpenAPI operation path for type checking.

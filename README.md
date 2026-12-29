@@ -15,7 +15,7 @@ Run these commands from the workspace root.
 - `pnpm test` runs Vitest once with jsdom.
 - `pnpm build` writes the production bundle to `apps/web/dist`.
 
-The shell requires no credentials. Patient data and the API proxy are planned for later features.
+The shell requires no credentials. For local reads copy apps/web/.env.example to apps/web/.env.local, fill in both Basic Auth values and restart Vite. Use 127.0.0.1. Only GET /api/Patient/GetList is proxied. Missing credentials return 503. Preview and production builds have no proxy.
 
 ## Project guide
 
@@ -45,3 +45,7 @@ PRs to `develop` and `main` run **Workspace quality** on Linux. It checks commit
 Run `pnpm storybook` and open http://127.0.0.1:6006 to inspect the shared theme and stories. Run `pnpm build-storybook` to generate the static site in `apps/showcase/dist/storybook`.
 
 Keep stories in `apps/showcase/src/stories/<level>` and match the Storybook title to the Atomic Design level, for example `atoms/button.stories.tsx` and `Atoms/Button`. Import shared components from `@ascom/ui` and load the public stylesheet in the Storybook preview.
+
+## API types
+
+Run `pnpm --filter @ascom/web generate:api` with network access to regenerate the client types from the public Swagger document. Review and commit the generated diff. Never edit the generated file manually.

@@ -127,3 +127,31 @@ Added 15 stories across Atoms and Molecules. Verified label focus, keyboard sele
 5. Sonner with five notification examples and the approved sonner dependency.
 
 Verified focus cycling with Tab and Shift+Tab, Escape restoration, initial Cancel focus for destructive confirmation and a visible dismissible toast. The scrollable dialog fits a 320 × 480 viewport. Restarted the local showcase and matched all 44 stories to the static build, including 15 new feedback stories.
+
+## Patient API breakdown approved
+
+[PR #8](https://github.com/nicco91/ascom-test/pull/8) merged at `affeeb6`.
+
+1. Verify Swagger and generate TypeScript types.
+2. Restrict the authenticated local proxy to GetList.
+3. Add a typed HTTP client.
+4. Validate and map patient data.
+5. Provide the patient list query and synthetic MSW integration tests.
+
+Verified v1 declares GET for GetList without a response schema.
+
+Implemented the read-only development proxy with synthetic upstream tests.
+
+Added the same-origin openapi-fetch client. HTTP errors expose only the status.
+
+Implemented Zod validation and patient mapping with synthetic identity, date and parameter tests.
+
+Wired TanStack Query into the application root. The list hook propagates cancellation and surfaces failures immediately. MSW 2 matches Vitest and uses Node interception, so browser worker installation is disabled.
+
+Local verification passed frozen installation, lint, formatting, types, 42 Vitest tests with coverage, both builds and two Cypress shell tests. A production build excluded synthetic credentials. openapi-typescript 7.13 declares TypeScript 5 as a peer. Regeneration was reproducible with workspace TypeScript 6.0.3.
+
+Standardized web source and test filenames on kebab-case, including the app entry component. Public identifiers remain unchanged.
+
+Centralized proxy actions and verified that unlisted reads and writes never reach the upstream.
+
+PR #9 Linux coverage reported a late React update after Sonner dismissal. The regression test now disables automatic dismissal, flushes scheduled work inside act and unmounts before restoring real timers.
