@@ -61,3 +61,5 @@ Build the known display, form and feedback components before API integration so 
 Keep the shadcn Table semantic and independent of grid state. Its scroll container accepts keyboard focus with a visible inset outline so narrow tables remain usable across browsers. This adds a tab stop even when all columns fit. Pass aria-labelledby referencing the caption to name the group.
 
 Use the umbrella radix-ui dependency for shared primitives to match the registry imports and avoid separate direct packages. This increases the install footprint. Badge shares the Button focus treatment and separates its variant helper for Fast Refresh.
+
+The display primitives use New York registry output from the shadcn CLI. Skeleton hides decorative content and limits animation to motion-safe contexts. Separator uses Radix semantics directly. The Vite SPA needs no React Server Component directive.

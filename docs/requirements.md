@@ -34,3 +34,5 @@ Use semantic headings, captions and keyboard-accessible horizontal scrolling for
 Status badges must communicate meaning through text even when color and decorative icons are unavailable.
 
 Keep Skeleton decorative and respect reduced motion. Provide one accessible loading status per group of placeholders.
+
+Separators are decorative by default. Allow semantic boundaries and both orientations.

@@ -94,3 +94,9 @@ Build reusable display components in packages/ui and document them with syntheti
 4. Separator (Atoms) – cover horizontal, vertical, decorative and semantic use.
 
 Run focused tests per component, inspect Storybook at desktop and mobile widths, then run all workspace checks and both builds before opening the PR.
+
+## UI data display verification
+
+Added Table, Badge, Skeleton and Separator from the official shadcn registry. The approved radix-ui package supplies both Slot and Separator. Nine new stories cover the four components.
+
+Reviewed the showcase at 320 and 1280 pixels. A temporary Cypress probe observed ArrowRight without scrolling in Electron and Chrome. Direct browser verification confirmed that Tab focuses the narrow table and the arrow keys scroll its contents in both directions. Keep native keyboard scrolling in the browser review.
