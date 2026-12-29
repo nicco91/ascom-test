@@ -42,3 +42,7 @@ Use the shared shadcn Neutral light theme in the app and showcase pending design
 ## Shared forms
 
 Keep form controls independent of patient data and validation libraries. Support associated labels, keyboard selection, disabled and read-only input behavior, and accessible error descriptions.
+
+## Shared feedback
+
+Provide named loading states, readable inline alerts and announced notifications. Modal dialogs must contain focus, support Escape and return focus to the trigger. Require explicit confirmation for destructive actions.
