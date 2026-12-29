@@ -1,4 +1,4 @@
-import { validatePatients } from "@ascom/domain";
+import { validatePatients } from "@ascom/patient-core";
 
 export async function getPatients(signal?: AbortSignal) {
   const response = await fetch(

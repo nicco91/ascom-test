@@ -1,5 +1,5 @@
-import type { PatientRepository } from "@ascom/domain";
-import { createDigistatClient } from "../client";
+import type { PatientRepository } from "@ascom/patient-core";
+import { createDigistatClient } from "./client";
 import { mapPatients } from "./patient-mapper";
 
 export class DigistatReadError extends Error {

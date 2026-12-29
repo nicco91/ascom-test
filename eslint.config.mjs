@@ -37,7 +37,7 @@ export default defineConfig(
     rules: nextPlugin.configs["core-web-vitals"].rules,
   },
   {
-    files: ["packages/domain/src/**/*.ts"],
+    files: ["packages/patient-core/src/**/*.ts"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -58,7 +58,12 @@ export default defineConfig(
   {
     files: ["apps/web/{app,features,shared}/**/*.{ts,tsx}"],
     ignores: ["apps/web/app/api/**", "apps/web/shared/server/**"],
-    rules: { "no-restricted-imports": ["error", "@ascom/digistat"] },
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        "@ascom/patient-infrastructure-digistat",
+      ],
+    },
   },
   prettier,
 );

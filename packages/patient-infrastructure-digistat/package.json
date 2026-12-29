@@ -1,5 +1,5 @@
 {
-  "name": "@ascom/digistat",
+  "name": "@ascom/patient-infrastructure-digistat",
   "private": true,
   "type": "module",
   "exports": {
@@ -13,7 +13,7 @@
     "generate:api": "openapi-typescript https://mobile.digistat.it/CandidateApi/swagger/v1/swagger.json -o src/generated/openapi.generated.ts"
   },
   "dependencies": {
-    "@ascom/domain": "workspace:*",
+    "@ascom/patient-core": "workspace:*",
     "openapi-fetch": "^0.17.0"
   },
   "devDependencies": {

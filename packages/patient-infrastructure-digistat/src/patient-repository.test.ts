@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, expect, test, vi } from "vitest";
-import { createPatientRepository, DigistatReadError } from "../index";
+import { createPatientRepository, DigistatReadError } from "./index";
 
 afterEach(() => {
   vi.unstubAllGlobals();

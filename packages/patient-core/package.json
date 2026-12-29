@@ -1,5 +1,5 @@
 {
-  "name": "@ascom/domain",
+  "name": "@ascom/patient-core",
   "private": true,
   "type": "module",
   "exports": {

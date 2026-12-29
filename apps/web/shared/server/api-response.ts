@@ -1,4 +1,4 @@
-import { DigistatReadError } from "@ascom/digistat";
+import { DigistatReadError } from "@ascom/patient-infrastructure-digistat";
 
 export const PRIVATE_HEADERS = { "Cache-Control": "private, no-store" };
 

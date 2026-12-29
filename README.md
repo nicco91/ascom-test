@@ -23,7 +23,7 @@ After building, run `pnpm --filter @ascom/web start` for the local production se
 
 ## Package checks
 
-Run `pnpm --filter @ascom/domain typecheck` or `pnpm --filter @ascom/digistat typecheck` to check either library independently. Run `pnpm exec vitest run packages/domain packages/digistat` for their synthetic tests.
+Run `pnpm --filter @ascom/patient-core typecheck` or `pnpm --filter @ascom/patient-infrastructure-digistat typecheck` to check either library independently. Run `pnpm exec vitest run packages/patient-core packages/patient-infrastructure-digistat` for their synthetic tests.
 
 ## Project guide
 
@@ -56,4 +56,4 @@ Keep stories in `apps/showcase/src/stories/<level>` and match the Storybook titl
 
 ## API types
 
-Run `pnpm --filter @ascom/digistat generate:api` with network access to regenerate the client types from the public Swagger document. Review and commit the generated diff. Never edit the generated file manually.
+Run `pnpm --filter @ascom/patient-infrastructure-digistat generate:api` with network access to regenerate the client types from the public Swagger document. Review and commit the generated diff. Never edit the generated file manually.

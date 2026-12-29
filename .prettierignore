@@ -2,4 +2,4 @@
 .codex/
 .husky/_/
 pnpm-lock.yaml
-packages/digistat/src/generated/openapi.generated.ts
+packages/patient-infrastructure-digistat/src/generated/openapi.generated.ts

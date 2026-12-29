@@ -1,4 +1,4 @@
 export {
   createPatientRepository,
   DigistatReadError,
-} from "./patients/patient-repository";
+} from "./patient-repository";

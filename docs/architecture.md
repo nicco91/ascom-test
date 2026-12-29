@@ -20,8 +20,8 @@ The browser reads GET /api/patients. Both Next.js servers bind to 127.0.0.1. Rej
 
 Use the optional Next.js root layout convention in apps/web to keep app, features and shared adjacent. Libraries retain src directories. TypeScript paths resolve shadcn aliases from the web root. ESLint, Vitest and coverage include those directories explicitly.
 
-- @ascom/domain owns Patient, Parameter, their Zod validation and PatientRepository. It has no framework, generated types or transport dependency. Preserve nullable values to avoid changing unedited fields.
-- @ascom/digistat depends on the domain and implements its repository contract. The wire fields already match the model, so the mapper validates unknown input and checks generated type compatibility without copying fields. The package disables browser resolution. It receives credentials from the server at runtime.
+- @ascom/patient-core owns Patient, Parameter, their Zod validation and PatientRepository. It has no framework, generated types or transport dependency. Preserve nullable values to avoid changing unedited fields.
+- @ascom/patient-infrastructure-digistat depends on the domain and implements its repository contract. The wire fields already match the model, so the mapper validates unknown input and checks generated type compatibility without copying fields. The package disables browser resolution. It receives credentials from the server at runtime.
 - apps/web owns configuration, HTTP status codes, the REST endpoint and presentation. Compose repositories in apps/web/shared/server so feature code stays browser-facing. Cache validated patients directly to preserve missing, null and empty values without duplicating each record in a view model. This adds workspace wiring but isolates upstream changes from UI code. A separate use-case package would duplicate the only read operation.
 
 The request guard pins APP_ORIGIN when configured. Compare scheme, host and port and reject mismatched browser metadata. By default accept only HTTP on 127.0.0.1 for local development and production tests. Next.js rewrites loopback IPs to localhost in request URLs, so restore the IP only for matching Host headers. An HTTPS origin requires actual HTTPS and trusted hosting configuration. Never infer a trusted origin from arbitrary forwarded headers.
@@ -100,4 +100,4 @@ Use a single in-memory QueryClient per application. Disable automatic retries fo
 
 Keep the upstream base URL in a server-side constant so local configuration cannot redirect Basic Auth credentials to another host.
 
-The typed upstream client stays in @ascom/digistat. The browser uses fetch against a stable local REST path. Both boundaries share Zod validation because Swagger omits the list response schema. Revalidating the array costs an extra pass but protects the UI from malformed local responses.
+The typed upstream client stays in @ascom/patient-infrastructure-digistat. The browser uses fetch against a stable local REST path. Both boundaries share Zod validation because Swagger omits the list response schema. Revalidating the array costs an extra pass but protects the UI from malformed local responses.

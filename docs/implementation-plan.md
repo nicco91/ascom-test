@@ -204,3 +204,12 @@ Both libraries passed independent type checks and ten focused tests. ESLint prob
 ## PR #10 frontend simplification
 
 Move repository composition to shared/server and group client reads and hooks under features/patients/api and features/patients/hooks. Remove the intermediate view model. The query regression test verifies the entire domain record, including omitted, null and empty parameter lists.
+
+## PR #10 composition and proxy review approved
+
+1. Rename the core and Digistat infrastructure packages and group models and contracts.
+2. Resolve web imports through the same alias in Next.js and Vitest.
+3. Add an injected patient list use case.
+4. Compose server dependencies in a dedicated composition root.
+5. Apply the origin guard to all API paths through Next.js Proxy.
+6. Simplify the route and query, verify boundaries and update documentation.
