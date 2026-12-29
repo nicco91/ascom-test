@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@ascom/ui": "workspace:*",
-    "lucide-react": "^1.96.0",
+    "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
