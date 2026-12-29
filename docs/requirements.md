@@ -26,3 +26,7 @@ Share light theme tokens between the app and Storybook. The reusable shadcn butt
 Document each UI component in the separate showcase using the public UI package. Keep Storybook dependencies out of the UI package.
 
 Organize the showcase navigation by Atomic Design level. Expose Button and Colors under Atoms.
+
+## Shared display components
+
+Use semantic headings, captions and keyboard-accessible horizontal scrolling for tables. Demonstrate empty content and narrow layouts in the showcase.

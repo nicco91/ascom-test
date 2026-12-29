@@ -55,3 +55,7 @@ Group stories by Atomic Design level (Atoms, Molecules, Organisms, Templates, Pa
 ## Shared UI delivery
 
 Build the known display, form and feedback components before API integration so reviewers can assess accessibility and interaction in Storybook independently. Adding each primitive with its first consumer would reduce upfront work. Accept possible adjustments during integration and limit each feature to components with a known use case.
+
+## Shared display components
+
+Keep the shadcn Table semantic and independent of grid state. Its scroll container accepts keyboard focus with a visible inset outline so narrow tables remain usable across browsers. This adds a tab stop even when all columns fit. Pass aria-labelledby referencing the caption to name the group.
