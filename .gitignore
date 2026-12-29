@@ -1,0 +1,5 @@
+/docs/Ascom_SWEngineer_FE_Test.docx
+.DS_Store
+.env
+.env.*
+!.env.example
