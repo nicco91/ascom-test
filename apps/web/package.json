@@ -11,12 +11,14 @@
   "dependencies": {
     "@ascom/ui": "workspace:*",
     "@tanstack/react-query": "^5.109.0",
+    "next": "^16.5.3",
     "openapi-fetch": "^0.17.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "catalog:",
     "@testing-library/dom": "catalog:",
     "@testing-library/react": "catalog:",
@@ -26,6 +28,7 @@
     "@vitejs/plugin-react": "^6.0.0",
     "msw": "^2.15.0",
     "openapi-typescript": "^7.13.0",
+    "postcss": "^8.5.35",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"

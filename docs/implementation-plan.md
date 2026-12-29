@@ -155,3 +155,16 @@ Standardized web source and test filenames on kebab-case, including the app entr
 Centralized proxy actions and verified that unlisted reads and writes never reach the upstream.
 
 PR #9 Linux coverage reported a late React update after Sonner dismissal. The regression test now disables automatic dismissal, flushes scheduled work inside act and unmounts before restoring real timers.
+
+## Next.js migration breakdown approved
+
+PR #9 merged at `2a1b11d`. Insert the migration before patient-list. Approved dependencies are next, @tailwindcss/postcss, postcss and eslint-config-next.
+
+1. Prepare Next.js tooling in the web workspace.
+2. Switch the shell to App Router with shared styles and a client query provider.
+3. Isolate the authenticated OpenAPI client on the server.
+4. Expose GET /api/patients and migrate the browser query.
+5. Verify the production server with Cypress and CI.
+6. Align setup, architecture and contributor guidance.
+
+Keep Vite for Storybook and Vitest. No deployment or write endpoint is included.
