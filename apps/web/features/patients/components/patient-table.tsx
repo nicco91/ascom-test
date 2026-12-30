@@ -1,3 +1,4 @@
+import { matchesName } from "@/features/patients/lib/patient-filter";
 import { useState } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
@@ -16,6 +17,7 @@ import {
   flexRender,
   createTable,
   getCoreRowModel,
+  getFilteredRowModel,
 } from "@tanstack/react-table";
 import {
   formatBirthDate,
@@ -31,7 +33,11 @@ function columnAlignment(id: string) {
 }
 
 const COLUMNS: ColumnDef<Patient>[] = [
-  { header: "Family name", accessorKey: "familyName" },
+  {
+    header: "Family name",
+    accessorKey: "familyName",
+    filterFn: (row, _id, value: string) => matchesName(row.original, value),
+  },
   { header: "Given name", accessorKey: "givenName" },
   {
     header: "Sex",
@@ -53,6 +59,7 @@ const COLUMNS: ColumnDef<Patient>[] = [
     header: "Status",
     id: "alarm",
     accessorFn: hasAlarm,
+    filterFn: "equals",
     cell: ({ getValue }) => <AlarmIndicator active={getValue() === true} />,
   },
 ];
@@ -70,6 +77,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
     data: patients,
     getRowId: (patient) => String(patient.id),
     getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
     renderFallbackValue: "—",
   });
   table.setOptions((options) => ({
