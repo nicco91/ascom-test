@@ -149,3 +149,5 @@ Use one TanStack row model for both the desktop table and mobile cards. Subscrib
 Use a 56rem container query for the dialog because viewport width alone does not account for modal margins. Stack sections below that threshold and bound each scroll area independently to keep the footer accessible. Skip form refocusing on discard so nested dialogs do not compete for focus restoration.
 
 Use the root Card from the shadcn new-york-v4 registry (CLI 4.24.1) with the shared cn import and project exports. Omit unused subcomponents. A single native button fills the unpadded card, preserving keyboard activation and focus restoration without adding interactive roles to the container.
+
+Keep mobile sorting outside the search landmark. Map field and direction directly to the shared TanStack sorting state so a filter reset preserves order and switching layouts preserves direction.

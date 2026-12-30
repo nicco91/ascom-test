@@ -133,16 +133,6 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
   const EmptyIcon = emptyList ? Users : SearchX;
   const rows = table.getRowModel().rows;
   const sort = sorting[0];
-  const sortOptions = mobile
-    ? table.getAllLeafColumns().flatMap((column) =>
-        [false, true].map((desc) => ({
-          value: column.id + (desc ? "-desc" : "-asc"),
-          label: String(column.columnDef.header) + (desc ? " ↓" : " ↑"),
-          id: column.id,
-          desc,
-        })),
-      )
-    : [];
   const emptyState = (
     <div
       role="status"
@@ -168,18 +158,14 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
           mobileSort={
             mobile
               ? {
-                  value: sort
-                    ? sort.id + (sort.desc ? "-desc" : "-asc")
-                    : "original",
-                  options: sortOptions,
-                  onChange: (value) => {
-                    const match = sortOptions.find(
-                      (option) => option.value === value,
-                    );
-                    setSorting(
-                      match ? [{ id: match.id, desc: match.desc }] : [],
-                    );
-                  },
+                  value: sort?.id ?? "original",
+                  descending: sort?.desc ?? false,
+                  options: table.getAllLeafColumns().map((column) => ({
+                    value: column.id,
+                    label: String(column.columnDef.header),
+                  })),
+                  onChange: (id, desc) =>
+                    setSorting(id === "original" ? [] : [{ id, desc }]),
                 }
               : undefined
           }

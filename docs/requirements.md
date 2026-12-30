@@ -65,7 +65,7 @@ Combine case-insensitive name search across both names in either order with All 
 
 Each column heading cycles through ascending, descending and original order. Sort one column at a time and expose its direction to assistive technology. Compare calendar dates, numeric counts and boolean alarm states. Keep the table unpaginated.
 
-Right-align the result summary below the results. On mobile, keep search visible, group status, sorting and reset in a collapsible panel and allow removing active status and sorting while collapsed. With controls expanded, show Reset filters with a reset icon after the status selector. Enable it only for nonblank searches or an active status filter. Return focus to search after reset.
+Right-align the result summary below the results. On mobile, keep search and sorting visible outside the collapsible status and reset panel. Offer each sort field once. Start ascending and place a direction toggle immediately after the selector. Default order restores the original sequence and disables the toggle. With controls expanded, show Reset filters with a reset icon after the status selector. Enable it only for nonblank searches or an active status filter. Return focus to search after reset.
 
 In table view, show an empty dataset or no matches in a single cell spanning all columns. Keep headers visible and hide the footer count in both cases. Keep filters available for no matches.
 

@@ -291,3 +291,5 @@ Local lint, formatting, types, 119 Vitest tests, coverage (94.88% branches), Sto
 PR #15 review, option B. Integrate desktop controls and results in one panel, switch to cards and compact filters on mobile, and split demographics from readings in wide dialogs. Check transitions between layouts, reading scroll containment and focus after discard with synthetic patient data.
 
 PR #15 follow-up. Adopt the shared shadcn Card for mobile patient results and cover the container in Storybook and component tests.
+
+PR #15 mobile sorting review. Separate sorting from filters, place direction beside the field and verify filter reset, default order and layout transitions.
