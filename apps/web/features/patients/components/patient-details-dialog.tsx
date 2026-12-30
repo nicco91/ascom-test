@@ -1,17 +1,9 @@
 import { hasAlarm } from "@/features/patients/lib/patient-display";
 import { AlarmIndicator } from "./alarm-indicator";
-import { useRef } from "react";
+import { DiscardChangesDialog } from "./discard-changes-dialog";
 import type { Patient } from "@ascom/patient-core";
 import { usePatientEdit } from "@/features/patients/hooks/use-patient-edit";
 import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogCancel,
-  AlertDialogAction,
   Button,
   Spinner,
   Dialog,
@@ -52,7 +44,7 @@ export function PatientDetailsDialog({
     setConfirming,
     requestClose,
   } = usePatientEdit(patient, unavailable, onClose);
-  const discarding = useRef(false);
+
   return (
     <Dialog
       open
@@ -129,33 +121,12 @@ export function PatientDetailsDialog({
             </Button>
           </DialogFooter>
         </form>
-        <AlertDialog open={confirming} onOpenChange={setConfirming}>
-          <AlertDialogContent
-            onCloseAutoFocus={(event) => {
-              event.preventDefault();
-              if (!discarding.current) form.setFocus("familyName");
-            }}
-          >
-            <AlertDialogHeader>
-              <AlertDialogTitle>Discard changes?</AlertDialogTitle>
-              <AlertDialogDescription>
-                Your changes to this patient will be lost.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Keep editing</AlertDialogCancel>
-              <AlertDialogAction
-                variant="destructive"
-                onClick={() => {
-                  discarding.current = true;
-                  onClose();
-                }}
-              >
-                Discard changes
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <DiscardChangesDialog
+          open={confirming}
+          onOpenChange={setConfirming}
+          onKeepEditing={() => form.setFocus("familyName")}
+          onDiscard={onClose}
+        />
       </DialogContent>
     </Dialog>
   );
