@@ -249,3 +249,5 @@ PR #11 merged at `3d30e8a`. Control table state, implement name and alarm filter
 Implemented controlled filters and single-column sorting, the responsive toolbar, result announcements and synthetic grid scenarios. No additional dependencies were needed.
 
 Local verification passed lint, formatting, type checks, 77 Vitest tests, coverage gates (95% branches), Storybook and production builds and nine Cypress tests.
+
+PR #12 review moved the count below the grid and added a conditional reset action between search and status.

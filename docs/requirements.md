@@ -61,6 +61,8 @@ Use regular weight for family names. Display M as Male and F as Female. Right-al
 
 ## Patient grid controls
 
-Combine case-insensitive name search across both names in either order with All statuses, Alarm or No alarm. Show the visible count and total or announce “No matching patients”. Keep controls during data refresh. Clear filters restores all patients while retaining sorting.
+Combine case-insensitive name search across both names in either order with All statuses, Alarm or No alarm. Show the visible count and total or announce “No matching patients”. Keep controls during data refresh. Reset filters restores all patients while retaining sorting.
 
 Each column heading cycles through ascending, descending and original order. Sort one column at a time and expose its direction to assistive technology. Compare calendar dates, numeric counts and boolean alarm states. Keep the table unpaginated.
+
+Right-align the result summary below the table. Show Reset filters with a reset icon only for nonblank searches or an active status filter. Return focus to search after reset.

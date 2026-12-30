@@ -64,7 +64,7 @@ test("keeps the name filter across refresh and clears it", () => {
   );
   expect(screen.getByText("Marin")).toBeTruthy();
   expect(screen.queryByText("Vale")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+  fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
   expect(screen.getByText("Vale")).toBeTruthy();
 });
 
@@ -103,7 +103,7 @@ test("announces no matches and restores the sorted results on reset", () => {
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
   expect(screen.getByRole("status").textContent).toBe("No matching patients");
   expect(screen.queryByRole("cell")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+  fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
   expect(screen.getByRole("status").textContent).toBe("2 of 2 patients");
   expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
 });

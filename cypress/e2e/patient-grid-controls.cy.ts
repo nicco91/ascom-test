@@ -28,6 +28,16 @@ describe("Patient grid controls", () => {
   });
   it("combines filters, distinguishes no matches and clears both controls", () => {
     cy.viewport(375, 667);
+    cy.get("table").then((table) => {
+      cy.contains('[role="status"]', "3 of 3 patients")
+        .should((summary) => {
+          expect(summary.get(0).getBoundingClientRect().top).to.be.at.least(
+            table.get(0).getBoundingClientRect().bottom,
+          );
+        })
+        .and("have.css", "text-align", "right");
+    });
+    cy.contains("button", "Reset filters").should("not.exist");
     cy.get('input[type="search"]').type("aLeX");
     cy.contains("2 of 3 patients");
     cy.get('[role="combobox"]').click();
@@ -39,7 +49,9 @@ describe("Patient grid controls", () => {
     cy.get("tbody tr").should("have.length", 1).and("contain", "Alexander");
     cy.get('input[type="search"]').type("z");
     cy.contains("No matching patients");
-    cy.contains("button", "Clear filters").click();
+    cy.contains("button", "Reset filters").click();
+    cy.contains("button", "Reset filters").should("not.exist");
+    cy.get('input[type="search"]').should("have.focus");
     cy.get('input[type="search"]').should("have.value", "");
     cy.get('[role="combobox"]').should("contain", "All statuses");
     cy.get("tbody tr").should("have.length", 3);

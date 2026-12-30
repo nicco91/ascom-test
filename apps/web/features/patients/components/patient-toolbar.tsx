@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import {
   Button,
   Input,
@@ -7,7 +8,7 @@ import {
   SelectContent,
   SelectItem,
 } from "@ascom/ui";
-import { Search, X } from "lucide-react";
+import { Search, RotateCcw } from "lucide-react";
 
 type PatientToolbarProps = {
   search: string;
@@ -24,18 +25,20 @@ export function PatientToolbar({
   onAlarm,
   onClear,
 }: PatientToolbarProps) {
+  const searchInput = useRef<HTMLInputElement>(null);
   return (
     <div
       role="search"
       aria-label="Patient filters"
-      className="flex flex-wrap items-center gap-3"
+      className="flex flex-wrap items-center justify-end gap-3"
     >
-      <div className="relative w-full sm:max-w-sm sm:flex-1">
+      <div className="relative w-full min-w-0 sm:flex-1">
         <Search
           aria-hidden="true"
           className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
         />
         <Input
+          ref={searchInput}
           type="search"
           aria-label="Search patients by name"
           placeholder="Search by name"
@@ -44,6 +47,20 @@ export function PatientToolbar({
           onChange={(event) => onSearch(event.target.value)}
         />
       </div>
+      {(search.trim() !== "" || alarm !== undefined) && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            onClear();
+            searchInput.current?.focus();
+          }}
+        >
+          <RotateCcw aria-hidden="true" />
+          Reset filters
+        </Button>
+      )}
       <Select
         value={alarm === undefined ? "all" : alarm ? "alarm" : "none"}
         onValueChange={(value) =>
@@ -59,15 +76,6 @@ export function PatientToolbar({
           <SelectItem value="none">No alarm</SelectItem>
         </SelectContent>
       </Select>
-      <Button
-        type="button"
-        variant="ghost"
-        disabled={!search && alarm === undefined}
-        onClick={onClear}
-      >
-        <X aria-hidden="true" />
-        Clear filters
-      </Button>
     </div>
   );
 }

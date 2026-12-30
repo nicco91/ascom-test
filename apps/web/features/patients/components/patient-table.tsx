@@ -114,11 +114,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
         onAlarm={(value) => alarmColumn?.setFilterValue(value)}
         onClear={() => setColumnFilters([])}
       />
-      <p role="status" className="text-sm text-muted-foreground tabular-nums">
-        {rows.length === 0
-          ? "No matching patients"
-          : `${rows.length} of ${patients.length} ${patients.length === 1 ? "patient" : "patients"}`}
-      </p>
+
       <div className="overflow-hidden rounded-xl border">
         <Table
           aria-label="Patients"
@@ -189,6 +185,14 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
           </TableBody>
         </Table>
       </div>
+      <p
+        role="status"
+        className="text-right text-sm text-muted-foreground tabular-nums"
+      >
+        {rows.length === 0
+          ? "No matching patients"
+          : `${rows.length} of ${patients.length} ${patients.length === 1 ? "patient" : "patients"}`}
+      </p>
     </div>
   );
 }
