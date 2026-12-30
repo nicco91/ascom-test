@@ -1,5 +1,9 @@
-import { useState } from "react";
-import type { Patient } from "@ascom/patient-core";
+import { type SubmitEvent, useRef, useState } from "react";
+import {
+  changedFields,
+  patientUpdate,
+  type Patient,
+} from "@ascom/patient-core";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -10,6 +14,7 @@ import {
   AlertDialogCancel,
   AlertDialogAction,
   Button,
+  Spinner,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -18,6 +23,7 @@ import {
   DialogFooter,
   DialogClose,
 } from "@ascom/ui";
+import { useUpdatePatient } from "@/features/patients/hooks/use-update-patient";
 import { useDemographics } from "@/features/patients/hooks/use-demographics";
 import { PatientDemographics } from "./patient-demographics";
 import { ParameterTable } from "./parameter-table";
@@ -33,19 +39,49 @@ export function PatientDetailsDialog({
   onClose,
   trigger,
 }: PatientDetailsProps) {
-  const form = useDemographics(patient);
-  const { isDirty } = form.formState;
+  const [original] = useState(patient);
+  const form = useDemographics(original);
+  const { isDirty, isValid, isSubmitting } = form.formState;
+  const update = useUpdatePatient();
+  const saving = useRef(false);
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (saving.current || pending) return;
+    saving.current = true;
+    try {
+      await form.handleSubmit(async (draft) => {
+        const input = patientUpdate.safeParse({
+          id: original.id,
+          changes: changedFields(original, draft),
+        });
+        if (!input.success) return;
+        try {
+          await update.mutateAsync(input.data);
+          onClose();
+        } catch {
+          form.setError("root", {
+            message: "Unable to save changes. Please try again.",
+          });
+        }
+      })();
+    } finally {
+      saving.current = false;
+    }
+  }
+  const pending = isSubmitting || update.isPending;
   const [confirming, setConfirming] = useState(false);
   return (
     <Dialog
       open
       onOpenChange={(open) => {
-        if (open) return;
-        if (isDirty) setConfirming(true);
+        if (open || pending) return;
+        if (Object.keys(changedFields(original, form.getValues())).length)
+          setConfirming(true);
         else onClose();
       }}
     >
       <DialogContent
+        showCloseButton={!pending}
         className="flex max-h-[calc(100dvh-1rem)] max-w-[calc(100%-1rem)] flex-col gap-3 overflow-hidden p-4 sm:max-w-2xl sm:p-6 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3"
         onCloseAutoFocus={(event) => {
           event.preventDefault();
@@ -55,21 +91,40 @@ export function PatientDetailsDialog({
         <DialogHeader className="shrink-0 text-left">
           <DialogTitle>Patient details</DialogTitle>
           <DialogDescription className="sr-only">
-            Edit demographics and review read-only parameters. Changes are not
-            saved.
+            Edit demographics and review read-only parameters.
           </DialogDescription>
         </DialogHeader>
-        <div className="shrink-0 [@media(max-height:440px)]:max-h-[28dvh] [@media(max-height:440px)]:overflow-y-auto">
-          <PatientDemographics form={form} birthDate={patient.birthDate} />
-        </div>
-        <ParameterTable parameters={patient.parameters} />
-        <DialogFooter className="shrink-0">
-          <DialogClose asChild>
-            <Button type="button" variant="outline">
-              Cancel
+        <form
+          onSubmit={submit}
+          className="flex min-h-0 flex-col gap-3 [@media(max-height:500px)]:gap-2"
+        >
+          <div className="max-h-[42dvh] shrink-0 overflow-y-auto p-1 [@media(max-height:440px)]:max-h-[28dvh]">
+            <PatientDemographics form={form} birthDate={patient.birthDate} />
+          </div>
+          <ParameterTable parameters={patient.parameters} />
+          {form.formState.errors.root && (
+            <p role="alert" className="text-sm text-destructive">
+              {form.formState.errors.root.message}
+            </p>
+          )}
+          <DialogFooter className="shrink-0 flex-row justify-end">
+            <DialogClose asChild>
+              <Button disabled={pending} type="button" variant="outline">
+                Cancel
+              </Button>
+            </DialogClose>
+            <Button type="submit" disabled={!isDirty || !isValid || pending}>
+              {pending ? (
+                <>
+                  <Spinner aria-hidden="true" />
+                  Saving…
+                </>
+              ) : (
+                "Save changes"
+              )}
             </Button>
-          </DialogClose>
-        </DialogFooter>
+          </DialogFooter>
+        </form>
         <AlertDialog open={confirming} onOpenChange={setConfirming}>
           <AlertDialogContent
             onCloseAutoFocus={(event) => {

@@ -12,25 +12,38 @@ export function PatientDemographics({
   birthDate: string | undefined;
 }) {
   const id = useId();
+  const { errors, isSubmitting } = form.formState;
 
   return (
     <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
-      <div className="grid gap-1.5">
-        <Label htmlFor={id + "-family"}>Family name</Label>
-        <Input
-          id={id + "-family"}
-          autoComplete="off"
-          {...form.register("familyName")}
-        />
-      </div>
-      <div className="grid gap-1.5">
-        <Label htmlFor={id + "-given"}>Given name</Label>
-        <Input
-          id={id + "-given"}
-          autoComplete="off"
-          {...form.register("givenName")}
-        />
-      </div>
+      {(["familyName", "givenName"] as const).map((key) => {
+        const error = errors[key];
+        const fieldId = id + key;
+        return (
+          <div key={key} className="grid content-start gap-1.5">
+            <Label htmlFor={fieldId}>
+              {key === "familyName" ? "Family name" : "Given name"}
+            </Label>
+            <Input
+              id={fieldId}
+              autoComplete="off"
+              readOnly={isSubmitting}
+              aria-invalid={!!error}
+              aria-describedby={error ? fieldId + "-error" : undefined}
+              {...form.register(key)}
+            />
+            {error && (
+              <span
+                id={fieldId + "-error"}
+                role="alert"
+                className="text-sm text-destructive"
+              >
+                {error.message}
+              </span>
+            )}
+          </div>
+        );
+      })}
       <div className="grid min-w-0 gap-1.5">
         <span id={id + "-sex"} className="text-sm font-medium">
           Sex
@@ -40,6 +53,7 @@ export function PatientDemographics({
           name="sex"
           render={({ field }) => (
             <RadioGroup
+              disabled={isSubmitting}
               aria-labelledby={id + "-sex"}
               value={field.value}
               onValueChange={field.onChange}

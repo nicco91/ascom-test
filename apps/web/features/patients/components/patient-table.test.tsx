@@ -1,3 +1,4 @@
+import { QueryProvider } from "@/app/query-provider";
 import {
   cleanup,
   fireEvent,
@@ -5,9 +6,12 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { afterEach, test, expect } from "vitest";
+import { afterEach, test, expect, vi } from "vitest";
 import { PatientTable } from "./patient-table";
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 test("associates demographics, counts and alarms with the correct patient", () => {
   render(
@@ -114,6 +118,15 @@ test("announces no matches and restores the sorted results on reset", () => {
   expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
 });
 test("opens the sorted patient by identity and preserves the grid on cancel", async () => {
+  // Radix measures native form radios with ResizeObserver, missing in jsdom.
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
   render(
     <PatientTable
       patients={[
@@ -121,6 +134,7 @@ test("opens the sorted patient by identity and preserves the grid on cancel", as
         { id: 2, familyName: "Ari" },
       ]}
     />,
+    { wrapper: QueryProvider },
   );
   fireEvent.click(screen.getByRole("button", { name: "Family name" }));
   fireEvent.click(screen.getByRole("button", { name: "View details for Ari" }));
