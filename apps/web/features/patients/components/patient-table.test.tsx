@@ -1,6 +1,13 @@
-import { render, screen, within } from "@testing-library/react";
-import { test, expect } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import { afterEach, test, expect } from "vitest";
 import { PatientTable } from "./patient-table";
+afterEach(cleanup);
 
 test("associates demographics, counts and alarms with the correct patient", () => {
   render(
@@ -36,4 +43,73 @@ test("associates demographics, counts and alarms with the correct patient", () =
   for (const name of ["Male", "Female"])
     expect(table.getByRole("cell", { name })).toBeTruthy();
   expect(screen.getByRole("group", { name: "Patients" }).tabIndex).toBe(0);
+});
+test("uses fresh readings when the same patient is fetched again", () => {
+  const view = render(<PatientTable patients={[{ id: 1 }]} />);
+  view.rerender(
+    <PatientTable patients={[{ id: 1, parameters: [{ alarm: true }] }]} />,
+  );
+  expect(screen.getByRole("cell", { name: "Alarm" })).toBeTruthy();
+  expect(screen.queryByRole("cell", { name: "None" })).toBeNull();
+});
+test("keeps the name filter across refresh and clears it", () => {
+  const patients = [
+    { id: 1, familyName: "Vale" },
+    { id: 2, givenName: "Ari" },
+  ];
+  const view = render(<PatientTable patients={patients} />);
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ari" } });
+  view.rerender(
+    <PatientTable patients={[...patients, { id: 3, givenName: "Marin" }]} />,
+  );
+  expect(screen.getByText("Marin")).toBeTruthy();
+  expect(screen.queryByText("Vale")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
+  expect(screen.getByText("Vale")).toBeTruthy();
+});
+
+test("cycles ascending, descending and original order on all headers", () => {
+  render(
+    <PatientTable
+      patients={[
+        { id: 1, familyName: "Vale" },
+        { id: 2, familyName: "Ari" },
+      ]}
+    />,
+  );
+  for (const header of screen.getAllByRole("columnheader")) {
+    const button = within(header).getByRole("button");
+    for (const direction of ["ascending", "descending", null]) {
+      fireEvent.click(button);
+      expect(header.getAttribute("aria-sort")).toBe(direction);
+      if (header.textContent === "Family name")
+        expect(screen.getAllByRole("cell")[0]?.textContent).toBe(
+          direction === "ascending" ? "Ari" : "Vale",
+        );
+    }
+  }
+});
+
+test("announces no matches and restores the sorted results on reset", () => {
+  render(
+    <PatientTable
+      patients={[
+        { id: 1, familyName: "Vale" },
+        { id: 2, familyName: "Ari" },
+      ]}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Family name" }));
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
+  expect(screen.getByRole("status").textContent).toContain(
+    "No matching patients",
+  );
+  expect(
+    screen
+      .getByRole("cell", { name: /No matching patients/ })
+      .getAttribute("colspan"),
+  ).toBe("6");
+  fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
+  expect(screen.getByRole("status").textContent).toBe("2 of 2 patients");
+  expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
 });

@@ -58,3 +58,13 @@ Apply origin validation before routing all API paths, including nested paths. Ac
 ## Patient list display
 
 Use regular weight for family names. Display M as Male and F as Female. Right-align birth dates and parameter counts including their headings. Label the alarm column “Status”. Show an em dash for missing demographics and preserve unfamiliar sex codes. Count absent, null and empty parameter arrays as zero. Show one red warning icon with “Alarm” per affected patient and “None” otherwise. Allow retry after a failed read. On narrow screens keep horizontal scrolling inside the table.
+
+## Patient grid controls
+
+Combine case-insensitive name search across both names in either order with All statuses, Alarm or No alarm. Show the visible count and total or announce “No matching patients”. Keep controls during data refresh. Reset filters restores all patients while retaining sorting.
+
+Each column heading cycles through ascending, descending and original order. Sort one column at a time and expose its direction to assistive technology. Compare calendar dates, numeric counts and boolean alarm states. Keep the table unpaginated.
+
+Right-align the result summary below the table. Always show Reset filters with a reset icon after the status selector. Enable it only for nonblank searches or an active status filter. Return focus to search after reset.
+
+Show an empty dataset or no matches in a single cell spanning all columns. Keep headers visible and hide the footer count in both cases. Keep filters available for no matches.

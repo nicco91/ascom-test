@@ -241,3 +241,17 @@ Implemented the patient table, date and parameter helpers, alarm indicator and q
 Local lint, formatting, type checks, 71 Vitest tests, coverage thresholds, Storybook and production builds and seven Cypress tests passed.
 
 PR #11 review updated family name weight, sex labels, date and count alignment and the Status column with an Alarm badge.
+
+## Patient grid controls breakdown approved
+
+PR #11 merged at `3d30e8a`. Control table state, implement name and alarm filters, build the toolbar, enable accessible sorting, display counts and no matches, then verify combined flows in Cypress.
+
+Implemented controlled filters and single-column sorting, the responsive toolbar, result announcements and synthetic grid scenarios. No additional dependencies were needed.
+
+Local verification passed lint, formatting, type checks, 77 Vitest tests, coverage gates (95% branches), Storybook and production builds and nine Cypress tests.
+
+PR #12 review moved the count below the grid and placed an always-visible reset action after the status selector. It is disabled without active filters.
+
+PR #12 review added distinct in-table messages for an empty dataset and no matching patients.
+
+PR #12 review moved date and count alignment into typed column metadata. The existing Cypress assertions cover both headers and cells.

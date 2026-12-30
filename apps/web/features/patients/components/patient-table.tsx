@@ -1,5 +1,8 @@
+import { ArrowDown, ArrowUp, ArrowUpDown, SearchX, Users } from "lucide-react";
+import { useState } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
+  Button,
   Table,
   TableHeader,
   TableHead,
@@ -10,25 +13,35 @@ import {
 } from "@ascom/ui";
 import {
   type ColumnDef,
+  type SortingState,
+  type ColumnFiltersState,
   flexRender,
+  type Column,
   createTable,
   getCoreRowModel,
+  getSortedRowModel,
+  getFilteredRowModel,
 } from "@tanstack/react-table";
 import {
   formatBirthDate,
   hasAlarm,
   parameterCount,
 } from "@/features/patients/lib/patient-display";
+import { matchesName } from "@/features/patients/lib/patient-filter";
+import { PatientToolbar } from "./patient-toolbar";
 import { AlarmIndicator } from "./alarm-indicator";
 
-function columnAlignment(id: string) {
-  return id === "birthDate" || id === "count"
-    ? "text-right tabular-nums"
-    : undefined;
+function columnClassName(column: Column<Patient>) {
+  const className = column.columnDef.meta?.className;
+  return typeof className === "function" ? className(column) : className;
 }
 
 const COLUMNS: ColumnDef<Patient>[] = [
-  { header: "Family name", accessorKey: "familyName" },
+  {
+    header: "Family name",
+    accessorKey: "familyName",
+    filterFn: (row, _id, value: string) => matchesName(row.original, value),
+  },
   { header: "Given name", accessorKey: "givenName" },
   {
     header: "Sex",
@@ -42,71 +55,179 @@ const COLUMNS: ColumnDef<Patient>[] = [
   },
   {
     header: "Birth date",
-    accessorKey: "birthDate",
+    id: "birthDate",
+    meta: { className: "text-right tabular-nums" },
+    accessorFn: (patient) => patient.birthDate?.slice(0, 10),
+    sortingFn: "basic",
+    sortUndefined: "last",
     cell: ({ row }) => formatBirthDate(row.original.birthDate),
   },
-  { header: "Parameters", id: "count", accessorFn: parameterCount },
+  {
+    header: "Parameters",
+    id: "count",
+    meta: { className: "text-right tabular-nums" },
+    sortingFn: "basic",
+    accessorFn: parameterCount,
+  },
   {
     header: "Status",
     id: "alarm",
+    sortingFn: "basic",
     accessorFn: hasAlarm,
+    filterFn: "equals",
     cell: ({ getValue }) => <AlarmIndicator active={getValue() === true} />,
   },
 ];
 
 export function PatientTable({ patients }: { patients: Patient[] }) {
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const table = createTable<Patient>({
     state: {},
     onStateChange: () => {},
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    getSortedRowModel: getSortedRowModel(),
+    enableMultiSort: false,
+    sortDescFirst: false,
+    defaultColumn: { sortingFn: "text" },
+    autoResetPageIndex: false,
     columns: COLUMNS,
     data: patients,
     getRowId: (patient) => String(patient.id),
     getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
     renderFallbackValue: "—",
   });
-  table.setOptions((options) => ({ ...options, state: table.initialState }));
+  table.setOptions((options) => ({
+    ...options,
+    state: { ...table.initialState, sorting, columnFilters },
+  }));
+  const nameColumn = table.getColumn("familyName");
+  const alarmColumn = table.getColumn("alarm");
+  const alarm = alarmColumn?.getFilterValue();
+  const emptyList = patients.length === 0;
+  const EmptyIcon = emptyList ? Users : SearchX;
+  const rows = table.getRowModel().rows;
   return (
-    <div className="overflow-hidden rounded-xl border">
-      <Table
-        aria-label="Patients"
-        className="[&_td]:px-4 [&_td]:py-3 [&_th]:px-4"
-      >
-        <TableCaption className="sr-only">
-          Patient demographics and parameter alarms
-        </TableCaption>
-        <TableHeader className="bg-muted">
-          {table.getHeaderGroups().map((group) => (
-            <TableRow key={group.id}>
-              {group.headers.map((header) => (
-                <TableHead
-                  scope="col"
-                  className={columnAlignment(header.column.id)}
-                  key={header.id}
-                >
-                  {flexRender(
-                    header.column.columnDef.header,
-                    header.getContext(),
-                  )}
-                </TableHead>
-              ))}
-            </TableRow>
-          ))}
-        </TableHeader>
-        <TableBody>
-          {table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id}>
-              {row.getVisibleCells().map((cell) => (
+    <div className="space-y-4">
+      {!emptyList && (
+        <PatientToolbar
+          search={String(nameColumn?.getFilterValue() ?? "")}
+          alarm={typeof alarm === "boolean" ? alarm : undefined}
+          onSearch={(value) => nameColumn?.setFilterValue(value)}
+          onAlarm={(value) => alarmColumn?.setFilterValue(value)}
+          onClear={() => setColumnFilters([])}
+        />
+      )}
+
+      <div className="@container overflow-hidden rounded-xl border">
+        <Table
+          aria-label="Patients"
+          className="[&_td]:px-4 [&_td]:py-3 [&_th]:px-4"
+        >
+          <TableCaption className="sr-only">
+            Patient demographics and parameter alarms
+          </TableCaption>
+          <TableHeader className="bg-muted">
+            {table.getHeaderGroups().map((group) => (
+              <TableRow key={group.id}>
+                {group.headers.map((header) => {
+                  const direction = header.column.getIsSorted();
+                  const Icon =
+                    direction === "asc"
+                      ? ArrowUp
+                      : direction === "desc"
+                        ? ArrowDown
+                        : ArrowUpDown;
+                  return (
+                    <TableHead
+                      scope="col"
+                      aria-sort={
+                        direction === "asc"
+                          ? "ascending"
+                          : direction === "desc"
+                            ? "descending"
+                            : undefined
+                      }
+                      className={columnClassName(header.column)}
+                      key={header.id}
+                    >
+                      <Button
+                        type="button"
+                        disabled={emptyList}
+                        size="sm"
+                        variant="ghost"
+                        className="-mx-2"
+                        onClick={header.column.getToggleSortingHandler()}
+                      >
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                        <Icon
+                          aria-hidden="true"
+                          className="size-3.5 text-muted-foreground"
+                        />
+                      </Button>
+                    </TableHead>
+                  );
+                })}
+              </TableRow>
+            ))}
+          </TableHeader>
+          <TableBody>
+            {rows.length === 0 && (
+              <TableRow className="hover:bg-transparent">
                 <TableCell
-                  key={cell.id}
-                  className={columnAlignment(cell.column.id)}
+                  colSpan={table.getVisibleLeafColumns().length}
+                  className="whitespace-normal"
                 >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  <div
+                    role="status"
+                    className="sticky left-4 flex w-[calc(100cqw-2rem)] flex-col items-center gap-1 px-3 py-12 text-center"
+                  >
+                    <div className="mb-2 rounded-xl bg-muted p-3 text-muted-foreground">
+                      <EmptyIcon aria-hidden="true" className="size-6" />
+                    </div>
+                    <p className="font-medium">
+                      {emptyList
+                        ? "No patients available."
+                        : "No matching patients"}
+                    </p>
+                    <p className="text-muted-foreground">
+                      {emptyList
+                        ? "Patients will appear here when records are available."
+                        : "Try a different name or reset the filters."}
+                    </p>
+                  </div>
                 </TableCell>
-              ))}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+              </TableRow>
+            )}
+            {rows.map((row) => (
+              <TableRow key={row.id}>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={columnClassName(cell.column)}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+      {rows.length > 0 && (
+        <p
+          role="status"
+          className="text-right text-sm text-muted-foreground tabular-nums"
+        >
+          {rows.length} of {patients.length}{" "}
+          {patients.length === 1 ? "patient" : "patients"}
+        </p>
+      )}
     </div>
   );
 }
