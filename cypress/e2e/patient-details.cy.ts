@@ -45,6 +45,14 @@ describe("Patient details", () => {
         .should("be.visible")
         .and((dialog) => {
           const node = dialog.get(0);
+          const field = dialog.find("input").get(0).getBoundingClientRect();
+          const readings = dialog
+            .find('[aria-label="Parameters"]')
+            .get(0)
+            .getBoundingClientRect();
+          if (width >= 1024)
+            expect(readings.left).to.be.greaterThan(field.right);
+          else expect(readings.top).to.be.greaterThan(field.bottom);
           expect(node.scrollHeight).to.equal(node.clientHeight);
           expect(node.scrollWidth).to.equal(node.clientWidth);
         });
