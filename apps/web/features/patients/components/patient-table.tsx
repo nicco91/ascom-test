@@ -1,12 +1,5 @@
-import {
-  ChevronRight,
-  ArrowDown,
-  ArrowUp,
-  ArrowUpDown,
-  SearchX,
-  Users,
-} from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowDown, ArrowUp, ArrowUpDown, SearchX, Users } from "lucide-react";
+import { useState } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
   Button,
@@ -20,7 +13,6 @@ import {
   TableCaption,
 } from "@ascom/ui";
 import {
-  type ColumnDef,
   type SortingState,
   type ColumnFiltersState,
   flexRender,
@@ -30,69 +22,15 @@ import {
   getSortedRowModel,
   getFilteredRowModel,
 } from "@tanstack/react-table";
-import {
-  formatBirthDate,
-  formatSex,
-  patientName,
-  hasAlarm,
-  parameterCount,
-} from "@/features/patients/lib/patient-display";
-import { matchesName } from "@/features/patients/lib/patient-filter";
+import { createPatientColumns } from "@/features/patients/lib/patient-columns";
 import { PatientDetailsDialog } from "./patient-details-dialog";
 import { PatientCard } from "./patient-card";
 import { PatientToolbar } from "./patient-toolbar";
-import { AlarmIndicator } from "./alarm-indicator";
 
 function columnClassName(column: Column<Patient>) {
   const className = column.columnDef.meta?.className;
   return typeof className === "function" ? className(column) : className;
 }
-
-const NAME_STYLE = "max-w-64 whitespace-normal wrap-anywhere";
-
-const DATA_COLUMNS: ColumnDef<Patient>[] = [
-  {
-    header: "Family name",
-    accessorKey: "familyName",
-    cell: ({ row }) => row.original.familyName || "—",
-    meta: { className: NAME_STYLE },
-    filterFn: (row, _id, value: string) => matchesName(row.original, value),
-  },
-  {
-    header: "Given name",
-    accessorKey: "givenName",
-    meta: { className: NAME_STYLE },
-  },
-  {
-    header: "Sex",
-    accessorKey: "sex",
-    cell: ({ row }) => formatSex(row.original.sex),
-  },
-  {
-    header: "Birth date",
-    id: "birthDate",
-    meta: { className: "text-right tabular-nums" },
-    accessorFn: (patient) => patient.birthDate?.slice(0, 10),
-    sortingFn: "basic",
-    sortUndefined: "last",
-    cell: ({ row }) => formatBirthDate(row.original.birthDate),
-  },
-  {
-    header: "Parameters",
-    id: "count",
-    meta: { className: "text-right tabular-nums" },
-    sortingFn: "basic",
-    accessorFn: parameterCount,
-  },
-  {
-    header: "Status",
-    id: "alarm",
-    sortingFn: "basic",
-    accessorFn: hasAlarm,
-    filterFn: "equals",
-    cell: ({ getValue }) => <AlarmIndicator active={getValue() === true} />,
-  },
-];
 
 const MOBILE_QUERY = "(width < 48rem)";
 export function PatientTable({ patients }: { patients: Patient[] }) {
@@ -106,38 +44,13 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
     patients.find((patient) => patient.id === selection.patient.id);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const triggers = useRef(new Map<number, HTMLButtonElement>());
-  const [columns] = useState<ColumnDef<Patient>[]>(() => [
-    ...DATA_COLUMNS,
-    {
-      id: "actions",
-      header: () => <span className="sr-only">Actions</span>,
-      enableSorting: false,
-      meta: { className: "w-px" },
-      cell: ({ row }) => (
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="-my-2 -mx-2"
-          aria-haspopup="dialog"
-          aria-label={`View details for ${patientName(row.original)}`}
-          ref={(button) => {
-            if (button) triggers.current.set(row.original.id, button);
-            else triggers.current.delete(row.original.id);
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") {
-              event.preventDefault();
-              if (!event.repeat) event.currentTarget.click();
-            }
-          }}
-        >
-          <ChevronRight aria-hidden="true" />
-        </Button>
-      ),
-    },
-  ]);
+  const [triggers] = useState(() => new Map<number, HTMLButtonElement>());
+  const [columns] = useState(() =>
+    createPatientColumns((id, button) => {
+      if (button) triggers.set(id, button);
+      else triggers.delete(id);
+    }),
+  );
   const table = createTable<Patient>({
     state: {},
     onStateChange: () => {},
@@ -307,7 +220,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                   key={row.id}
                   className="cursor-pointer focus-within:bg-muted"
                   onClick={() => {
-                    const trigger = triggers.current.get(row.original.id);
+                    const trigger = triggers.get(row.original.id);
                     if (trigger)
                       setSelection({ patient: row.original, trigger });
                   }}
