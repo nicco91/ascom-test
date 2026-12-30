@@ -1,6 +1,8 @@
 import { z } from "zod";
 import type { Patient } from "./patient";
 
+export const EDITABLE_FIELDS = ["familyName", "givenName", "sex"] as const;
+
 const name = z
   .string()
   .refine((value) => value.trim().length > 0, "Enter a name.");
@@ -22,7 +24,7 @@ export function changedFields(
   draft: { familyName: string; givenName: string; sex: string },
 ) {
   const changes: Partial<typeof draft> = {};
-  for (const key of ["familyName", "givenName", "sex"] as const) {
+  for (const key of EDITABLE_FIELDS) {
     if (draft[key] !== (original[key] ?? "")) changes[key] = draft[key];
   }
   return changes;
