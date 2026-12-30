@@ -13,9 +13,11 @@ import { AlarmIndicator } from "./alarm-indicator";
 export function PatientCard({
   patient,
   onOpen,
+  triggerRef,
 }: {
   patient: Patient;
-  onOpen: (trigger: HTMLButtonElement) => void;
+  onOpen: () => void;
+  triggerRef?: React.Ref<HTMLButtonElement>;
 }) {
   const count = parameterCount(patient);
   const name = patientName(patient);
@@ -23,11 +25,12 @@ export function PatientCard({
   return (
     <Card className="py-0 shadow-xs transition-colors hover:border-ring">
       <button
+        ref={triggerRef}
         type="button"
         aria-haspopup="dialog"
         aria-label={`View details for ${name}`}
         aria-describedby={`summary-${patient.id}`}
-        onClick={(event) => onOpen(event.currentTarget)}
+        onClick={onOpen}
         className="block w-full cursor-pointer rounded-xl p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <span className="flex items-center gap-2">

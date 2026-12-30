@@ -35,7 +35,7 @@ test("opens on the first editable field and returns focus to the trigger", async
   const view = render(
     <PatientDetailsDialog
       patient={{ id: 1, sex: "F" }}
-      trigger={trigger}
+      onRestoreFocus={() => trigger.focus()}
       onClose={onClose}
     />,
     { wrapper: QueryProvider },
@@ -64,7 +64,7 @@ test("keeps the draft until discard is confirmed", async () => {
   render(
     <PatientDetailsDialog
       patient={{ id: 1 }}
-      trigger={document.createElement("button")}
+      onRestoreFocus={vi.fn()}
       onClose={onClose}
     />,
     { wrapper: QueryProvider },
@@ -85,7 +85,7 @@ test("requires a real valid change without forcing missing fields", async () => 
   render(
     <PatientDetailsDialog
       patient={{ id: 1, familyName: "Vale", givenName: null, sex: "X" }}
-      trigger={document.createElement("button")}
+      onRestoreFocus={vi.fn()}
       onClose={vi.fn()}
     />,
     { wrapper: QueryProvider },
@@ -112,7 +112,7 @@ test("prevents duplicate submissions and retains the draft for a manual retry", 
   render(
     <PatientDetailsDialog
       patient={{ id: 1 }}
-      trigger={document.createElement("button")}
+      onRestoreFocus={vi.fn()}
       onClose={onClose}
     />,
     { wrapper: QueryProvider },
@@ -142,7 +142,7 @@ test.each([0, 1, 2])("shows a single summary for %i active alarms", (count) => {
   render(
     <PatientDetailsDialog
       patient={{ id: 1, parameters }}
-      trigger={document.createElement("button")}
+      onRestoreFocus={vi.fn()}
       onClose={vi.fn()}
     />,
     { wrapper: QueryProvider },
@@ -161,7 +161,7 @@ test("blocks button and form submission while the selected patient is unavailabl
   vi.stubGlobal("fetch", send);
   const props = {
     patient: { id: 1 },
-    trigger: document.createElement("button"),
+    onRestoreFocus: vi.fn(),
     onClose: vi.fn(),
   };
   const view = render(<PatientDetailsDialog {...props} />, {
@@ -198,7 +198,7 @@ test.each([
   render(
     <PatientDetailsDialog
       patient={{ id: 1 }}
-      trigger={document.createElement("button")}
+      onRestoreFocus={vi.fn()}
       onClose={vi.fn()}
     />,
     { wrapper: QueryProvider },

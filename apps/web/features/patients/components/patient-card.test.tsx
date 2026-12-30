@@ -21,7 +21,7 @@ test("exposes the full patient summary and opens the correct card", () => {
     description: /Alarm.*Female.*1 Jan 2002.*1 parameter/,
   });
   fireEvent.click(button);
-  expect(onOpen).toHaveBeenCalledWith(button);
+  expect(onOpen).toHaveBeenCalledOnce();
   view.rerender(<PatientCard patient={{ id: 2 }} onOpen={onOpen} />);
   expect(
     screen.getByRole("button", {

@@ -22,7 +22,7 @@ type PatientDetailsProps = {
   unavailable?: boolean;
   parameters?: Patient["parameters"];
   onClose: () => void;
-  trigger: HTMLButtonElement;
+  onRestoreFocus: () => void;
 };
 
 export function PatientDetailsDialog({
@@ -30,7 +30,7 @@ export function PatientDetailsDialog({
   unavailable = false,
   parameters = patient.parameters,
   onClose,
-  trigger,
+  onRestoreFocus,
 }: PatientDetailsProps) {
   const alarmActive = hasAlarm({ parameters });
   const {
@@ -56,18 +56,7 @@ export function PatientDetailsDialog({
         className="@container flex max-h-[min(calc(100%-1rem),calc(100dvh-1rem))] max-w-[calc(100%-1.5rem)] flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-[min(58.5rem,calc(100%-3rem))] [&>[data-slot=dialog-close]]:top-4 [&>[data-slot=dialog-close]]:right-4"
         onCloseAutoFocus={(event) => {
           event.preventDefault();
-          requestAnimationFrame(() => {
-            if (trigger.isConnected) trigger.focus();
-            else
-              (
-                document.querySelector<HTMLElement>(
-                  '[role="group"][aria-label="Patients"]',
-                ) ??
-                document.querySelector<HTMLInputElement>(
-                  'input[name="patient-search"]',
-                )
-              )?.focus();
-          });
+          requestAnimationFrame(onRestoreFocus);
         }}
       >
         <DialogHeader className="shrink-0 border-b px-4 py-5 text-left @4xl:px-7 @4xl:py-6 [@media(max-height:500px)]:py-3">
