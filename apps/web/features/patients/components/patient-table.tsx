@@ -341,6 +341,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
         <PatientDetailsDialog
           key={selection.patient.id}
           patient={selection.patient}
+          unavailable={!selectedPatient}
           parameters={selectedPatient?.parameters ?? null}
           trigger={selection.trigger}
           onClose={() => setSelection(null)}

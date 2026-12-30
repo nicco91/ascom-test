@@ -199,6 +199,9 @@ test("keeps the original draft and latest readings across refreshes until explic
   expect(screen.getByRole("cell", { name: "Pulse" })).toBeTruthy();
   view.rerender(<PatientTable patients={[]} />);
   expect(screen.getByDisplayValue("Lane")).toBeTruthy();
+  expect(screen.getByRole("alert").textContent).toContain(
+    "no longer available",
+  );
   fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
   fireEvent.click(screen.getByRole("button", { name: "Discard changes" }));
   view.rerender(<PatientTable patients={[original]} />);

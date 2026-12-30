@@ -1,3 +1,4 @@
+import { HttpError } from "@/lib/http/http-error";
 import { hasAlarm } from "@/features/patients/lib/patient-display";
 import { AlarmIndicator } from "./alarm-indicator";
 import { type SubmitEvent, useRef, useState } from "react";
@@ -33,6 +34,7 @@ import { ParameterTable } from "./parameter-table";
 
 type PatientDetailsProps = {
   patient: Patient;
+  unavailable?: boolean;
   parameters?: Patient["parameters"];
   onClose: () => void;
   trigger: HTMLButtonElement;
@@ -40,6 +42,7 @@ type PatientDetailsProps = {
 
 export function PatientDetailsDialog({
   patient,
+  unavailable = false,
   parameters = patient.parameters,
   onClose,
   trigger,
@@ -49,10 +52,13 @@ export function PatientDetailsDialog({
   const form = useDemographicsForm(original);
   const { isDirty, isValid, isSubmitting } = form.formState;
   const update = useUpdatePatient();
+  const missing =
+    unavailable ||
+    (update.error instanceof HttpError && update.error.code === "not-found");
   const saving = useRef(false);
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (saving.current || pending) return;
+    if (missing || saving.current || pending) return;
     saving.current = true;
     try {
       await form.handleSubmit(async (draft) => {
@@ -128,12 +134,14 @@ export function PatientDetailsDialog({
             </div>
             <ParameterTable parameters={parameters} />
           </div>
-          {update.isError && (
+          {(missing || update.isError) && (
             <p
               role="alert"
               className="shrink-0 px-4 pb-2 text-sm text-destructive @4xl:px-7"
             >
-              Unable to save changes. Please try again.
+              {missing
+                ? "This patient is no longer available. Your draft cannot be saved."
+                : "Unable to save changes. Please try again."}
             </p>
           )}
           <DialogFooter className="shrink-0 flex-row justify-end border-t bg-muted/40 px-4 py-4 @4xl:px-7 [@media(max-height:500px)]:py-2 [&>button]:flex-1 @sm:[&>button]:flex-initial">
@@ -142,7 +150,10 @@ export function PatientDetailsDialog({
                 Cancel
               </Button>
             </DialogClose>
-            <Button type="submit" disabled={!isDirty || !isValid || pending}>
+            <Button
+              type="submit"
+              disabled={missing || !isDirty || !isValid || pending}
+            >
               {pending ? (
                 <>
                   <Spinner aria-hidden="true" />
