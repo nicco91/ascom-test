@@ -21,7 +21,7 @@ describe("Patient API boundary", () => {
     });
   });
 
-  it("does not expose a patient write handler", () => {
+  it("rejects PATCH", () => {
     cy.request({
       method: "PATCH",
       url: "/api/patients",

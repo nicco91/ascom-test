@@ -17,7 +17,7 @@ Use English throughout the UI. Support responsive layouts, keyboard operation, v
 
 The [OpenAPI v1 document](https://mobile.digistat.it/CandidateApi/swagger/v1/swagger.json) specifies GET for GetList and POST with a Patient JSON body for Update. Both list a 200 response without a body schema. A read-only check confirmed a JSON array with camelCase keys, timestamps without an offset and numeric parameter values. The assignment describes values as strings. Use the numeric API format and render values as text.
 
-The schema permits null names, sex, parameter lists and parameter names and declares no required properties. Support M and F in the form. The API does not declare an exhaustive enum. Preserve unknown or null values unless explicitly changed. Confirm validation rules before editing. The response body and business error semantics of Update remain unverified. Creation is outside scope.
+The schema permits null names, sex, parameter lists and parameter names and declares no required properties. Support M and F in the form. The API does not declare an exhaustive enum. Preserve unknown or null values unless explicitly changed. The response body and business error semantics of Update remain unverified. Creation is outside scope.
 
 ## UI foundation
 
@@ -47,11 +47,11 @@ Keep form controls independent of patient data and validation libraries. Support
 
 Provide named loading states, readable inline alerts and announced notifications. Modal dialogs must contain focus, support Escape and return focus to the trigger. Require explicit confirmation for destructive actions.
 
-Only GET /Patient/GetList is needed for the initial read integration. Defer authenticated writes to patient editing.
+Allow only GET /Patient/GetList and POST /Patient/Update upstream.
 
 Reject malformed lists and missing or duplicate patient identities. Preserve nullable fields and treat absent or null parameter lists as empty for display.
 
-GET /api/patients is the only supported browser operation. Return 503 for missing credentials and 502 for invalid or failed upstream responses. Never cache patient data in HTTP caches.
+Allow GET and POST on /api/patients. Require a matching Origin and JSON for POST. Return 503 for missing credentials and 502 for invalid or failed upstream responses. Never cache patient data in HTTP caches.
 
 Apply origin validation before routing all API paths, including nested paths. Accept same-origin patient reads on the configured HTTP or HTTPS origin. Reject invalid origin configuration, conflicting Host or Origin headers and foreign fetch metadata with 403 before contacting Digistat. Keep loopback HTTP as the local default.
 
@@ -73,6 +73,12 @@ Show an empty dataset or no matches in a single cell spanning all columns. Keep 
 
 Open the selected record with a row click or its keyboard button. Focus the family name on entry and restore focus to the opener on close. Preserve grid controls. Show editable names and sex, a read-only calendar date and a parameter count. Show read-only parameter names, right-aligned values and text alarm states. Handle missing parameters and zero values.
 
-Keep the dialog stationary for long lists. Scroll readings independently with sticky headings and keep cancellation accessible. Confirm dismissal of a changed draft, with Keep editing initially focused. Discarding sends no request. Saving belongs to patient-edit.
+Keep the dialog stationary for long lists. Scroll readings independently with sticky headings and keep cancellation accessible. Confirm dismissal of a changed draft, with Keep editing initially focused. Discarding sends no request.
 
 Show Male and Female as radio buttons. Preserve unknown codes until explicitly changed. Keep numeric values right-aligned with extra space before Status.
+
+## Patient editing
+
+Enable Save changes only for a valid modified draft. Changed names must contain at least one non-whitespace character. Changed sex must be M or F. Preserve untouched missing, null or unusual values. Display field errors inline. Lock submission and dismissal during a save. Allow a manual retry with the draft intact after failure.
+
+On success close the dialog, announce success, update the cached record and refresh while preserving grid controls. If refresh fails keep the last data visible and allow retrying the read alone.

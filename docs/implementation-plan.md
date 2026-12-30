@@ -269,3 +269,7 @@ PR #13 review replaced the sex selector with a shared radio group and added spac
 ## Patient edit breakdown approved
 
 PR #13 merged at `3a55e0a`. Implement domain validation and update, Digistat transport, local POST, client mutation, form submission, save feedback and refresh, then synthetic Cypress verification. Changed names must contain non-whitespace characters and changed sex must be M or F.
+
+Rechecked public Swagger for the JSON Patient update and HTTP 200 response. Implemented changed-field validation, server-side merge, authenticated transport, protected POST, mutation, feedback and refresh. Synthetic MSW and Cypress scenarios cover errors, duplicates and retry. No live write was performed.
+
+Local lint, formatting, type checks, 108 Vitest tests, coverage (95% branches), Storybook and production builds and 16 Cypress tests passed.
