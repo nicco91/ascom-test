@@ -12,16 +12,8 @@ import {
   TableCell,
   TableCaption,
 } from "@ascom/ui";
-import {
-  type SortingState,
-  type ColumnFiltersState,
-  flexRender,
-  type Column,
-  createTable,
-  getCoreRowModel,
-  getSortedRowModel,
-  getFilteredRowModel,
-} from "@tanstack/react-table";
+import { flexRender, type Column } from "@tanstack/react-table";
+import { usePatientGrid } from "@/features/patients/hooks/use-patient-grid";
 import { createPatientColumns } from "@/features/patients/lib/patient-columns";
 import { PatientDetailsDialog } from "./patient-details-dialog";
 import { PatientCard } from "./patient-card";
@@ -42,8 +34,6 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
   const selectedPatient =
     selection &&
     patients.find((patient) => patient.id === selection.patient.id);
-  const [sorting, setSorting] = useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [triggers] = useState(() => new Map<number, HTMLButtonElement>());
   const [columns] = useState(() =>
     createPatientColumns((id, button) => {
@@ -51,34 +41,11 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
       else triggers.delete(id);
     }),
   );
-  const table = createTable<Patient>({
-    state: {},
-    onStateChange: () => {},
-    onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
-    getSortedRowModel: getSortedRowModel(),
-    enableMultiSort: false,
-    sortDescFirst: false,
-    defaultColumn: { sortingFn: "text" },
-    autoResetPageIndex: false,
-    columns,
-    data: patients,
-    getRowId: (patient) => String(patient.id),
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    renderFallbackValue: "—",
-  });
-  table.setOptions((options) => ({
-    ...options,
-    state: { ...table.initialState, sorting, columnFilters },
-  }));
-  const nameColumn = table.getColumn("familyName");
-  const alarmColumn = table.getColumn("alarm");
-  const alarm = alarmColumn?.getFilterValue();
+  const { table, toolbar } = usePatientGrid(patients, columns, mobile);
   const emptyList = patients.length === 0;
   const EmptyIcon = emptyList ? Users : SearchX;
   const rows = table.getRowModel().rows;
-  const sort = sorting[0];
+
   const emptyState = (
     <div
       role="status"
@@ -99,32 +66,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
   );
   return (
     <div className="md:overflow-hidden md:rounded-xl md:border md:bg-card md:shadow-xs">
-      {!emptyList && (
-        <PatientToolbar
-          mobileSort={
-            mobile
-              ? {
-                  value: sort?.id ?? "original",
-                  descending: sort?.desc ?? false,
-                  options: table
-                    .getAllLeafColumns()
-                    .filter((column) => column.getCanSort())
-                    .map((column) => ({
-                      value: column.id,
-                      label: String(column.columnDef.header),
-                    })),
-                  onChange: (id, desc) =>
-                    setSorting(id === "original" ? [] : [{ id, desc }]),
-                }
-              : undefined
-          }
-          search={String(nameColumn?.getFilterValue() ?? "")}
-          alarm={typeof alarm === "boolean" ? alarm : undefined}
-          onSearch={(value) => nameColumn?.setFilterValue(value)}
-          onAlarm={(value) => alarmColumn?.setFilterValue(value)}
-          onClear={() => setColumnFilters([])}
-        />
-      )}
+      {!emptyList && <PatientToolbar {...toolbar} />}
 
       {mobile ? (
         rows.length ? (
