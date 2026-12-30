@@ -8,8 +8,12 @@ import {
 } from "@testing-library/react";
 import { afterEach, test, expect, vi } from "vitest";
 import { PatientTable } from "./patient-table";
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  // Let Radix finish deferred focus restoration before jsdom shuts down.
+  await new Promise<void>((resolve) =>
+    setTimeout(() => requestAnimationFrame(() => resolve()), 0),
+  );
   vi.unstubAllGlobals();
 });
 

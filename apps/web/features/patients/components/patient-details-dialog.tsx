@@ -42,6 +42,7 @@ export function PatientDetailsDialog({
   onClose,
   trigger,
 }: PatientDetailsProps) {
+  const alarmActive = hasAlarm(patient);
   const [original] = useState(patient);
   const form = useDemographicsForm(original);
   const { isDirty, isValid, isSubmitting } = form.formState;
@@ -102,9 +103,10 @@ export function PatientDetailsDialog({
         <DialogHeader className="shrink-0 text-left">
           <div className="flex flex-wrap items-center gap-2 pr-7">
             <DialogTitle>Patient details</DialogTitle>
-            {hasAlarm(patient) && <AlarmIndicator active />}
+            {alarmActive && <AlarmIndicator active />}
           </div>
           <DialogDescription className="sr-only">
+            {alarmActive && "At least one parameter has an active alarm. "}
             Edit demographics and review read-only parameters.
           </DialogDescription>
         </DialogHeader>

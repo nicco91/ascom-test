@@ -19,8 +19,12 @@ beforeEach(() => {
     },
   );
 });
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  // Let Radix finish deferred focus restoration before jsdom shuts down.
+  await new Promise<void>((resolve) =>
+    setTimeout(() => requestAnimationFrame(() => resolve()), 0),
+  );
   vi.unstubAllGlobals();
 });
 
@@ -143,6 +147,11 @@ test.each([0, 1, 2])("shows a single summary for %i active alarms", (count) => {
     />,
     { wrapper: QueryProvider },
   );
+  expect(
+    screen.getByRole("dialog", {
+      description: count ? /active alarm/ : /^Edit demographics/,
+    }),
+  ).toBeTruthy();
   expect(screen.queryAllByText("Alarm")).toHaveLength(count + (count ? 1 : 0));
   expect(screen.getByRole("dialog", { name: "Patient details" })).toBeTruthy();
 });

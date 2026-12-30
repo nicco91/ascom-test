@@ -35,13 +35,15 @@ export function PatientToolbar({
       <div className="relative w-full min-w-0 sm:flex-1">
         <Search
           aria-hidden="true"
-          className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
         />
         <Input
           ref={searchInput}
           type="search"
+          name="patient-search"
+          autoComplete="off"
           aria-label="Search patients by name"
-          placeholder="Search by name"
+          placeholder="Search by name…"
           className="pl-9"
           value={search}
           onChange={(event) => onSearch(event.target.value)}
