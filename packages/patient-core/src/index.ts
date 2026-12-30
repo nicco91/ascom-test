@@ -1,11 +1,9 @@
 export { validatePatients, type Patient } from "./models/patient";
 export type { Parameter } from "./models/parameter";
-export {
-  PatientReadError,
-  type PatientRepository,
-} from "./repositories/patient-repository";
+export type { PatientRepository } from "./repositories/patient-repository";
+export { PatientReadError } from "./errors/patient-read-error";
+export { PatientUpdateError } from "./errors/patient-update-error";
 export { createGetPatients } from "./use-cases/get-patients";
-export { PatientUpdateError } from "./repositories/patient-repository";
 export {
   changedFields,
   patientChanges,
