@@ -100,7 +100,7 @@ Use a single in-memory QueryClient per application. Disable automatic retries fo
 
 Keep the upstream base URL in a server-side constant so local configuration cannot redirect Basic Auth credentials to another host.
 
-The typed upstream client stays in @ascom/patient-infrastructure-digistat. The browser uses fetch against a stable local REST path. The repository validates Digistat responses because Swagger omits the response schema. The browser client reuses the same domain validator at the second HTTP boundary. This costs an extra pass and includes Zod in the client bundle, but prevents malformed local responses from entering the cache.
+The typed upstream client stays in @ascom/patient-infrastructure-digistat. The browser uses a shared Ky instance against a stable local REST path. The repository validates Digistat responses because Swagger omits the response schema. The browser client reuses the same domain validator at the second HTTP boundary. This costs an extra pass and includes Zod in the client bundle, but prevents malformed local responses from entering the cache.
 
 ## Patient list rendering
 
@@ -151,3 +151,13 @@ Use a 56rem container query for the dialog because viewport width alone does not
 Use the root Card from the shadcn new-york-v4 registry (CLI 4.24.1) with the shared cn import and project exports. Omit unused subcomponents. A single native button fills the unpadded card, preserving keyboard activation and focus restoration without adding interactive roles to the container.
 
 Keep mobile sorting outside the search landmark. Map field and direction directly to the shared TanStack sorting state so a filter reset preserves order and switching layouts preserves direction.
+
+## Domain and API consistency
+
+Copy the latest record and assign only defined editable fields. Spreading the entire validated changes object would let TypeScript callers overwrite existing values with explicit `undefined`, even though JSON cannot encode it. Draft comparison and merging share the editable field list. Changes to editable demographics must also update the validation schema. Concurrent edits to the same field still follow the last successful write.
+
+Expose single-record and collection validators over the same patient schema. Only collections need duplicate ID checks. The browser checks PATCH identity separately because the expected ID belongs to the request.
+
+Share one Ky instance in `apps/web/lib/http` across browser features. Compared with per-feature fetch helpers, Ky adds a runtime dependency but centralizes request defaults and JSON serialization. Each feature exports one function per operation and supplies the appropriate domain validator. Keep openapi-fetch on the server. Both operations require HTTP 200 and reject redirects, at the cost of explicitly handling any future success status. Disable automatic Ky HTTP errors so the client checks status before reading a body. Translate failures into HttpError with a code and optional HTTP status so consumers can choose feedback without parsing messages. Map 400 and 415 to invalid requests, 403 to forbidden, 404 to missing patient, 502 to upstream failure and 503 to service unavailable (missing configuration for patient requests). Other statuses remain unexpected. Fetch can report a rejected redirect as a network failure. A failed write response does not establish whether the upstream write committed. Preserve cancellation and avoid automatic write retries.
+
+Set Ky retries to zero so TanStack Query controls retry policy. Disable the default Ky timeout to preserve the existing server timeout policy. A PATCH can span two sequential upstream requests, each with a 15-second deadline. A shorter browser timeout could hide a successful write. The browser has no separate deadline if the local server stalls.

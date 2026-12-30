@@ -295,3 +295,20 @@ PR #15 follow-up. Adopt the shared shadcn Card for mobile patient results and co
 PR #15 mobile sorting review. Separate sorting from filters, place direction beside the field and verify filter reset, default order and layout transitions.
 
 PR #15 desktop review. Move the details trigger to a non-sortable Actions column. Verify mouse and keyboard access, focus restoration, full-width empty states and exclusion from mobile sorting.
+
+## Architecture review approved
+
+PR #15 merged at `67ddd54`. Deliver four independent features in order, each with a separate review and merge into develop.
+
+1. `domain-api-consistency` — preserve untouched values, expose single-record validation, align local response checks, classify failures and document the contracts.
+2. `patient-editing-lifecycle` — preserve drafts across refreshes, handle unavailable patients, centralize draft conversion and editing, isolate discard confirmation and improve save feedback.
+3. `patient-grid-architecture` — extract media queries, columns and grid state, separate desktop rendering and empty states, and restore focus from the grid.
+4. `architecture-enforcement` — enforce package and server import boundaries and document the review outcomes.
+
+### Domain and API consistency
+
+Implemented the five approved tasks. Regression tests reproduced the loss of existing fields before the merge fix. Synthetic MSW tests exercise unexpected success statuses, failed reads and writes and cache preservation. The local REST endpoints and upstream contract remain unchanged.
+
+Local lint, formatting, type checks, 135 Vitest tests, coverage gates (86.85% branches), Storybook and production builds and 27 Cypress tests passed. No live writes were performed.
+
+PR #16 review approved Ky 2.3.0 for the shared browser transport. Replaced the patient client object with getPatients and updatePatient functions. Verified cancellation during reads, redirect policy, JSON serialization and disabled transport retries. Local lint, type checks, 136 Vitest tests, coverage gates (87.5% branches), both builds and 27 Cypress tests passed.

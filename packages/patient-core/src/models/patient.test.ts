@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { validatePatients } from "./patient";
+import { validatePatient, validatePatients } from "./patient";
 
 test.each([
   {},
@@ -28,4 +28,13 @@ test("preserves optional fields, numeric readings and calendar values", () => {
     { id: 2 },
   ];
   expect(validatePatients(patients)).toEqual(patients);
+});
+
+test("validates a single patient without accepting a collection or exposing invalid data", () => {
+  const record = { id: 7, givenName: null, parameters: [{ value: 0 }] };
+  expect(validatePatient(record)).toStrictEqual(record);
+  expect(() => validatePatient([record])).toThrow(/^Invalid patient\.$/);
+  expect(() => validatePatient({ id: "private" })).toThrow(
+    /^Invalid patient\.$/,
+  );
 });

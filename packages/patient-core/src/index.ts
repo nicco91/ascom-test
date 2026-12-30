@@ -1,4 +1,8 @@
-export { validatePatients, type Patient } from "./models/patient";
+export {
+  validatePatient,
+  validatePatients,
+  type Patient,
+} from "./models/patient";
 export type { Parameter } from "./models/parameter";
 export type { PatientRepository } from "./repositories/patient-repository";
 export { PatientReadError } from "./errors/patient-read-error";

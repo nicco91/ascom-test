@@ -4,6 +4,7 @@ import { createUpdatePatient } from "./update-patient";
 
 test.each([
   {},
+  { givenName: undefined },
   { familyName: "  " },
   { givenName: "" },
   { sex: "X" },
@@ -39,4 +40,20 @@ test("merges only edits into the latest record and never creates missing patient
     { ...current, familyName: "Lane" },
     signal,
   );
+});
+
+test("preserves the latest values when a caller passes explicit undefined fields", async () => {
+  const current = { id: 1, givenName: "Alex", sex: "X", parameters: null };
+  const write = vi.fn();
+  const update = createUpdatePatient({
+    getPatients: async () => [current],
+    updatePatient: write,
+  });
+  const result = await update({
+    id: 1,
+    changes: { familyName: "Lane", givenName: undefined, sex: undefined },
+  });
+  const expected = { ...current, familyName: "Lane" };
+  expect(result).toStrictEqual(expected);
+  expect(write).toHaveBeenCalledExactlyOnceWith(expected, undefined);
 });

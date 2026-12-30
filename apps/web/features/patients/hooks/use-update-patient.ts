@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Patient } from "@ascom/patient-core";
-import { patientsClient } from "@/features/patients/api/patients-client";
+import { updatePatient } from "@/features/patients/api/update-patient";
 import { PATIENTS_KEY } from "./use-patients";
 
 export function useUpdatePatient() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: patientsClient.update,
+    mutationFn: updatePatient,
     retry: false,
     networkMode: "always",
     onSuccess: async (patient) => {
