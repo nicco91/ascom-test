@@ -1,4 +1,7 @@
 describe("Patient management", () => {
+  beforeEach(() => {
+    cy.intercept("GET", "/api/patients", { body: [] });
+  });
   it("displays the page heading", () => {
     cy.visit("/");
     cy.contains("main h1", "Patient management").should("be.visible");

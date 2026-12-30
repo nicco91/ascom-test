@@ -1,0 +1,45 @@
+"use client";
+import {
+  Button,
+  Skeleton,
+  Alert,
+  AlertTitle,
+  AlertDescription,
+} from "@ascom/ui";
+import { usePatients } from "@/features/patients/hooks/use-patients";
+import { PatientTable } from "./patient-table";
+
+export function PatientList() {
+  const query = usePatients();
+  if (query.isPending)
+    return (
+      <div role="status" className="space-y-3">
+        <span className="sr-only">Loading patients</span>
+        {[1, 2, 3, 4].map((key) => (
+          <Skeleton key={key} className="h-11 w-full" />
+        ))}
+      </div>
+    );
+  if (query.isError)
+    return (
+      <Alert variant="destructive">
+        <AlertTitle>Unable to load patients</AlertTitle>
+        <AlertDescription>
+          Check your connection and try again.
+          <Button variant="outline" onClick={() => void query.refetch()}>
+            Try again
+          </Button>
+        </AlertDescription>
+      </Alert>
+    );
+  if (!query.data.length)
+    return (
+      <p
+        role="status"
+        className="rounded-xl border py-12 text-center text-muted-foreground"
+      >
+        No patients available.
+      </p>
+    );
+  return <PatientTable patients={query.data} />;
+}
