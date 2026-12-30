@@ -85,7 +85,7 @@ export function PatientDetailsDialog({
     >
       <DialogContent
         showCloseButton={!pending}
-        className="flex max-h-[calc(100dvh-1rem)] max-w-[calc(100%-1rem)] flex-col gap-3 overflow-hidden p-4 sm:max-w-2xl sm:p-6 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3"
+        className="flex max-h-[min(calc(100%-1rem),calc(100dvh-1rem))] max-w-[calc(100%-1rem)] flex-col gap-3 overflow-hidden p-4 sm:max-w-2xl sm:p-4 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3"
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           requestAnimationFrame(() => {
@@ -112,12 +112,12 @@ export function PatientDetailsDialog({
           onSubmit={submit}
           className="flex min-h-0 flex-col gap-3 [@media(max-height:500px)]:gap-2"
         >
-          <div className="max-h-[42dvh] shrink-0 overflow-y-auto p-1 [@media(max-height:440px)]:max-h-[28dvh]">
+          <div className="max-h-[42dvh] min-h-16 overflow-y-auto overscroll-contain p-1 [@media(max-height:440px)]:max-h-[28dvh]">
             <PatientDemographics form={form} birthDate={patient.birthDate} />
           </div>
           <ParameterTable parameters={patient.parameters} />
           {update.isError && (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="shrink-0 text-sm text-destructive">
               Unable to save changes. Please try again.
             </p>
           )}

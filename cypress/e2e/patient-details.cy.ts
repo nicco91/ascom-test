@@ -24,13 +24,23 @@ describe("Patient details", () => {
     cy.get("@writes.all").should("have.length", 0);
   });
   for (const [width, height] of [
-    [1280, 800],
+    [1920, 1080],
+    [1280, 720],
+    [768, 1024],
+    [667, 375],
+    [375, 667],
     [320, 480],
     [640, 360],
   ] as const) {
     it(`scrolls only the readings at ${width} by ${height}`, () => {
       cy.viewport(width, height);
+      cy.get("main").should((main) =>
+        expect(main.get(0).scrollWidth).to.equal(main.get(0).clientWidth),
+      );
       cy.contains("td", "Alex").click();
+      cy.get('[role="dialog"] header, [data-slot="dialog-header"]')
+        .contains("Alarm")
+        .should("be.visible");
       cy.get('[role="dialog"]')
         .should("be.visible")
         .and((dialog) => {

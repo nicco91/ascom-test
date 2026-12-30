@@ -37,13 +37,20 @@ function columnClassName(column: Column<Patient>) {
   return typeof className === "function" ? className(column) : className;
 }
 
+const NAME_STYLE = "max-w-64 whitespace-normal wrap-anywhere";
+
 const COLUMNS: ColumnDef<Patient>[] = [
   {
     header: "Family name",
     accessorKey: "familyName",
+    meta: { className: NAME_STYLE },
     filterFn: (row, _id, value: string) => matchesName(row.original, value),
   },
-  { header: "Given name", accessorKey: "givenName" },
+  {
+    header: "Given name",
+    accessorKey: "givenName",
+    meta: { className: NAME_STYLE },
+  },
   {
     header: "Sex",
     accessorKey: "sex",
@@ -235,7 +242,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                             if (!event.repeat) event.currentTarget.click();
                           }
                         }}
-                        className="cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                        className="min-h-6 max-w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                         aria-label={`View details for ${[row.original.givenName, row.original.familyName].filter(Boolean).join(" ") || "patient " + row.original.id}`}
                       >
                         {row.original.familyName || "—"}

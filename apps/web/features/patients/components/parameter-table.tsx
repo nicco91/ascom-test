@@ -16,7 +16,7 @@ export function ParameterTable({
   parameters: Patient["parameters"];
 }) {
   return (
-    <section className="flex min-h-0 min-w-0 flex-col gap-2">
+    <section className="flex min-h-24 max-h-96 min-w-0 flex-col gap-2">
       <h3 className="text-sm font-semibold">
         Parameters ({parameters?.length ?? 0})
       </h3>
