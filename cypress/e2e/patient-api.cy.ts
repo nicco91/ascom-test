@@ -31,4 +31,22 @@ describe("Patient API boundary", () => {
       .its("status")
       .should("equal", 405);
   });
+  it("rejects collection POST and malformed item IDs before upstream access", () => {
+    cy.request({
+      method: "POST",
+      url: "/api/patients",
+      failOnStatusCode: false,
+    })
+      .its("status")
+      .should("equal", 405);
+    cy.request({
+      method: "PATCH",
+      url: "/api/patients/invalid",
+      headers: { Origin: "http://127.0.0.1:4173" },
+      body: {},
+      failOnStatusCode: false,
+    })
+      .its("status")
+      .should("equal", 400);
+  });
 });

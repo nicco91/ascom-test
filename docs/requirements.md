@@ -51,7 +51,7 @@ Allow only GET /Patient/GetList and POST /Patient/Update upstream.
 
 Reject malformed lists and missing or duplicate patient identities. Preserve nullable fields and treat absent or null parameter lists as empty for display.
 
-Allow GET and POST on /api/patients. Require a matching Origin and JSON for POST. Return 503 for missing credentials and 502 for invalid or failed upstream responses. Never cache patient data in HTTP caches.
+Allow `GET /api/patients` and `PATCH /api/patients/[id]`. Require a matching Origin and a JSON object containing only changed fields for PATCH. Reject IDs in the body. Return 503 for missing credentials and 502 for invalid or failed upstream responses. Never cache patient data in HTTP caches.
 
 Apply origin validation before routing all API paths, including nested paths. Accept same-origin patient reads on the configured HTTP or HTTPS origin. Reject invalid origin configuration, conflicting Host or Origin headers and foreign fetch metadata with 403 before contacting Digistat. Keep loopback HTTP as the local default.
 

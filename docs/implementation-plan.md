@@ -17,7 +17,7 @@
 | patient-list          | Responsive patient grid, readable dates, parameter counts and accessible alarms                              | Test loading, error, empty and populated states, including zero and multiple alarms                                   |
 | patient-grid-controls | Client-side filtering and sorting via TanStack Table                                                         | Cypress verifies combined controls, clearing filters, no matches, chronological dates and numeric counts              |
 | patient-details       | Keyboard-accessible dialog with immediately editable fields and read-only parameter table                    | Row activation, focus restoration, missing parameters and alarm cues work with synthetic records                      |
-| patient-edit          | Persist form changes, handle feedback and refresh                                                            | Intercept POST, verify unchanged fields and test cancel, duplicate submission, failure, retry and refreshed data      |
+| patient-edit          | Persist form changes, handle feedback and refresh                                                            | Intercept PATCH, verify unchanged fields and test cancel, duplicate submission, failure, retry and refreshed data     |
 
 Add colocated component tests, UI stories and documentation alongside each change. Run the entire available suite on every PR, including new checks as they land. Record verification, PR links and merge status here. Keep live writes out of automated tests.
 
@@ -273,3 +273,9 @@ PR #13 merged at `3a55e0a`. Implement domain validation and update, Digistat tra
 Rechecked public Swagger for the JSON Patient update and HTTP 200 response. Implemented changed-field validation, server-side merge, authenticated transport, protected POST, mutation, feedback and refresh. Synthetic MSW and Cypress scenarios cover errors, duplicates and retry. No live write was performed.
 
 Local lint, formatting, type checks, 108 Vitest tests, coverage (95% branches), Storybook and production builds and 16 Cypress tests passed.
+
+## PR #14 review approved
+
+Replace the local collection POST with PATCH on an individual patient, rename useDemographicsForm, unify the repository contract, separate core errors and verify the revised boundary. The upstream POST remains unchanged.
+
+Local verification passed lint, formatting, types, 114 Vitest tests, coverage (95.04% branches), Storybook and production builds and 17 Cypress tests. The production server rejected collection POST and malformed PATCH IDs.

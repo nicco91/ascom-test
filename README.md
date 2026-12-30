@@ -15,7 +15,7 @@ Run these commands from the workspace root.
 - `pnpm test` runs Vitest once with jsdom and Node environments.
 - `pnpm build` writes the production bundle to `apps/web/.next`.
 
-The page shows a retry action when credentials are missing. For local patient access copy `apps/web/.env.example` to `apps/web/.env.local`, set both Basic Auth values and restart Next.js. The browser uses GET and POST at `/api/patients` on 127.0.0.1. **Save changes writes to the shared Digistat API** when credentials are configured. Use the intercepted Cypress flows for synthetic editing checks. Missing credentials return 503. Keep the application local.
+The page shows a retry action when credentials are missing. For local patient access copy `apps/web/.env.example` to `apps/web/.env.local`, set both Basic Auth values and restart Next.js. The browser uses `GET /api/patients` and `PATCH /api/patients/[id]` on 127.0.0.1. **Save changes writes to the shared Digistat API** when credentials are configured. Use the intercepted Cypress flows for synthetic editing checks. Missing credentials return 503. Keep the application local.
 
 Leave `APP_ORIGIN` unset for HTTP on 127.0.0.1 with the current port. To restrict requests to a specific origin, set it to the full origin including scheme and non-default port, e.g. `http://127.0.0.1:3000`. HTTPS requires a matching HTTPS server. This setting does not enable TLS or authenticate users.
 

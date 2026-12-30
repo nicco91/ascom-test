@@ -130,6 +130,8 @@ Use the shadcn new-york-v4 radio-group registry component with the existing Radi
 
 ## Update boundary
 
-POST /api/patients accepts an ID and a strict nonempty changes object. Compare form values with the initial draft and validate only changed fields. The server reads GetList before Update because no single-record read exists. This extra round trip keeps parameters and timestamps outside browser control and preserves unrelated recent edits. A race between read and write remains possible because the contract provides no version check.
+`PATCH /api/patients/[id]` identifies a single record and accepts a strict nonempty changes object. A partial update avoids requiring the browser to replace the entire record. The adapter still sends the complete payload via POST /Patient/Update as required by Digistat. Compare form values with the initial draft and validate only changed fields. The server reads GetList before Update because no single-record read exists. This extra round trip keeps parameters and timestamps outside browser control and preserves unrelated recent edits. A race between read and write remains possible because the contract provides no version check.
 
 Accept only upstream HTTP 200 and ignore the undocumented body. Return the merged record locally, then invalidate the list for authoritative data. Keep cached rows on refresh failure and offer a read-only retry. Never retry a write automatically because a timeout may follow a committed change.
+
+The core owns one PatientRepository contract and separate transport-independent error classes. The read use case uses Pick to require only getPatients. The update use case needs both operations. This keeps read-only consumers independent of writes without a second repository interface.
