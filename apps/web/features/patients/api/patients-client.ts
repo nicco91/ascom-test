@@ -1,4 +1,8 @@
-import { validatePatients, type PatientUpdate } from "@ascom/patient-core";
+import {
+  validatePatient,
+  validatePatients,
+  type PatientUpdate,
+} from "@ascom/patient-core";
 
 export class PatientConfigurationError extends Error {
   constructor() {
@@ -19,18 +23,18 @@ export const patientsClient = {
       },
     );
     if (response.status !== 200) throw new Error("Unable to save changes.");
-    const [patient] = validatePatients([await response.json()]);
-    if (!patient || patient.id !== input.id)
+    const patient = validatePatient(await response.json());
+    if (patient.id !== input.id)
       throw new Error("Unexpected patient response.");
     return patient;
   },
   async getAll(signal?: AbortSignal) {
     const response = await fetch(
       new URL("/api/patients", window.location.origin),
-      { signal, cache: "no-store" },
+      { signal, cache: "no-store", redirect: "error" },
     );
     if (response.status === 503) throw new PatientConfigurationError();
-    if (!response.ok) {
+    if (response.status !== 200) {
       throw new Error(`Unable to load patients (HTTP ${response.status}).`);
     }
     return validatePatients(await response.json());

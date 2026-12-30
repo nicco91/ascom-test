@@ -43,6 +43,7 @@ test("sends only the changes and refreshes the matching cached row", async () =>
   expect(client.getQueryState(PATIENTS_KEY)?.isInvalidated).toBe(true);
 });
 test.each([
+  HttpResponse.json({ id: 1 }, { status: 201 }),
   HttpResponse.json({ id: 2 }),
   HttpResponse.json({}),
   new HttpResponse("private", { status: 502 }),

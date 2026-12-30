@@ -47,6 +47,7 @@ test("accepts an empty collection", async () => {
   await waitFor(() => expect(result.current.data).toEqual([]));
 });
 test.each([
+  ["unexpected success status", HttpResponse.json([], { status: 201 })],
   ["malformed payload", HttpResponse.json({})],
   ["invalid JSON", new HttpResponse("{")],
   ["network failure", HttpResponse.error()],

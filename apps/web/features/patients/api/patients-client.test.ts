@@ -12,7 +12,7 @@ test("requests uncached same-origin data with the caller's cancellation signal",
   expect(await patientsClient.getAll(signal)).toEqual([]);
   expect(request).toHaveBeenCalledExactlyOnceWith(
     new URL("/api/patients", window.location.origin),
-    { cache: "no-store", signal },
+    { cache: "no-store", signal, redirect: "error" },
   );
 });
 
@@ -20,5 +20,15 @@ test("rejects malformed BFF records before they reach the query cache", async ()
   vi.stubGlobal("fetch", async () => Response.json([{ id: "invalid" }]));
   await expect(patientsClient.getAll()).rejects.toThrow(
     "Invalid patient list.",
+  );
+});
+
+test("prevents redirects on writes", async () => {
+  const request = vi.fn<typeof fetch>(async () => Response.json({ id: 1 }));
+  vi.stubGlobal("fetch", request);
+  await patientsClient.update({ id: 1, changes: { sex: "F" } });
+  expect(request).toHaveBeenCalledWith(
+    new URL("/api/patients/1", window.location.origin),
+    expect.objectContaining({ redirect: "error", method: "PATCH" }),
   );
 });
