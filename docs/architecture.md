@@ -143,3 +143,7 @@ Keep the native patient button and its Space behavior. Handle Enter once on keyd
 Limit dialog height by both the containing viewport percentage and dynamic viewport units because CSS zoom can scale viewport lengths beyond the visible area. Allow the demographics area to shrink and scroll independently while reserving space for the readings and actions. Bound the parameter section and wrap long names instead of truncating patient information.
 
 Use shared tokens for stronger control boundaries, focus and muted text. A reduced-motion media rule covers shared data-slot components including portalled overlays without duplicating overrides in registry transitions. Keep patient searches out of the URL and browser autocomplete.
+
+Use one TanStack row model for both the desktop table and mobile cards. Subscribe to the 48rem media query with useSyncExternalStore so only one set of patient controls is mounted. A table snapshot during server rendering can briefly precede the mobile layout at hydration. Filters, sorting and selection live above the responsive views.
+
+Use a 56rem container query for the dialog because viewport width alone does not account for modal margins. Stack sections below that threshold and bound each scroll area independently to keep the footer accessible. Skip form refocusing on discard so nested dialogs do not compete for focus restoration.

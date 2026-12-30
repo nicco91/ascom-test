@@ -287,3 +287,5 @@ PR #14 merged at `aaa31e0`. Add the aggregate alarm, verify keyboard and focus, 
 Chrome checks covered Enter and Space, tab containment, radio navigation, filtered focus restoration and independently scrolling readings. The responsive matrix includes 320×480, 375×667, 667×375, 768×1024, 1280×720 and 1920×1080. A separate CSS zoom regression covers 200% at 1280×720 with long names. This is not a native browser zoom or screen reader certification.
 
 Local lint, formatting, types, 119 Vitest tests, coverage (94.88% branches), Storybook and production builds and 25 Cypress tests passed. The focused Chrome run passed all 15 scenarios. No live writes were performed.
+
+PR #15 review, option B. Integrate desktop controls and results in one panel, switch to cards and compact filters on mobile, and split demographics from readings in wide dialogs. Check transitions between layouts, reading scroll containment and focus after discard with synthetic patient data.

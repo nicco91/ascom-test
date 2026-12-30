@@ -14,24 +14,27 @@ export function PatientList() {
   const query = usePatients();
   if (query.isPending)
     return (
-      <div role="status" className="space-y-4">
+      <div
+        role="status"
+        className="space-y-4 md:space-y-0 md:rounded-xl md:border md:bg-card"
+      >
         <span className="sr-only">Loading patients…</span>
-        <div className="flex flex-wrap gap-3">
-          <Skeleton className="h-9 w-full sm:flex-1" />
-          <Skeleton className="h-9 w-36" />
-          <Skeleton className="h-9 w-28" />
+        <div className="flex gap-3 md:p-5">
+          <Skeleton className="h-11 max-w-[30rem] flex-1 md:h-10" />
+          <Skeleton className="size-11 md:ml-auto md:h-10 md:w-40" />
+          <Skeleton className="hidden h-10 w-28 md:block" />
         </div>
-        <div className="space-y-3 rounded-xl border pb-3">
-          <Skeleton className="h-10 rounded-b-none" />
+        <div className="space-y-3 pb-3">
+          <Skeleton className="hidden h-10 rounded-none md:block" />
           {[1, 2, 3, 4].map((key) => (
             <div
               key={key}
-              className="grid grid-cols-2 gap-6 px-4 py-2 sm:grid-cols-6"
+              className="grid gap-3 rounded-xl border bg-card p-4 md:grid-cols-6 md:gap-6 md:rounded-none md:border-0 md:py-2"
             >
               {[1, 2, 3, 4, 5, 6].map((column) => (
                 <Skeleton
                   key={column}
-                  className="h-5 w-3/4 max-sm:nth-[n+3]:hidden"
+                  className="h-5 w-3/4 max-md:nth-[n+3]:hidden"
                 />
               ))}
             </div>
