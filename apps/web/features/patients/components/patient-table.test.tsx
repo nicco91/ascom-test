@@ -67,3 +67,25 @@ test("keeps the name filter across refresh and clears it", () => {
   fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
   expect(screen.getByText("Vale")).toBeTruthy();
 });
+
+test("cycles ascending, descending and original order on all headers", () => {
+  render(
+    <PatientTable
+      patients={[
+        { id: 1, familyName: "Vale" },
+        { id: 2, familyName: "Ari" },
+      ]}
+    />,
+  );
+  for (const header of screen.getAllByRole("columnheader")) {
+    const button = within(header).getByRole("button");
+    for (const direction of ["ascending", "descending", null]) {
+      fireEvent.click(button);
+      expect(header.getAttribute("aria-sort")).toBe(direction);
+      if (header.textContent === "Family name")
+        expect(screen.getAllByRole("cell")[0]?.textContent).toBe(
+          direction === "ascending" ? "Ari" : "Vale",
+        );
+    }
+  }
+});

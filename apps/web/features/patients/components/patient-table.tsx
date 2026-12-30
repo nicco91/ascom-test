@@ -1,8 +1,8 @@
-import { PatientToolbar } from "./patient-toolbar";
-import { matchesName } from "@/features/patients/lib/patient-filter";
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { useState } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
+  Button,
   Table,
   TableHeader,
   TableHead,
@@ -18,6 +18,7 @@ import {
   flexRender,
   createTable,
   getCoreRowModel,
+  getSortedRowModel,
   getFilteredRowModel,
 } from "@tanstack/react-table";
 import {
@@ -25,6 +26,8 @@ import {
   hasAlarm,
   parameterCount,
 } from "@/features/patients/lib/patient-display";
+import { matchesName } from "@/features/patients/lib/patient-filter";
+import { PatientToolbar } from "./patient-toolbar";
 import { AlarmIndicator } from "./alarm-indicator";
 
 function columnAlignment(id: string) {
@@ -52,13 +55,22 @@ const COLUMNS: ColumnDef<Patient>[] = [
   },
   {
     header: "Birth date",
-    accessorKey: "birthDate",
+    id: "birthDate",
+    accessorFn: (patient) => patient.birthDate?.slice(0, 10),
+    sortingFn: "basic",
+    sortUndefined: "last",
     cell: ({ row }) => formatBirthDate(row.original.birthDate),
   },
-  { header: "Parameters", id: "count", accessorFn: parameterCount },
+  {
+    header: "Parameters",
+    id: "count",
+    sortingFn: "basic",
+    accessorFn: parameterCount,
+  },
   {
     header: "Status",
     id: "alarm",
+    sortingFn: "basic",
     accessorFn: hasAlarm,
     filterFn: "equals",
     cell: ({ getValue }) => <AlarmIndicator active={getValue() === true} />,
@@ -73,6 +85,10 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
     onStateChange: () => {},
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
+    getSortedRowModel: getSortedRowModel(),
+    enableMultiSort: false,
+    sortDescFirst: false,
+    defaultColumn: { sortingFn: "text" },
     autoResetPageIndex: false,
     columns: COLUMNS,
     data: patients,
@@ -108,18 +124,46 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
           <TableHeader className="bg-muted">
             {table.getHeaderGroups().map((group) => (
               <TableRow key={group.id}>
-                {group.headers.map((header) => (
-                  <TableHead
-                    scope="col"
-                    className={columnAlignment(header.column.id)}
-                    key={header.id}
-                  >
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext(),
-                    )}
-                  </TableHead>
-                ))}
+                {group.headers.map((header) => {
+                  const direction = header.column.getIsSorted();
+                  const Icon =
+                    direction === "asc"
+                      ? ArrowUp
+                      : direction === "desc"
+                        ? ArrowDown
+                        : ArrowUpDown;
+                  return (
+                    <TableHead
+                      scope="col"
+                      aria-sort={
+                        direction === "asc"
+                          ? "ascending"
+                          : direction === "desc"
+                            ? "descending"
+                            : undefined
+                      }
+                      className={columnAlignment(header.column.id)}
+                      key={header.id}
+                    >
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        className="-mx-2"
+                        onClick={header.column.getToggleSortingHandler()}
+                      >
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                        <Icon
+                          aria-hidden="true"
+                          className="size-3.5 text-muted-foreground"
+                        />
+                      </Button>
+                    </TableHead>
+                  );
+                })}
               </TableRow>
             ))}
           </TableHeader>
