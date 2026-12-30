@@ -255,3 +255,13 @@ PR #12 review moved the count below the grid and placed an always-visible reset 
 PR #12 review added distinct in-table messages for an empty dataset and no matching patients.
 
 PR #12 review moved date and count alignment into typed column metadata. The existing Cypress assertions cover both headers and cells.
+
+## Patient details breakdown approved
+
+PR #12 merged at `cb44387`. Configure React Hook Form, Zod and @hookform/resolvers, render a separately scrollable parameter table, add demographics, compose the dialog, activate patient rows, confirm dirty dismissal and verify with Cypress. Keep writes for patient-edit.
+
+Implemented local demographics, scrollable readings, accessible row activation, focus restoration and confirmation before discarding edits. Synthetic browser checks cover 100 readings on desktop, narrow and landscape screens. No update endpoint is included.
+
+Local lint, formatting, types, 86 Vitest tests, coverage (94.47% branches), both builds and 14 Cypress tests passed. Cypress verified Tab and Space activation. Enter generated key events without a click in the test browser and remains unverified outside Cypress.
+
+PR #13 review replaced the sex selector with a shared radio group and added spacing between parameter values and status.

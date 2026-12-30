@@ -1,0 +1,92 @@
+describe("Patient details", () => {
+  beforeEach(() => {
+    cy.intercept("GET", "/api/patients", {
+      body: [
+        {
+          id: 1,
+          familyName: "Vale",
+          givenName: "Alex",
+          sex: "M",
+          birthDate: "1985-03-15T00:00:00",
+          parameters: Array.from({ length: 100 }, (_, index) => ({
+            name: "Reading " + (index + 1),
+            value: index,
+            alarm: index === 99,
+          })),
+        },
+        { id: 2, familyName: "Lane", parameters: null },
+      ],
+    });
+    cy.intercept("POST", "/api/**", { statusCode: 405 }).as("writes");
+    cy.visit("/");
+  });
+  afterEach(() => {
+    cy.get("@writes.all").should("have.length", 0);
+  });
+  for (const [width, height] of [
+    [1280, 800],
+    [320, 480],
+    [640, 360],
+  ] as const) {
+    it(`scrolls only the readings at ${width} by ${height}`, () => {
+      cy.viewport(width, height);
+      cy.contains("td", "Alex").click();
+      cy.get('[role="dialog"]')
+        .should("be.visible")
+        .and((dialog) => {
+          const node = dialog.get(0);
+          expect(node.scrollHeight).to.equal(node.clientHeight);
+          expect(node.scrollWidth).to.equal(node.clientWidth);
+        });
+      cy.get('[role="group"][aria-label="Parameters"]')
+        .focus()
+        .scrollTo("bottom");
+      cy.contains("td", "Reading 100").should("be.visible");
+      cy.contains("th", "Value").should("be.visible");
+      cy.contains("button", "Cancel").should("be.visible").click();
+      cy.get('[role="dialog"]').should("not.exist");
+      cy.focused().should(
+        "have.attr",
+        "aria-label",
+        "View details for Alex Vale",
+      );
+    });
+  }
+  it("opens by keyboard and preserves active controls", () => {
+    cy.get('input[type="search"]').type("lan");
+    cy.contains("button", "Parameters").click();
+    cy.contains("button", "Status").focus();
+    cy.press(Cypress.Keyboard.Keys.TAB);
+    cy.contains("button", "Lane").should("have.focus");
+    cy.press(Cypress.Keyboard.Keys.SPACE);
+    cy.contains("No parameters available.").should("be.visible");
+    cy.focused().should("have.value", "Lane").type("{esc}");
+    cy.contains("button", "Lane").should("have.focus");
+    cy.get('input[type="search"]').should("have.value", "lan");
+    cy.contains("th", "Parameters").should(
+      "have.attr",
+      "aria-sort",
+      "ascending",
+    );
+  });
+  it("keeps edits on request and discards without saving", () => {
+    cy.contains("button", "Vale").click();
+    cy.get('[role="dialog"] input').first().clear().type("Stone");
+    cy.contains("label", "Male")
+      .find('[role="radio"]')
+      .should("have.attr", "aria-checked", "true");
+    cy.contains("label", "Female").click();
+    cy.contains("label", "Female")
+      .find('[role="radio"]')
+      .should("have.attr", "aria-checked", "true");
+    cy.contains("button", "Cancel").click();
+    cy.contains("button", "Keep editing").should("have.focus").click();
+    cy.get('[role="dialog"] input')
+      .first()
+      .should("have.value", "Stone")
+      .type("{esc}");
+    cy.contains("button", "Discard changes").click();
+    cy.contains("button", "Vale").should("have.focus");
+    cy.contains("td", "Male").should("be.visible");
+  });
+});

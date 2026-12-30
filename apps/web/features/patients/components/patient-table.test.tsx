@@ -113,3 +113,19 @@ test("announces no matches and restores the sorted results on reset", () => {
   expect(screen.getByRole("status").textContent).toBe("2 of 2 patients");
   expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
 });
+test("opens the sorted patient by identity and preserves the grid on cancel", async () => {
+  render(
+    <PatientTable
+      patients={[
+        { id: 1, familyName: "Vale" },
+        { id: 2, familyName: "Ari" },
+      ]}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Family name" }));
+  fireEvent.click(screen.getByRole("button", { name: "View details for Ari" }));
+  expect(screen.getByDisplayValue("Ari")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
+});

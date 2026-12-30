@@ -117,3 +117,13 @@ Keep the reset button after the status selector to prevent layout shifts. Disabl
 Use a shared TableCell spanning all columns for empty results. Size its message against the table viewport and use sticky positioning to keep it readable during horizontal scrolling. This preserves table semantics without a separate overlay.
 
 The web app extends TanStack ColumnMeta with an optional className shared by headers and cells. This keeps alignment in each column definition and removes ID checks from rendering. The extension applies to all web tables.
+
+## Patient details
+
+A native button in the family name cell supports keyboard activation. The row handles clicks from this button and the other cells without covering their contents. This keeps table semantics and native keyboard activation without keyboard handlers on rows. Store the selected ID and opener for focus return. Resolve the record independently of sorting and filters.
+
+Use React Hook Form with the Zod resolver for a local draft. Normalize missing values to empty controls only in the draft and preserve unfamiliar sex codes. Keep the source record intact. Defer update rules until patient-edit.
+
+Use a bounded flex dialog and the shared focusable table scroll container instead of scrolling the dialog. Sticky headings keep column context. Below 441px in height, constrain the demographics area separately so the footer and readings remain reachable. Parameter positions serve as keys because the read-only list has no row state and IDs are optional.
+
+Use the shadcn new-york-v4 radio-group registry component with the existing Radix package and workspace cn helper. Strengthen border and focus contrast and hide the decorative indicator from assistive technology. Two visible options avoid opening a menu. Leave both unselected for missing or unfamiliar codes.

@@ -28,6 +28,7 @@ import {
   parameterCount,
 } from "@/features/patients/lib/patient-display";
 import { matchesName } from "@/features/patients/lib/patient-filter";
+import { PatientDetailsDialog } from "./patient-details-dialog";
 import { PatientToolbar } from "./patient-toolbar";
 import { AlarmIndicator } from "./alarm-indicator";
 
@@ -80,6 +81,12 @@ const COLUMNS: ColumnDef<Patient>[] = [
 ];
 
 export function PatientTable({ patients }: { patients: Patient[] }) {
+  const [selection, setSelection] = useState<{
+    id: number;
+    trigger: HTMLButtonElement;
+  } | null>(null);
+  const selectedPatient =
+    selection && patients.find((patient) => patient.id === selection.id);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const table = createTable<Patient>({
@@ -205,13 +212,31 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
               </TableRow>
             )}
             {rows.map((row) => (
-              <TableRow key={row.id}>
+              <TableRow
+                key={row.id}
+                className="cursor-pointer focus-within:bg-muted"
+                onClick={(event) => {
+                  const trigger = event.currentTarget.querySelector("button");
+                  if (trigger) setSelection({ id: row.original.id, trigger });
+                }}
+              >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
                     className={columnClassName(cell.column)}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    {cell.column.id === "familyName" ? (
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        className="cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                        aria-label={`View details for ${[row.original.givenName, row.original.familyName].filter(Boolean).join(" ") || "patient " + row.original.id}`}
+                      >
+                        {row.original.familyName || "—"}
+                      </button>
+                    ) : (
+                      flexRender(cell.column.columnDef.cell, cell.getContext())
+                    )}
                   </TableCell>
                 ))}
               </TableRow>
@@ -219,6 +244,14 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
           </TableBody>
         </Table>
       </div>
+      {selection && selectedPatient && (
+        <PatientDetailsDialog
+          key={selection.id}
+          patient={selectedPatient}
+          trigger={selection.trigger}
+          onClose={() => setSelection(null)}
+        />
+      )}
       {rows.length > 0 && (
         <p
           role="status"
