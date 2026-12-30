@@ -251,3 +251,5 @@ Implemented controlled filters and single-column sorting, the responsive toolbar
 Local verification passed lint, formatting, type checks, 77 Vitest tests, coverage gates (95% branches), Storybook and production builds and nine Cypress tests.
 
 PR #12 review moved the count below the grid and placed an always-visible reset action after the status selector. It is disabled without active filters.
+
+PR #12 review added distinct in-table messages for an empty dataset and no matching patients.

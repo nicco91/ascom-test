@@ -44,6 +44,6 @@ describe("Patient list", () => {
     );
     cy.visit("/");
     cy.contains("button", "Try again").click();
-    cy.contains("No patients available.").should("be.visible");
+    cy.contains("tbody td", "No patients available.").should("be.visible");
   });
 });

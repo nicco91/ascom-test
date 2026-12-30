@@ -18,7 +18,10 @@ test("announces loading and an empty result", async () => {
   server.use(http.get(url, () => HttpResponse.json([])));
   render(<PatientList />, { wrapper: QueryProvider });
   expect(screen.getByRole("status").textContent).toContain("Loading patients");
-  expect(await screen.findByText("No patients available.")).toBeTruthy();
+  expect(
+    await screen.findByRole("cell", { name: /No patients available/ }),
+  ).toBeTruthy();
+  expect(screen.queryByRole("searchbox")).toBeNull();
 });
 test("recovers from a failed read on retry", async () => {
   server.use(http.get(url, () => new HttpResponse(null, { status: 503 })));

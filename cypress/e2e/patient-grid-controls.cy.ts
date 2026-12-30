@@ -59,7 +59,15 @@ describe("Patient grid controls", () => {
     cy.contains('[role="option"]', "No alarm").click();
     cy.get("tbody tr").should("have.length", 1).and("contain", "Alexander");
     cy.get('input[type="search"]').type("z");
-    cy.contains("No matching patients");
+    cy.contains("tbody td", "No matching patients").should("be.visible");
+    cy.get('[role="group"][aria-label="Patients"]').scrollTo("right");
+    cy.contains("tbody p", "No matching patients")
+      .should("be.visible")
+      .and((message) => {
+        const rect = message.get(0).getBoundingClientRect();
+        expect(rect.left).to.be.greaterThan(0);
+        expect(rect.right).to.be.lessThan(375);
+      });
     cy.contains("button", "Reset filters").click();
     cy.contains("button", "Reset filters")
       .should("be.visible")

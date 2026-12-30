@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, SearchX, Users } from "lucide-react";
 import { useState } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
@@ -104,18 +104,22 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
   const nameColumn = table.getColumn("familyName");
   const alarmColumn = table.getColumn("alarm");
   const alarm = alarmColumn?.getFilterValue();
+  const emptyList = patients.length === 0;
+  const EmptyIcon = emptyList ? Users : SearchX;
   const rows = table.getRowModel().rows;
   return (
     <div className="space-y-4">
-      <PatientToolbar
-        search={String(nameColumn?.getFilterValue() ?? "")}
-        alarm={typeof alarm === "boolean" ? alarm : undefined}
-        onSearch={(value) => nameColumn?.setFilterValue(value)}
-        onAlarm={(value) => alarmColumn?.setFilterValue(value)}
-        onClear={() => setColumnFilters([])}
-      />
+      {!emptyList && (
+        <PatientToolbar
+          search={String(nameColumn?.getFilterValue() ?? "")}
+          alarm={typeof alarm === "boolean" ? alarm : undefined}
+          onSearch={(value) => nameColumn?.setFilterValue(value)}
+          onAlarm={(value) => alarmColumn?.setFilterValue(value)}
+          onClear={() => setColumnFilters([])}
+        />
+      )}
 
-      <div className="overflow-hidden rounded-xl border">
+      <div className="@container overflow-hidden rounded-xl border">
         <Table
           aria-label="Patients"
           className="[&_td]:px-4 [&_td]:py-3 [&_th]:px-4"
@@ -149,6 +153,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                     >
                       <Button
                         type="button"
+                        disabled={emptyList}
                         size="sm"
                         variant="ghost"
                         className="-mx-2"
@@ -170,6 +175,33 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
             ))}
           </TableHeader>
           <TableBody>
+            {rows.length === 0 && (
+              <TableRow className="hover:bg-transparent">
+                <TableCell
+                  colSpan={table.getVisibleLeafColumns().length}
+                  className="whitespace-normal"
+                >
+                  <div
+                    role="status"
+                    className="sticky left-4 flex w-[calc(100cqw-2rem)] flex-col items-center gap-1 px-3 py-12 text-center"
+                  >
+                    <div className="mb-2 rounded-xl bg-muted p-3 text-muted-foreground">
+                      <EmptyIcon aria-hidden="true" className="size-6" />
+                    </div>
+                    <p className="font-medium">
+                      {emptyList
+                        ? "No patients available."
+                        : "No matching patients"}
+                    </p>
+                    <p className="text-muted-foreground">
+                      {emptyList
+                        ? "Patients will appear here when records are available."
+                        : "Try a different name or reset the filters."}
+                    </p>
+                  </div>
+                </TableCell>
+              </TableRow>
+            )}
             {rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (
@@ -185,14 +217,15 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
           </TableBody>
         </Table>
       </div>
-      <p
-        role="status"
-        className="text-right text-sm text-muted-foreground tabular-nums"
-      >
-        {rows.length === 0
-          ? "No matching patients"
-          : `${rows.length} of ${patients.length} ${patients.length === 1 ? "patient" : "patients"}`}
-      </p>
+      {rows.length > 0 && (
+        <p
+          role="status"
+          className="text-right text-sm text-muted-foreground tabular-nums"
+        >
+          {rows.length} of {patients.length}{" "}
+          {patients.length === 1 ? "patient" : "patients"}
+        </p>
+      )}
     </div>
   );
 }

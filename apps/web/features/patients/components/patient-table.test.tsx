@@ -101,8 +101,14 @@ test("announces no matches and restores the sorted results on reset", () => {
   );
   fireEvent.click(screen.getByRole("button", { name: "Family name" }));
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
-  expect(screen.getByRole("status").textContent).toBe("No matching patients");
-  expect(screen.queryByRole("cell")).toBeNull();
+  expect(screen.getByRole("status").textContent).toContain(
+    "No matching patients",
+  );
+  expect(
+    screen
+      .getByRole("cell", { name: /No matching patients/ })
+      .getAttribute("colspan"),
+  ).toBe("6");
   fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
   expect(screen.getByRole("status").textContent).toBe("2 of 2 patients");
   expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");

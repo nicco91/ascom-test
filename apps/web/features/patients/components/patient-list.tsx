@@ -32,14 +32,5 @@ export function PatientList() {
         </AlertDescription>
       </Alert>
     );
-  if (!query.data.length)
-    return (
-      <p
-        role="status"
-        className="rounded-xl border py-12 text-center text-muted-foreground"
-      >
-        No patients available.
-      </p>
-    );
   return <PatientTable patients={query.data} />;
 }
