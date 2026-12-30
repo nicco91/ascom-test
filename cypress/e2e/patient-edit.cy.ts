@@ -1,0 +1,85 @@
+const ORIGINAL = {
+  id: 1,
+  familyName: "Vale",
+  givenName: "Alex",
+  sex: "M",
+  birthDate: "1985-03-15T00:00:00",
+  parameters: [{ value: 0, alarm: true }],
+};
+const UPDATED = { ...ORIGINAL, familyName: "Stone", sex: "F" };
+
+describe("Patient editing", () => {
+  beforeEach(() => {
+    cy.intercept("GET", "/api/patients", { body: [ORIGINAL] }).as("list");
+    cy.intercept("PATCH", "/api/**", { statusCode: 500 }).as("unexpected");
+    cy.visit("/");
+    cy.wait("@list");
+  });
+  afterEach(() => {
+    cy.get("@unexpected.all").should("have.length", 0);
+  });
+  it("validates changed names, saves once and preserves active controls", () => {
+    cy.intercept("PATCH", "/api/patients/1", { delay: 700, body: UPDATED }).as(
+      "save",
+    );
+    cy.get('input[type="search"]').type("alex");
+    cy.contains("button", "Parameters").click();
+    cy.contains("button", "Vale").click();
+    cy.contains("button", "Save changes").should("be.disabled");
+    cy.get('[role="dialog"] input').first().clear().type("  ");
+    cy.contains("Enter a name.").should("be.visible");
+    cy.contains("button", "Save changes").should("be.disabled");
+    cy.get('[role="dialog"] input').first().clear().type("Stone");
+    cy.contains("label", "Female").click();
+    cy.intercept("GET", "/api/patients", {
+      body: [{ ...UPDATED, parameters: [] }],
+    }).as("refresh");
+    cy.contains("button", "Save changes").click();
+    cy.contains("button", "Saving").should("be.disabled");
+    cy.contains("button", "Cancel").should("be.disabled");
+    cy.wait("@save").its("request.body").should("deep.equal", {
+      familyName: "Stone",
+      sex: "F",
+    });
+    cy.wait("@refresh");
+    cy.contains("Changes saved.").should("be.visible");
+    cy.get('[role="dialog"]').should("not.exist");
+    cy.contains("tr", "Stone")
+      .should("contain", "Female")
+      .and("contain", "None");
+    cy.get('input[type="search"]').should("have.value", "alex");
+    cy.contains("th", "Parameters").should(
+      "have.attr",
+      "aria-sort",
+      "ascending",
+    );
+    cy.get("@save.all").should("have.length", 1);
+  });
+  it("retains edits after failure and retries only on request", () => {
+    cy.intercept("PATCH", "/api/patients/1", {
+      body: { ...ORIGINAL, familyName: "Stone" },
+    }).as("retry");
+    cy.intercept(
+      { method: "PATCH", url: "/api/patients/1", times: 1 },
+      { statusCode: 502 },
+    ).as("failure");
+    cy.contains("button", "Vale").click();
+    cy.get('[role="dialog"] input').first().clear().type("Stone");
+    cy.contains("button", "Save changes").click();
+    cy.wait("@failure");
+    cy.contains("Unable to save changes.").should("be.visible");
+    cy.get('[role="dialog"] input').first().should("have.value", "Stone");
+    cy.get("@retry.all").should("have.length", 0);
+    cy.intercept("GET", "/api/patients", { statusCode: 502 });
+    cy.contains("button", "Save changes").click();
+    cy.wait("@retry");
+    cy.contains("Unable to refresh patients").should("be.visible");
+    cy.contains("td", "Stone").should("be.visible");
+    cy.intercept("GET", "/api/patients", {
+      body: [{ ...ORIGINAL, familyName: "Stone" }],
+    });
+    cy.contains("button", "Retry refresh").click();
+    cy.contains("Unable to refresh patients").should("not.exist");
+    cy.get("@retry.all").should("have.length", 1);
+  });
+});

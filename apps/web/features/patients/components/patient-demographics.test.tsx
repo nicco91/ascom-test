@@ -1,11 +1,11 @@
 import { fireEvent, render, screen, renderHook } from "@testing-library/react";
 import { expect, test } from "vitest";
-import { useDemographics } from "@/features/patients/hooks/use-demographics";
+import { useDemographicsForm } from "@/features/patients/hooks/use-demographics-form";
 import { PatientDemographics } from "./patient-demographics";
 
 test("edits names immediately and presents the date as text", () => {
   const { result } = renderHook(() =>
-    useDemographics({ id: 1, sex: "X", givenName: "Ari" }),
+    useDemographicsForm({ id: 1, sex: "X", givenName: "Ari" }),
   );
   render(
     <PatientDemographics

@@ -30,7 +30,7 @@ Next.js Proxy applies the origin guard to `/api/:path*`. This covers future rout
 
 Generate types from the upstream contract without editing generated output. Use openapi-fetch for the documented routes and Zod to validate list responses at runtime. A type assertion would hide malformed responses. An OpenAPI overlay would introduce a second contract to maintain. Apply display fallbacks at render time.
 
-Use the list record for details because the observed response includes parameters. Avoid a second fetch for each dialog. The trade-off is possible staleness during concurrent edits. Submit only the three editable changes merged into the original Patient payload. Refresh the list after HTTP success and distinguish a failed refresh from a failed save. Do not assume Update returns JSON or retry writes automatically.
+Use the list record for details because the observed response includes parameters. Avoid a second fetch for each dialog. The trade-off is possible staleness during concurrent edits. Submit only the three editable changes merged into the latest server-side Patient payload. Refresh the list after HTTP success and distinguish a failed refresh from a failed save. Do not assume Update returns JSON or retry writes automatically.
 
 ## Patient grid
 
@@ -122,8 +122,16 @@ The web app extends TanStack ColumnMeta with an optional className shared by hea
 
 A native button in the family name cell supports keyboard activation. The row handles clicks from this button and the other cells without covering their contents. This keeps table semantics and native keyboard activation without keyboard handlers on rows. Store the selected ID and opener for focus return. Resolve the record independently of sorting and filters.
 
-Use React Hook Form with the Zod resolver for a local draft. Normalize missing values to empty controls only in the draft and preserve unfamiliar sex codes. Keep the source record intact. Defer update rules until patient-edit.
+Use React Hook Form with the Zod resolver for a local draft. Normalize missing values to empty controls only in the draft and preserve unfamiliar sex codes. Keep the source record intact.
 
 Use a bounded flex dialog and the shared focusable table scroll container instead of scrolling the dialog. Sticky headings keep column context. Below 441px in height, constrain the demographics area separately so the footer and readings remain reachable. Parameter positions serve as keys because the read-only list has no row state and IDs are optional.
 
 Use the shadcn new-york-v4 radio-group registry component with the existing Radix package and workspace cn helper. Strengthen border and focus contrast and hide the decorative indicator from assistive technology. Two visible options avoid opening a menu. Leave both unselected for missing or unfamiliar codes.
+
+## Update boundary
+
+`PATCH /api/patients/[id]` identifies a single record and accepts a strict nonempty changes object. A partial update avoids requiring the browser to replace the entire record. The adapter still sends the complete payload via POST /Patient/Update as required by Digistat. Compare form values with the initial draft and validate only changed fields. The server reads GetList before Update because no single-record read exists. This extra round trip keeps parameters and timestamps outside browser control and preserves unrelated recent edits. A race between read and write remains possible because the contract provides no version check.
+
+Accept only upstream HTTP 200 and ignore the undocumented body. Return the merged record locally, then invalidate the list for authoritative data. Keep cached rows on refresh failure and offer a read-only retry. Never retry a write automatically because a timeout may follow a committed change.
+
+The core owns one PatientRepository contract and separate transport-independent error classes. The read use case uses Pick to require only getPatients. The update use case needs both operations. This keeps read-only consumers independent of writes without a second repository interface.

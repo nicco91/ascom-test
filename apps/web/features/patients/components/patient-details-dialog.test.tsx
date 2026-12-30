@@ -1,3 +1,4 @@
+import { QueryProvider } from "@/app/query-provider";
 import {
   cleanup,
   fireEvent,
@@ -5,9 +6,23 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "vitest";
+import { beforeEach, afterEach, expect, test, vi } from "vitest";
 import { PatientDetailsDialog } from "./patient-details-dialog";
-afterEach(cleanup);
+// Radix measures native form radios with ResizeObserver, missing in jsdom.
+beforeEach(() => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 test("opens on the first editable field and returns focus to the trigger", async () => {
   const trigger = document.createElement("button");
@@ -19,6 +34,7 @@ test("opens on the first editable field and returns focus to the trigger", async
       trigger={trigger}
       onClose={onClose}
     />,
+    { wrapper: QueryProvider },
   );
   const dialog = screen.getByRole("dialog", { name: "Patient details" });
   expect(document.activeElement).toBe(
@@ -41,6 +57,7 @@ test("keeps the draft until discard is confirmed", async () => {
       trigger={document.createElement("button")}
       onClose={onClose}
     />,
+    { wrapper: QueryProvider },
   );
   const name = screen.getByRole("textbox", { name: "Given name" });
   fireEvent.change(name, { target: { value: "Ari" } });
@@ -53,4 +70,57 @@ test("keeps the draft until discard is confirmed", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Close" }));
   fireEvent.click(screen.getByRole("button", { name: "Discard changes" }));
   expect(onClose).toHaveBeenCalledOnce();
+});
+test("requires a real valid change without forcing missing fields", async () => {
+  render(
+    <PatientDetailsDialog
+      patient={{ id: 1, familyName: "Vale", givenName: null, sex: "X" }}
+      trigger={document.createElement("button")}
+      onClose={vi.fn()}
+    />,
+    { wrapper: QueryProvider },
+  );
+  const save = screen.getByRole("button", { name: "Save changes" });
+  const field = screen.getByRole("textbox", { name: "Family name" });
+  expect(save.hasAttribute("disabled")).toBe(true);
+  fireEvent.change(field, { target: { value: "  " } });
+  expect(await screen.findByRole("alert")).toBeTruthy();
+  expect(save.hasAttribute("disabled")).toBe(true);
+  fireEvent.change(field, { target: { value: "Lane" } });
+  await waitFor(() => expect(save.hasAttribute("disabled")).toBe(false));
+  fireEvent.change(field, { target: { value: "Vale" } });
+  await waitFor(() => expect(save.hasAttribute("disabled")).toBe(true));
+});
+
+test("prevents duplicate submissions and retains the draft for a manual retry", async () => {
+  const onClose = vi.fn();
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(new Response(null, { status: 502 }))
+    .mockResolvedValueOnce(Response.json({ id: 1, givenName: "Ari" }));
+  vi.stubGlobal("fetch", send);
+  render(
+    <PatientDetailsDialog
+      patient={{ id: 1 }}
+      trigger={document.createElement("button")}
+      onClose={onClose}
+    />,
+    { wrapper: QueryProvider },
+  );
+  fireEvent.change(screen.getByRole("textbox", { name: "Given name" }), {
+    target: { value: "Ari" },
+  });
+  const save = screen.getByRole("button", { name: "Save changes" });
+  await waitFor(() => expect(save.hasAttribute("disabled")).toBe(false));
+  const form = save.closest("form");
+  if (!form) throw new Error("Missing form");
+  fireEvent.submit(form);
+  fireEvent.submit(form);
+  expect(await screen.findByRole("alert")).toBeTruthy();
+  expect(send).toHaveBeenCalledOnce();
+  expect(screen.getByDisplayValue("Ari")).toBeTruthy();
+  expect(onClose).not.toHaveBeenCalled();
+  fireEvent.click(save);
+  await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+  expect(send).toHaveBeenCalledTimes(2);
 });
