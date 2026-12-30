@@ -82,3 +82,7 @@ Show Male and Female as radio buttons. Preserve unknown codes until explicitly c
 Enable Save changes only for a valid modified draft. Changed names must contain at least one non-whitespace character. Changed sex must be M or F. Preserve untouched missing, null or unusual values. Display field errors inline. Lock submission and dismissal during a save. Allow a manual retry with the draft intact after failure.
 
 On success close the dialog, announce success, update the cached record and refresh while preserving grid controls. If refresh fails keep the last data visible and allow retrying the read alone.
+
+## Final UX review
+
+Display one aggregate Alarm badge next to the dialog title only when at least one reading is in alarm. Include the alert in the accessible description. Support Enter and Space on patient buttons and return focus to the grid when the edited record leaves the current filter. Keep long names readable, the dialog footer reachable at increased zoom and loading feedback consistent with the grid. Distinguish missing server configuration from other load errors.

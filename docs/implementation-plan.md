@@ -283,3 +283,7 @@ Local verification passed lint, formatting, types, 114 Vitest tests, coverage (9
 ## Final UX review breakdown approved
 
 PR #14 merged at `aaa31e0`. Add the aggregate alarm, verify keyboard and focus, check responsive layouts, review accessibility, refine feedback states and run regression tests. Follow with the separate code review and delivery documentation features.
+
+Chrome checks covered Enter and Space, tab containment, radio navigation, filtered focus restoration and independently scrolling readings. The responsive matrix includes 320×480, 375×667, 667×375, 768×1024, 1280×720 and 1920×1080. A separate CSS zoom regression covers 200% at 1280×720 with long names. This is not a native browser zoom or screen reader certification.
+
+Local lint, formatting, types, 119 Vitest tests, coverage (94.88% branches), Storybook and production builds and 25 Cypress tests passed. The focused Chrome run passed all 15 scenarios. No live writes were performed.

@@ -135,3 +135,11 @@ Use the shadcn new-york-v4 radio-group registry component with the existing Radi
 Accept only upstream HTTP 200 and ignore the undocumented body. Return the merged record locally, then invalidate the list for authoritative data. Keep cached rows on refresh failure and offer a read-only retry. Never retry a write automatically because a timeout may follow a committed change.
 
 The core owns one PatientRepository contract and separate transport-independent error classes. The read use case uses Pick to require only getPatients. The update use case needs both operations. This keeps read-only consumers independent of writes without a second repository interface.
+
+## Final UX review
+
+Keep the native patient button and its Space behavior. Handle Enter once on keydown and prevent the default action to avoid a second click. Browser tests reproduced a missing click for Enter in Cypress. The dialog reuses the patient alarm predicate and renders the summary outside its title to retain a stable accessible name.
+
+Limit dialog height by both the containing viewport percentage and dynamic viewport units because CSS zoom can scale viewport lengths beyond the visible area. Allow the demographics area to shrink and scroll independently while reserving space for the readings and actions. Bound the parameter section and wrap long names instead of truncating patient information.
+
+Use shared tokens for stronger control boundaries, focus and muted text. A reduced-motion media rule covers shared data-slot components including portalled overlays without duplicating overrides in registry transitions. Keep patient searches out of the URL and browser autocomplete.
