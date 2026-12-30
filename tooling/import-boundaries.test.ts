@@ -49,3 +49,50 @@ test.each([
 ] as const)("allows %s using %s", async (file, source) => {
   expect(await violations(file, source)).toEqual([]);
 });
+
+const CONFIG = "apps/web/config/server.ts";
+const ROUTE = "apps/web/app/api/patients/route.ts";
+
+test.each([
+  [WEB, 'import "@/config/server"'],
+  [WEB, 'export * from "../../../composition-root/patients"'],
+  [WEB, 'import("@/features/../app/api/patients/route")'],
+  [WEB, 'type Service = import("@/composition-root/patients").Service'],
+  [WEB, 'import "next/headers"'],
+  [WEB, 'import "node:fs"'],
+  [WEB, 'import "@/security/validate-request-origin"'],
+  [WEB, 'import "@/proxy"'],
+  ["apps/web/lib/http/http-client.ts", 'import "../../config/server"'],
+  ["apps/web/app/page.tsx", '"use client"; import "@/config/server"'],
+  [CONFIG, 'import "@/features/patients/api/get-patients"'],
+  [CONFIG, 'import "../app/page"'],
+  [CONFIG, 'import "@ascom/ui"'],
+  [ROUTE, 'import "@ascom/patient-infrastructure-digistat"'],
+] as const)(
+  "blocks server boundary violation in %s using %s",
+  async (file, source) => {
+    expect(await violations(file, source)).toHaveLength(1);
+  },
+);
+
+test.each([
+  [ROOT, 'import "@/config/server"'],
+  [ROUTE, 'import "@/composition-root/patients"'],
+  [ROUTE, 'import "@/app/api/_lib/api-response"'],
+  [WEB, 'import "@/lib/http/http-client"'],
+  [WEB, 'import "@/app/query-provider"'],
+  [CONFIG, 'import "node:process"'],
+] as const)(
+  "allows intended web access from %s using %s",
+  async (file, source) => {
+    expect(await violations(file, source)).toEqual([]);
+  },
+);
+
+test.each([
+  'require("@/config/server")',
+  'import server = require("@/config/server")',
+  "import(`@/config/server`)",
+])("checks literal server references in %s", async (source) => {
+  expect(await violations(WEB, source)).toHaveLength(1);
+});

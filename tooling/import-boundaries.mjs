@@ -17,7 +17,21 @@ function workspacePath(filename) {
   return relative(ROOT, filename).split(sep).join("/");
 }
 
-function violation(file, source) {
+const SERVER_PATH =
+  /^apps\/web\/(?:config|composition-root|app\/api|security|proxy)(?:[/.]|$)/;
+const PRESENTATION_PATH = /^apps\/web\/(?:features|components|app)(?:[/.]|$)/;
+
+function violation(file, source, client) {
+  const config = file.startsWith("apps/web/config/");
+  if (
+    client &&
+    (isBuiltin(source) ||
+      ["server-only", "next/headers", "next/server"].includes(source))
+  )
+    return "Keep server APIs outside browser modules.";
+  if (config && (source === "@ascom/ui" || source.startsWith("@ascom/ui/")))
+    return "Server configuration cannot depend on UI.";
+
   const [group, name] = file.split("/");
   const owner = group + "/" + name;
   if (
@@ -32,6 +46,10 @@ function violation(file, source) {
     );
     if (target !== owner && !target.startsWith(owner + "/"))
       return "Use public workspace exports instead of crossing project directories.";
+    if (client && SERVER_PATH.test(target))
+      return "Use the same-origin REST API instead of importing server modules.";
+    if (config && PRESENTATION_PATH.test(target))
+      return "Server configuration cannot depend on app components or features.";
     return;
   }
   const dependency = source.split("/")[0];
@@ -69,9 +87,18 @@ export const importBoundaries = {
   meta: { type: "problem", schema: [] },
   create(context) {
     const file = workspacePath(context.filename);
+    const client =
+      /^apps\/web\/(?:features|lib|components)\//.test(file) ||
+      context.sourceCode.ast.body.some(
+        (node) => node.directive === "use client",
+      );
     function check({ source }) {
-      if (typeof source?.value !== "string") return;
-      const message = violation(file, source.value);
+      const specifier =
+        source?.type === "TemplateLiteral" && source.expressions.length === 0
+          ? source.quasis[0].value.cooked
+          : source?.value;
+      if (typeof specifier !== "string") return;
+      const message = violation(file, specifier, client);
       if (message) context.report({ node: source, message });
     }
     return {
@@ -79,6 +106,10 @@ export const importBoundaries = {
       ExportNamedDeclaration: check,
       ExportAllDeclaration: check,
       ImportExpression: check,
+      TSImportType: check,
+      TSExternalModuleReference: (node) => check({ source: node.expression }),
+      "CallExpression[callee.name='require']": (node) =>
+        check({ source: node.arguments[0] }),
     };
   },
 };
