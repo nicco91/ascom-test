@@ -104,6 +104,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
   const nameColumn = table.getColumn("familyName");
   const alarmColumn = table.getColumn("alarm");
   const alarm = alarmColumn?.getFilterValue();
+  const rows = table.getRowModel().rows;
   return (
     <div className="space-y-4">
       <PatientToolbar
@@ -113,6 +114,11 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
         onAlarm={(value) => alarmColumn?.setFilterValue(value)}
         onClear={() => setColumnFilters([])}
       />
+      <p role="status" className="text-sm text-muted-foreground tabular-nums">
+        {rows.length === 0
+          ? "No matching patients"
+          : `${rows.length} of ${patients.length} ${patients.length === 1 ? "patient" : "patients"}`}
+      </p>
       <div className="overflow-hidden rounded-xl border">
         <Table
           aria-label="Patients"
@@ -168,7 +174,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
             ))}
           </TableHeader>
           <TableBody>
-            {table.getRowModel().rows.map((row) => (
+            {rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (
                   <TableCell

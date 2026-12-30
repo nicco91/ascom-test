@@ -89,3 +89,21 @@ test("cycles ascending, descending and original order on all headers", () => {
     }
   }
 });
+
+test("announces no matches and restores the sorted results on reset", () => {
+  render(
+    <PatientTable
+      patients={[
+        { id: 1, familyName: "Vale" },
+        { id: 2, familyName: "Ari" },
+      ]}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Family name" }));
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
+  expect(screen.getByRole("status").textContent).toBe("No matching patients");
+  expect(screen.queryByRole("cell")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+  expect(screen.getByRole("status").textContent).toBe("2 of 2 patients");
+  expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
+});
