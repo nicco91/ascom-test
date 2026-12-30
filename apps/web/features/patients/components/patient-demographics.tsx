@@ -1,14 +1,6 @@
 import { useId } from "react";
 import { Controller } from "react-hook-form";
-import {
-  Input,
-  Label,
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectItem,
-  SelectContent,
-} from "@ascom/ui";
+import { Input, Label, RadioGroup, RadioGroupItem } from "@ascom/ui";
 import type { useDemographics } from "@/features/patients/hooks/use-demographics";
 import { formatBirthDate } from "@/features/patients/lib/patient-display";
 
@@ -20,7 +12,7 @@ export function PatientDemographics({
   birthDate: string | undefined;
 }) {
   const id = useId();
-  const originalSex = form.formState.defaultValues?.sex;
+
   return (
     <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
       <div className="grid gap-1.5">
@@ -40,32 +32,40 @@ export function PatientDemographics({
         />
       </div>
       <div className="grid min-w-0 gap-1.5">
-        <Label htmlFor={id + "-sex"}>Sex</Label>
+        <span id={id + "-sex"} className="text-sm font-medium">
+          Sex
+        </span>
         <Controller
           control={form.control}
           name="sex"
           render={({ field }) => (
-            <Select value={field.value} onValueChange={field.onChange}>
-              <SelectTrigger
-                id={id + "-sex"}
-                className="w-full min-w-0"
-                ref={field.ref}
-                onBlur={field.onBlur}
-              >
-                <SelectValue placeholder="Select" />
-              </SelectTrigger>
-              <SelectContent>
-                {originalSex && originalSex !== "M" && originalSex !== "F" && (
-                  <SelectItem value={originalSex}>{originalSex}</SelectItem>
-                )}
-                <SelectItem value="M">Male</SelectItem>
-                <SelectItem value="F">Female</SelectItem>
-              </SelectContent>
-            </Select>
+            <RadioGroup
+              aria-labelledby={id + "-sex"}
+              value={field.value}
+              onValueChange={field.onChange}
+              onBlur={field.onBlur}
+              ref={field.ref}
+              orientation="horizontal"
+              className="flex min-h-9 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5"
+            >
+              <Label className="min-h-6 cursor-pointer gap-1.5 font-normal">
+                <RadioGroupItem value="M" />
+                Male
+              </Label>
+              <Label className="min-h-6 cursor-pointer gap-1.5 font-normal">
+                <RadioGroupItem value="F" />
+                Female
+              </Label>
+              {field.value && field.value !== "M" && field.value !== "F" && (
+                <span className="w-full text-sm wrap-anywhere text-muted-foreground">
+                  Current value: {field.value}
+                </span>
+              )}
+            </RadioGroup>
           )}
         />
       </div>
-      <div className="grid gap-1.5 text-sm">
+      <div className="grid content-start gap-1.5 text-sm">
         <span className="font-medium">Birth date</span>
         <span className="flex min-h-9 items-center tabular-nums">
           {formatBirthDate(birthDate)}

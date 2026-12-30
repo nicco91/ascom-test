@@ -72,8 +72,13 @@ describe("Patient details", () => {
   it("keeps edits on request and discards without saving", () => {
     cy.contains("button", "Vale").click();
     cy.get('[role="dialog"] input').first().clear().type("Stone");
-    cy.get('[role="dialog"] [role="combobox"]').click();
-    cy.contains('[role="option"]', "Female").click();
+    cy.contains("label", "Male")
+      .find('[role="radio"]')
+      .should("have.attr", "aria-checked", "true");
+    cy.contains("label", "Female").click();
+    cy.contains("label", "Female")
+      .find('[role="radio"]')
+      .should("have.attr", "aria-checked", "true");
     cy.contains("button", "Cancel").click();
     cy.contains("button", "Keep editing").should("have.focus").click();
     cy.get('[role="dialog"] input')

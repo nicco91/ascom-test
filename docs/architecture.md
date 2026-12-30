@@ -125,3 +125,5 @@ A native button in the family name cell supports keyboard activation. The row ha
 Use React Hook Form with the Zod resolver for a local draft. Normalize missing values to empty controls only in the draft and preserve unfamiliar sex codes. Keep the source record intact. Defer update rules until patient-edit.
 
 Use a bounded flex dialog and the shared focusable table scroll container instead of scrolling the dialog. Sticky headings keep column context. Below 441px in height, constrain the demographics area separately so the footer and readings remain reachable. Parameter positions serve as keys because the read-only list has no row state and IDs are optional.
+
+Use the shadcn new-york-v4 radio-group registry component with the existing Radix package and workspace cn helper. Strengthen border and focus contrast and hide the decorative indicator from assistive technology. Two visible options avoid opening a menu. Leave both unselected for missing or unfamiliar codes.

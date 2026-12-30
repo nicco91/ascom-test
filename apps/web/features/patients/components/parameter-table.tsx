@@ -29,7 +29,7 @@ export function ParameterTable({
             <TableHeader className="sticky top-0 z-10 bg-muted">
               <TableRow>
                 <TableHead scope="col">Name</TableHead>
-                <TableHead scope="col" className="text-right">
+                <TableHead scope="col" className="pr-6 sm:pr-10 text-right">
                   Value
                 </TableHead>
                 <TableHead scope="col">Status</TableHead>
@@ -41,7 +41,7 @@ export function ParameterTable({
                   <TableCell className="whitespace-normal wrap-anywhere">
                     {parameter.name ?? "—"}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="pr-6 sm:pr-10 text-right tabular-nums">
                     {parameter.value ?? "—"}
                   </TableCell>
                   <TableCell>

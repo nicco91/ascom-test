@@ -24,7 +24,9 @@ test("opens on the first editable field and returns focus to the trigger", async
   expect(document.activeElement).toBe(
     screen.getByRole("textbox", { name: "Family name" }),
   );
-  expect(screen.getByRole("combobox").textContent).toBe("Female");
+  expect(
+    screen.getByRole("radio", { name: "Female", checked: true }),
+  ).toBeTruthy();
   fireEvent.keyDown(dialog, { key: "Escape" });
   expect(onClose).toHaveBeenCalledOnce();
   view.unmount();

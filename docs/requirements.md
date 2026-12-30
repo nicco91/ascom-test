@@ -74,3 +74,5 @@ Show an empty dataset or no matches in a single cell spanning all columns. Keep 
 Open the selected record with a row click or its keyboard button. Focus the family name on entry and restore focus to the opener on close. Preserve grid controls. Show editable names and sex, a read-only calendar date and a parameter count. Show read-only parameter names, right-aligned values and text alarm states. Handle missing parameters and zero values.
 
 Keep the dialog stationary for long lists. Scroll readings independently with sticky headings and keep cancellation accessible. Confirm dismissal of a changed draft, with Keep editing initially focused. Discarding sends no request. Saving belongs to patient-edit.
+
+Show Male and Female as radio buttons. Preserve unknown codes until explicitly changed. Keep numeric values right-aligned with extra space before Status.

@@ -13,7 +13,13 @@ test("edits names immediately and presents the date as text", () => {
       birthDate="2001-02-03T00:00:00"
     />,
   );
-  expect(screen.getByRole("combobox", { name: "Sex" }).textContent).toBe("X");
+  expect(screen.getByRole("radiogroup", { name: "Sex" }).textContent).toContain(
+    "Current value: X",
+  );
+  expect(screen.queryByRole("radio", { checked: true })).toBeNull();
+  expect(result.current.getValues("sex")).toBe("X");
+  fireEvent.click(screen.getByRole("radio", { name: "Male" }));
+  expect(result.current.getValues("sex")).toBe("M");
   expect(screen.getByDisplayValue("Ari")).toBeTruthy();
   fireEvent.change(screen.getByRole("textbox", { name: "Family name" }), {
     target: { value: "Lane" },
