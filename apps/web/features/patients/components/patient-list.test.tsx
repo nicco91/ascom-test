@@ -26,10 +26,19 @@ test("announces loading and an empty result", async () => {
 test("recovers from a failed read on retry", async () => {
   server.use(http.get(url, () => new HttpResponse(null, { status: 503 })));
   render(<PatientList />, { wrapper: QueryProvider });
-  expect(await screen.findByRole("alert")).toBeTruthy();
+  expect((await screen.findByRole("alert")).textContent).toContain(
+    "Set the server credentials",
+  );
   server.use(
     http.get(url, () => HttpResponse.json([{ id: 1, givenName: "Alex" }])),
   );
   fireEvent.click(screen.getByRole("button", { name: "Try again" }));
   expect(await screen.findByRole("cell", { name: "Alex" })).toBeTruthy();
+});
+test("keeps upstream details private when the service fails", async () => {
+  server.use(http.get(url, () => new HttpResponse("private", { status: 502 })));
+  render(<PatientList />, { wrapper: QueryProvider });
+  const alert = await screen.findByRole("alert");
+  expect(alert.textContent).toContain("Check your connection");
+  expect(alert.textContent).not.toContain("private");
 });

@@ -6,6 +6,7 @@ import {
   AlertTitle,
   AlertDescription,
 } from "@ascom/ui";
+import { PatientConfigurationError } from "@/features/patients/api/patients-client";
 import { usePatients } from "@/features/patients/hooks/use-patients";
 import { PatientTable } from "./patient-table";
 
@@ -13,11 +14,29 @@ export function PatientList() {
   const query = usePatients();
   if (query.isPending)
     return (
-      <div role="status" className="space-y-3">
-        <span className="sr-only">Loading patients</span>
-        {[1, 2, 3, 4].map((key) => (
-          <Skeleton key={key} className="h-11 w-full" />
-        ))}
+      <div role="status" className="space-y-4">
+        <span className="sr-only">Loading patients…</span>
+        <div className="flex flex-wrap gap-3">
+          <Skeleton className="h-9 w-full sm:flex-1" />
+          <Skeleton className="h-9 w-36" />
+          <Skeleton className="h-9 w-28" />
+        </div>
+        <div className="space-y-3 rounded-xl border pb-3">
+          <Skeleton className="h-10 rounded-b-none" />
+          {[1, 2, 3, 4].map((key) => (
+            <div
+              key={key}
+              className="grid grid-cols-2 gap-6 px-4 py-2 sm:grid-cols-6"
+            >
+              {[1, 2, 3, 4, 5, 6].map((column) => (
+                <Skeleton
+                  key={column}
+                  className="h-5 w-3/4 max-sm:nth-[n+3]:hidden"
+                />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     );
   if (query.isLoadingError)
@@ -25,7 +44,9 @@ export function PatientList() {
       <Alert variant="destructive">
         <AlertTitle>Unable to load patients</AlertTitle>
         <AlertDescription>
-          Check your connection and try again.
+          {query.error instanceof PatientConfigurationError
+            ? "Patient access is not configured. Set the server credentials and restart the app."
+            : "Check your connection and try again."}
           <Button variant="outline" onClick={() => void query.refetch()}>
             Try again
           </Button>
