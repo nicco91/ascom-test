@@ -47,20 +47,6 @@ export function PatientToolbar({
           onChange={(event) => onSearch(event.target.value)}
         />
       </div>
-      {(search.trim() !== "" || alarm !== undefined) && (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            onClear();
-            searchInput.current?.focus();
-          }}
-        >
-          <RotateCcw aria-hidden="true" />
-          Reset filters
-        </Button>
-      )}
       <Select
         value={alarm === undefined ? "all" : alarm ? "alarm" : "none"}
         onValueChange={(value) =>
@@ -76,6 +62,19 @@ export function PatientToolbar({
           <SelectItem value="none">No alarm</SelectItem>
         </SelectContent>
       </Select>
+      <Button
+        disabled={!search.trim() && alarm === undefined}
+        type="button"
+        variant="ghost"
+        size="sm"
+        onClick={() => {
+          onClear();
+          searchInput.current?.focus();
+        }}
+      >
+        <RotateCcw aria-hidden="true" />
+        Reset filters
+      </Button>
     </div>
   );
 }

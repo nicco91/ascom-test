@@ -112,4 +112,4 @@ Keep sex labels and column alignment local to the patient table so raw sex codes
 
 Use TanStack row models for local filtering and sorting because GetList already delivers all records. This avoids requests per keystroke at the cost of processing the list in the browser. Attach the combined search to the family name column so a match in either name can be combined with exact boolean status filtering. Sort the ISO calendar prefix to ignore time and offset.
 
-Use a flexible search field and a trailing status selector to keep the selector in place when reset appears. Restore focus to search because the reset button disappears after activation.
+Keep the reset button after the status selector to prevent layout shifts. Disable it when inactive and return focus to search after reset so keyboard focus stays on an enabled control.

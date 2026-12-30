@@ -37,9 +37,20 @@ describe("Patient grid controls", () => {
         })
         .and("have.css", "text-align", "right");
     });
-    cy.contains("button", "Reset filters").should("not.exist");
+    cy.contains("button", "Reset filters")
+      .should("be.visible")
+      .and("be.disabled");
     cy.get('input[type="search"]').type("aLeX");
     cy.contains("2 of 3 patients");
+    cy.get('[role="combobox"]').then((status) => {
+      cy.contains("button", "Reset filters")
+        .should("be.enabled")
+        .and((reset) => {
+          expect(reset.get(0).getBoundingClientRect().left).to.be.at.least(
+            status.get(0).getBoundingClientRect().right,
+          );
+        });
+    });
     cy.get('[role="combobox"]').click();
     cy.contains('[role="option"]', /^Alarm$/).click();
     cy.contains("1 of 3 patients");
@@ -50,7 +61,9 @@ describe("Patient grid controls", () => {
     cy.get('input[type="search"]').type("z");
     cy.contains("No matching patients");
     cy.contains("button", "Reset filters").click();
-    cy.contains("button", "Reset filters").should("not.exist");
+    cy.contains("button", "Reset filters")
+      .should("be.visible")
+      .and("be.disabled");
     cy.get('input[type="search"]').should("have.focus");
     cy.get('input[type="search"]').should("have.value", "");
     cy.get('[role="combobox"]').should("contain", "All statuses");
