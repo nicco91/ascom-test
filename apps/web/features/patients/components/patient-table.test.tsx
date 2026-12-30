@@ -1,6 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
-import { test, expect } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, test, expect } from "vitest";
 import { PatientTable } from "./patient-table";
+afterEach(cleanup);
 
 test("associates demographics, counts and alarms with the correct patient", () => {
   render(
@@ -36,4 +37,12 @@ test("associates demographics, counts and alarms with the correct patient", () =
   for (const name of ["Male", "Female"])
     expect(table.getByRole("cell", { name })).toBeTruthy();
   expect(screen.getByRole("group", { name: "Patients" }).tabIndex).toBe(0);
+});
+test("uses fresh readings when the same patient is fetched again", () => {
+  const view = render(<PatientTable patients={[{ id: 1 }]} />);
+  view.rerender(
+    <PatientTable patients={[{ id: 1, parameters: [{ alarm: true }] }]} />,
+  );
+  expect(screen.getByRole("cell", { name: "Alarm" })).toBeTruthy();
+  expect(screen.queryByRole("cell", { name: "None" })).toBeNull();
 });

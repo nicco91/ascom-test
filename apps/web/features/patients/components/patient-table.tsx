@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
   Table,
@@ -10,6 +11,8 @@ import {
 } from "@ascom/ui";
 import {
   type ColumnDef,
+  type SortingState,
+  type ColumnFiltersState,
   flexRender,
   createTable,
   getCoreRowModel,
@@ -55,16 +58,24 @@ const COLUMNS: ColumnDef<Patient>[] = [
 ];
 
 export function PatientTable({ patients }: { patients: Patient[] }) {
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const table = createTable<Patient>({
     state: {},
     onStateChange: () => {},
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    autoResetPageIndex: false,
     columns: COLUMNS,
     data: patients,
     getRowId: (patient) => String(patient.id),
     getCoreRowModel: getCoreRowModel(),
     renderFallbackValue: "—",
   });
-  table.setOptions((options) => ({ ...options, state: table.initialState }));
+  table.setOptions((options) => ({
+    ...options,
+    state: { ...table.initialState, sorting, columnFilters },
+  }));
   return (
     <div className="overflow-hidden rounded-xl border">
       <Table
