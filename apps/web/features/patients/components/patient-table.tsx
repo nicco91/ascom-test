@@ -6,10 +6,11 @@ import {
   SearchX,
   Users,
 } from "lucide-react";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
   Button,
+  useMediaQuery,
   Table,
   TableHeader,
   TableHead,
@@ -94,17 +95,8 @@ const DATA_COLUMNS: ColumnDef<Patient>[] = [
 ];
 
 const MOBILE_QUERY = "(width < 48rem)";
-function subscribeLayout(notify: () => void) {
-  const media = window.matchMedia?.(MOBILE_QUERY);
-  media?.addEventListener("change", notify);
-  return () => media?.removeEventListener("change", notify);
-}
-function isMobile() {
-  return window.matchMedia?.(MOBILE_QUERY).matches ?? false;
-}
-
 export function PatientTable({ patients }: { patients: Patient[] }) {
-  const mobile = useSyncExternalStore(subscribeLayout, isMobile, () => false);
+  const mobile = useMediaQuery(MOBILE_QUERY);
   const [selection, setSelection] = useState<{
     patient: Patient;
     trigger: HTMLButtonElement;
