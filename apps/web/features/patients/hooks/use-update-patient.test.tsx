@@ -64,7 +64,7 @@ test.each([
   [403, "forbidden"],
   [404, "not-found"],
   [502, "upstream"],
-  [503, "configuration"],
+  [503, "service-unavailable"],
   [500, "unexpected-status"],
 ] as const)(
   "classifies PATCH %i without exposing the body",

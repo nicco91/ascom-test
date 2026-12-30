@@ -4,6 +4,7 @@
     "next-env.d.ts",
     "app",
     "features",
+    "lib",
     "types",
     "proxy.ts",
     "proxy.test.ts",

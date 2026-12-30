@@ -65,6 +65,6 @@ test.each([
 test("reports the HTTP status without exposing the response body", async () => {
   const result = read(new HttpResponse("private", { status: 503 }));
   await waitFor(() => expect(result.current.isError).toBe(true));
-  expect(result.current.error?.message).toBe("configuration (HTTP 503)");
+  expect(result.current.error?.message).toBe("service-unavailable (HTTP 503)");
   expect(result.current.data).toBeUndefined();
 });

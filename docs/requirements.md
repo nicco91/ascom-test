@@ -92,3 +92,5 @@ Display one aggregate Alarm badge next to the dialog title only when at least on
 Apply only defined edits to the latest patient. Treat explicit `undefined` in a direct domain call like an omitted field. Reject edits with no defined values.
 
 The browser must refuse redirects and accept only HTTP 200 for both patient requests. Validate unique patient IDs in lists and require a single matching patient for a successful update. Keep invalid responses out of the cache. Distinguish invalid requests, forbidden access, missing records, missing configuration, upstream failures, unexpected statuses, network failures and malformed responses without exposing response bodies. Preserve caller cancellation.
+
+Send browser requests through a shared same-origin transport. The transport must propagate cancellation, skip caching and leave retry decisions to the query layer. Keep patient identity checks and payload schemas in the patient feature and core.

@@ -310,3 +310,5 @@ PR #15 merged at `67ddd54`. Deliver four independent features in order, each wit
 Implemented the five approved tasks. Regression tests reproduced the loss of existing fields before the merge fix. Synthetic MSW tests exercise unexpected success statuses, failed reads and writes and cache preservation. The local REST endpoints and upstream contract remain unchanged.
 
 Local lint, formatting, type checks, 135 Vitest tests, coverage gates (86.85% branches), Storybook and production builds and 27 Cypress tests passed. No live writes were performed.
+
+PR #16 review approved Ky 2.3.0 for the shared browser transport. Replaced the patient client object with getPatients and updatePatient functions. Verified cancellation during reads, redirect policy, JSON serialization and disabled transport retries. Local lint, type checks, 136 Vitest tests, coverage gates (87.5% branches), both builds and 27 Cypress tests passed.
