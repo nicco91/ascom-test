@@ -45,3 +45,11 @@ it("exposes a caption, headings, data and totals inside a focusable scroll area"
   expect(grid.getByRole("row", { name: "Total 12" })).toBeTruthy();
   expect(grid.getAllByRole("cell", { name: "12" })).toHaveLength(2);
 });
+
+it("exposes the focusable scroll area separately from the table", () => {
+  const ref = { current: null };
+  const view = render(<Table aria-label="Inventory" containerRef={ref} />);
+  expect(ref.current).toBe(screen.getByRole("group", { name: "Inventory" }));
+  view.unmount();
+  expect(ref.current).toBeNull();
+});

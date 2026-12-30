@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 type PatientToolbarProps = {
+  searchRef?: React.RefObject<HTMLInputElement | null>;
   search: string;
   alarm: boolean | undefined;
   onSearch: (search: string) => void;
@@ -40,8 +41,10 @@ export function PatientToolbar({
   onAlarm,
   onClear,
   mobileSort,
+  searchRef,
 }: PatientToolbarProps) {
-  const input = useRef<HTMLInputElement>(null);
+  const localInput = useRef<HTMLInputElement>(null);
+  const input = searchRef ?? localInput;
   const [expanded, setExpanded] = useState(false);
   const id = useId();
   const filtered = alarm !== undefined || !!search.trim();

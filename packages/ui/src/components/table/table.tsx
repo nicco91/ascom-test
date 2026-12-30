@@ -1,10 +1,17 @@
 import type * as React from "react";
 import { cn } from "../../lib/utils";
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+function Table({
+  className,
+  containerRef,
+  ...props
+}: React.ComponentProps<"table"> & {
+  containerRef?: React.Ref<HTMLDivElement>;
+}) {
   return (
     <div
       data-slot="table-container"
+      ref={containerRef}
       tabIndex={0}
       role="group"
       aria-label={props["aria-label"]}

@@ -120,7 +120,7 @@ The web app extends TanStack ColumnMeta with an optional className shared by hea
 
 ## Patient details
 
-A shadcn icon button in a dedicated Actions display column supports keyboard activation. Keep the column definitions stable to preserve the opener across renders. Register button refs by patient ID so row activation does not depend on DOM queries. The row handles clicks from this button and the other cells without covering their contents. This keeps table semantics and native keyboard activation without keyboard handlers on rows. Store the opening patient and opener for focus return. Resolve the record independently of sorting and filters.
+A shadcn icon button in a dedicated Actions display column supports keyboard activation. Keep the column definitions stable to preserve the opener across renders. Register button refs by patient ID so row activation does not depend on DOM queries. The row handles clicks from this button and the other cells without covering their contents. This keeps table semantics and native keyboard activation without keyboard handlers on rows. Store the opening patient and resolve the current opener by ID for focus return. Resolve the record independently of sorting and filters.
 
 Use React Hook Form with the Zod resolver for a local draft. Normalize missing values to empty controls only in the draft and preserve unfamiliar sex codes. Keep the source record intact.
 
@@ -164,8 +164,16 @@ Set Ky retries to zero so TanStack Query controls retry policy. Disable the defa
 
 ## Patient editing lifecycle
 
-The grid retains the opening record and trigger until dismissal or a confirmed save. Looking up the entire dialog by ID on each refresh previously unmounted the form when a record disappeared. Freeze demographics and birth date at opening and compare edits against those initial values. Read parameters and alarm status from the latest list by ID, independently of grid filters. This keeps readings current while preserving the draft. A concurrent change to an edited field can still be overwritten.
+The grid retains the opening record until dismissal or a confirmed save. Looking up the entire dialog by ID on each refresh previously unmounted the form when a record disappeared. Freeze demographics and birth date at opening and compare edits against those initial values. Read parameters and alarm status from the latest list by ID, independently of grid filters. This keeps readings current while preserving the draft. A concurrent change to an edited field can still be overwritten.
 
 The feature converts missing values to form strings and delegates changed-field validation to the core. The edit hook coordinates submission, errors and dismissal. Compare current field values synchronously on close because asynchronous validation can delay the dirty flag. Keep the synchronous submission guard for back-to-back events. The discard dialog restores field focus only when editing continues.
 
 A list omission blocks saving while the record is absent. A PATCH 404 blocks further writes for that session even if a stale list still includes the patient. Other failures preserve manual retry. For uncertain outcomes, suggest verifying the record in another tab to avoid replacing the draft. This requires a separate read but avoids an automatic second write.
+
+## Patient grid architecture
+
+PatientGrid composes the toolbar, desktop PatientTable, mobile cards, empty states and edit session. The feature owns column definitions and a single controlled TanStack model in usePatientGrid. Keeping the model above both views avoids synchronizing independent filters and sorting. The desktop view receives the model and renders semantic headers and cells. PatientEmptyState distinguishes an empty dataset from filtered results in both layouts.
+
+The shared useMediaQuery hook subscribes to the active media query and uses a desktop server snapshot. Mark the hook as a client module because Next.js also resolves the public UI exports from server components.
+
+The selection hook registers the mounted action buttons by patient ID. After the dialog closes, resolve the current opener so a layout switch can replace the original button. Fall back to the desktop scroll area, search input or empty mobile results. Explicit refs require an optional containerRef on the shared shadcn Table but avoid global selectors tied to accessible labels or input names. Keep the existing table ref on the native table.

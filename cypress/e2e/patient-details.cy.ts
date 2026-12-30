@@ -122,4 +122,24 @@ describe("Patient details", () => {
     );
     cy.contains("td", "Male").should("be.visible");
   });
+  for (const [from, to] of [
+    [1280, 375],
+    [375, 1280],
+  ] as const) {
+    it(`returns focus to the same patient after resizing from ${from} to ${to}`, () => {
+      cy.viewport(from, 720);
+      const action = 'button[aria-label="View details for Alex Vale"]';
+      cy.get(action).click();
+      cy.viewport(to, 720);
+      cy.get(
+        to === 375
+          ? 'ul[aria-label="Patients"]'
+          : 'table[aria-label="Patients"]',
+      ).should("exist");
+      cy.get('[role="dialog"] input').first().clear().type("Stone");
+      cy.contains("button", "Cancel").click();
+      cy.contains("button", "Discard changes").click();
+      cy.get(action).should("have.focus");
+    });
+  }
 });

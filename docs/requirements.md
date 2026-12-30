@@ -100,3 +100,7 @@ Send browser requests through a shared same-origin transport. The transport must
 Keep the opening demographics and unsaved edits across list refreshes. Update read-only parameters and alarms from the latest list. When the selected patient disappears, keep the dialog open, explain why saving is blocked and prevent submission by button or keyboard. Restore availability if the patient returns unless a PATCH already returned 404 in this session. Never reopen a dismissed dialog on refresh.
 
 Confirm dismissal of a changed draft even immediately after typing. Restoring the original values removes the need for confirmation. Explain rejected fields, forbidden requests, missing configuration and unavailable records. When the write outcome is uncertain, advise verification before manual retry.
+
+## Patient grid architecture
+
+Preserve filters, sorting and the open draft across desktop and mobile layout changes. After closing or discarding, focus the currently mounted button for the selected patient. If the patient has left the results, focus the desktop grid or mobile search field. When the mobile dataset is empty, focus its empty state. Keep Actions out of the mobile sort options.

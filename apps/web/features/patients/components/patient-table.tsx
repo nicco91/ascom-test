@@ -22,16 +22,23 @@ function columnClassName(column: Column<Patient>) {
 }
 
 type PatientTableProps = {
+  containerRef?: React.Ref<HTMLDivElement>;
   table: TableModel<Patient>;
   emptyState: ReactNode;
   onOpen: (patient: Patient) => void;
 };
-export function PatientTable({ table, emptyState, onOpen }: PatientTableProps) {
+export function PatientTable({
+  table,
+  emptyState,
+  onOpen,
+  containerRef,
+}: PatientTableProps) {
   const rows = table.getRowModel().rows;
   const emptyList = table.options.data.length === 0;
   return (
     <div className="@container overflow-hidden">
       <Table
+        containerRef={containerRef}
         aria-label="Patients"
         className="[&_td]:px-5 [&_td]:py-4 [&_th]:h-11 [&_th]:px-5"
       >
