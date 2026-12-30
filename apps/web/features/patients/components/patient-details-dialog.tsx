@@ -1,12 +1,8 @@
-import { HttpError } from "@/lib/http/http-error";
 import { hasAlarm } from "@/features/patients/lib/patient-display";
 import { AlarmIndicator } from "./alarm-indicator";
-import { type SubmitEvent, useRef, useState } from "react";
-import {
-  changedFields,
-  patientUpdate,
-  type Patient,
-} from "@ascom/patient-core";
+import { useRef } from "react";
+import type { Patient } from "@ascom/patient-core";
+import { usePatientEdit } from "@/features/patients/hooks/use-patient-edit";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -18,7 +14,6 @@ import {
   AlertDialogAction,
   Button,
   Spinner,
-  toast,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -27,8 +22,6 @@ import {
   DialogFooter,
   DialogClose,
 } from "@ascom/ui";
-import { useUpdatePatient } from "@/features/patients/hooks/use-update-patient";
-import { useDemographicsForm } from "@/features/patients/hooks/use-demographics-form";
 import { PatientDemographics } from "./patient-demographics";
 import { ParameterTable } from "./parameter-table";
 
@@ -48,49 +41,23 @@ export function PatientDetailsDialog({
   trigger,
 }: PatientDetailsProps) {
   const alarmActive = hasAlarm({ parameters });
-  const original = patient;
-  const form = useDemographicsForm(original);
-  const { isDirty, isValid, isSubmitting } = form.formState;
-  const update = useUpdatePatient();
-  const missing =
-    unavailable ||
-    (update.error instanceof HttpError && update.error.code === "not-found");
-  const saving = useRef(false);
-  async function submit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (missing || saving.current || pending) return;
-    saving.current = true;
-    try {
-      await form.handleSubmit(async (draft) => {
-        const input = patientUpdate.safeParse({
-          id: original.id,
-          changes: changedFields(original, draft),
-        });
-        if (!input.success) return;
-        try {
-          await update.mutateAsync(input.data);
-        } catch {
-          // The mutation exposes the error until the next attempt.
-          return;
-        }
-        toast.success("Changes saved.");
-        onClose();
-      })();
-    } finally {
-      saving.current = false;
-    }
-  }
-  const pending = isSubmitting || update.isPending;
+  const {
+    form,
+    canSave,
+    pending,
+    submit,
+    missing,
+    saveError,
+    confirming,
+    setConfirming,
+    requestClose,
+  } = usePatientEdit(patient, unavailable, onClose);
   const discarding = useRef(false);
-  const [confirming, setConfirming] = useState(false);
   return (
     <Dialog
       open
       onOpenChange={(open) => {
-        if (open || pending) return;
-        if (Object.keys(changedFields(original, form.getValues())).length)
-          setConfirming(true);
-        else onClose();
+        if (!open) requestClose();
       }}
     >
       <DialogContent
@@ -134,7 +101,7 @@ export function PatientDetailsDialog({
             </div>
             <ParameterTable parameters={parameters} />
           </div>
-          {(missing || update.isError) && (
+          {(missing || saveError) && (
             <p
               role="alert"
               className="shrink-0 px-4 pb-2 text-sm text-destructive @4xl:px-7"
@@ -150,10 +117,7 @@ export function PatientDetailsDialog({
                 Cancel
               </Button>
             </DialogClose>
-            <Button
-              type="submit"
-              disabled={missing || !isDirty || !isValid || pending}
-            >
+            <Button type="submit" disabled={!canSave}>
               {pending ? (
                 <>
                   <Spinner aria-hidden="true" />
