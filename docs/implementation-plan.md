@@ -2,7 +2,9 @@
 
 ## Delivery summary
 
-The patient application and all four architecture review features are merged into `develop` at `bd95570`. The delivery documentation is a separate review. Publication to `main` requires a separate decision. Start with the [local setup](../README.md#getting-started), [acceptance matrix](requirements.md#traceability) or [architecture decisions](architecture.md#architecture-decisions).
+Delivery is complete. [PR #21](https://github.com/nicco91/ascom-test/pull/21) merged the application and its documentation into `main` at [`20ecc85`](https://github.com/nicco91/ascom-test/commit/20ecc85359ad56691651eaf7982608ac2f35d267). A default clone checks out `main`. Ongoing integration uses `develop`.
+
+Start with the [local setup](../README.md#getting-started), [acceptance matrix](requirements.md#traceability) or [architecture decisions](architecture.md#architecture-decisions).
 
 ## Completed milestones
 
@@ -29,14 +31,15 @@ Each row records a verified merge into `develop`. The initial Vite app was repla
 | [#17](https://github.com/nicco91/ascom-test/pull/17) | Editing lifecycle and draft preservation   | [`77c4012`](https://github.com/nicco91/ascom-test/commit/77c40129b1b68c3473515e902508352bbbc2990c) |
 | [#18](https://github.com/nicco91/ascom-test/pull/18) | Responsive grid and focus restoration      | [`27134b4`](https://github.com/nicco91/ascom-test/commit/27134b4a76bd67841ac341ef3426ffb9115339d8) |
 | [#19](https://github.com/nicco91/ascom-test/pull/19) | Automated architecture checks              | [`bd95570`](https://github.com/nicco91/ascom-test/commit/bd955705dfe4a3311955a71e8e27b56cf350c4ec) |
+| [#20](https://github.com/nicco91/ascom-test/pull/20) | Delivery guide, previews and test matrix   | [`ca67808`](https://github.com/nicco91/ascom-test/commit/ca67808a1e0a97cf53bbe40b1b3acd399d614957) |
 
 ## Verification results
 
-Local verification on macOS used Node.js 26.15.1 and pnpm 12.30.1. The application code is identical to `bd95570`. Documentation changes do not change the runtime. The [Linux job for PR #19](https://github.com/nicco91/ascom-test/actions/runs/52826642379) passed on `10d074a`. Each subsequent documentation PR has its own check run.
+Local verification on macOS used Node.js 26.15.1 and pnpm 12.30.1. The application code is identical to `bd95570`. Documentation changes do not change the runtime. The [Linux job for PR #19](https://github.com/nicco91/ascom-test/actions/runs/52826642379) passed on `10d074a`. The [documentation checks](https://github.com/nicco91/ascom-test/actions/runs/52829336476) passed on `e949f91` and the [final delivery checks](https://github.com/nicco91/ascom-test/actions/runs/52831235862) passed on `ca67808`.
 
 | Area           | Result                                                                                           |
 | -------------- | ------------------------------------------------------------------------------------------------ |
-| Clean checkout | Cloned develop, installed with the frozen lockfile and built Next.js without credentials         |
+| Clean checkout | Verified the default clone on main at `20ecc85`, frozen installation and production build        |
 | Local servers  | Development and production returned 200 for the page and 503 for unconfigured patient access     |
 | Static checks  | ESLint, Prettier and workspace TypeScript checks passed                                          |
 | Vitest         | 197 tests passed across 52 files, including 46 import checks                                     |
@@ -67,6 +70,7 @@ Simultaneous edits can conflict and a missing response can leave the outcome of 
 - [x] Check internal Markdown links and render the five Mermaid diagrams locally.
 - [x] Check tracked files and the delivery diff for credential material, real records and the excluded source document.
 - [x] Record remaining limitations and link the accepted milestones.
+- [x] Verify that the merge into `main` matches the approved revision of `develop` and that a default clone selects `main`.
 
 ## Implementation history
 
@@ -410,4 +414,4 @@ PR #19 merged at `bd95570` after approval of `10d074a` and successful checks.
 
 ### Delivery documentation
 
-The approved tasks cover requirement traceability, architecture diagrams, decision records, synthetic screenshots, reviewer setup, contributor guidance and final verification. The standalone delivery PR targets develop.
+PR #20 merged the reviewer guide, traceability matrix, diagrams, decisions, synthetic previews and verification record into `develop` after approval of `e949f91`. PR #21 merged the approved revision `ca67808` into `main` without changing the file tree.

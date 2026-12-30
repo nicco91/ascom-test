@@ -35,10 +35,10 @@ All four screenshots show the running application with synthetic responses suppl
 
 ## Getting started
 
-Use Git, Node.js **26.15.1** ([.nvmrc](.nvmrc)) and pnpm **12.30.1** ([package.json](package.json)). The reviewed application is on `develop`. Run commands from the workspace root.
+Use Git, Node.js **26.15.1** ([.nvmrc](.nvmrc)) and pnpm **12.30.1** ([package.json](package.json)). The default branch, `main`, contains the delivered application. Run commands from the workspace root.
 
 ```bash
-git clone --branch develop https://github.com/nicco91/ascom-test.git
+git clone https://github.com/nicco91/ascom-test.git
 cd ascom-test
 pnpm install --frozen-lockfile
 ```
@@ -167,6 +167,6 @@ pnpm --filter @ascom/patient-infrastructure-digistat generate:api
 
 ## Development workflow
 
-Use feature branches from `develop` and Conventional Commits. Husky runs lint-staged and commitlint. The [Workspace quality workflow](.github/workflows/quality.yml) checks PRs to `develop` and `main` on Linux, including commit messages, lint, formatting, types, coverage, Storybook and production Cypress flows.
+Use `develop` as the integration branch. Start feature branches from it and use Conventional Commits. Husky runs lint-staged and commitlint. The [Workspace quality workflow](.github/workflows/quality.yml) checks PRs to `develop` and `main` on Linux, including commit messages, lint, formatting, types, coverage, Storybook and production Cypress flows.
 
 See [project conventions](AGENTS.md) and [optional agent setup](docs/agent-setup.md) for contributor guidance.
