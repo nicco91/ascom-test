@@ -229,6 +229,12 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                       <button
                         type="button"
                         aria-haspopup="dialog"
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter") {
+                            event.preventDefault();
+                            if (!event.repeat) event.currentTarget.click();
+                          }
+                        }}
                         className="cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                         aria-label={`View details for ${[row.original.givenName, row.original.familyName].filter(Boolean).join(" ") || "patient " + row.original.id}`}
                       >

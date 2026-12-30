@@ -52,6 +52,19 @@ describe("Patient details", () => {
       );
     });
   }
+  it("opens on Enter, traps Tab and moves between radio choices", () => {
+    cy.contains("button", "Vale").focus();
+    cy.press(Cypress.Keyboard.Keys.ENTER);
+    cy.focused().should("have.value", "Vale");
+    cy.get('[role="dialog"] button[aria-checked="true"]').focus();
+    cy.press(Cypress.Keyboard.Keys.RIGHT);
+    cy.contains("label", "Female")
+      .find("[role=radio]")
+      .should("have.attr", "aria-checked", "true");
+    cy.contains("button", "Close").focus();
+    cy.press(Cypress.Keyboard.Keys.TAB);
+    cy.focused().should("have.value", "Vale");
+  });
   it("opens by keyboard and preserves active controls", () => {
     cy.get('input[type="search"]').type("lan");
     cy.contains("button", "Parameters").click();

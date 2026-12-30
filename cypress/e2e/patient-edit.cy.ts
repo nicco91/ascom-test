@@ -18,6 +18,17 @@ describe("Patient editing", () => {
   afterEach(() => {
     cy.get("@unexpected.all").should("have.length", 0);
   });
+  it("returns focus to the grid when the edited row leaves the filter", () => {
+    cy.get('input[type="search"]').type("vale");
+    cy.contains("button", "Vale").click();
+    cy.get('[role="dialog"] input').first().clear().type("Stone");
+    const updated = { ...ORIGINAL, familyName: "Stone" };
+    cy.intercept("PATCH", "/api/patients/1", { body: updated });
+    cy.intercept("GET", "/api/patients", { body: [updated] });
+    cy.contains("button", "Save changes").click();
+    cy.contains("No matching patients").should("be.visible");
+    cy.get('[role="group"][aria-label="Patients"]').should("have.focus");
+  });
   it("validates changed names, saves once and preserves active controls", () => {
     cy.intercept("PATCH", "/api/patients/1", { delay: 700, body: UPDATED }).as(
       "save",

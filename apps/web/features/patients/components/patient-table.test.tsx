@@ -117,7 +117,7 @@ test("announces no matches and restores the sorted results on reset", () => {
   expect(screen.getByRole("status").textContent).toBe("2 of 2 patients");
   expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
 });
-test("opens the sorted patient by identity and preserves the grid on cancel", async () => {
+function stubRadioMeasurements() {
   // Radix measures native form radios with ResizeObserver, missing in jsdom.
   vi.stubGlobal(
     "ResizeObserver",
@@ -127,6 +127,9 @@ test("opens the sorted patient by identity and preserves the grid on cancel", as
       disconnect() {}
     },
   );
+}
+test("opens the sorted patient by identity and preserves the grid on cancel", async () => {
+  stubRadioMeasurements();
   render(
     <PatientTable
       patients={[
@@ -142,4 +145,15 @@ test("opens the sorted patient by identity and preserves the grid on cancel", as
   fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
+});
+test("opens a patient once with Enter and ignores key repeats", () => {
+  stubRadioMeasurements();
+  render(<PatientTable patients={[{ id: 7, familyName: "Vale" }]} />, {
+    wrapper: QueryProvider,
+  });
+  const button = screen.getByRole("button", { name: "View details for Vale" });
+  fireEvent.keyDown(button, { key: "Enter", repeat: true });
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.keyDown(button, { key: "Enter" });
+  expect(screen.getByRole("dialog", { name: "Patient details" })).toBeTruthy();
 });

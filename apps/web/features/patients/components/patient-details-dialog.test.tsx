@@ -37,6 +37,12 @@ test("opens on the first editable field and returns focus to the trigger", async
     { wrapper: QueryProvider },
   );
   const dialog = screen.getByRole("dialog", { name: "Patient details" });
+  const first = screen.getByRole("textbox", { name: "Family name" });
+  fireEvent.keyDown(first, { key: "Tab", shiftKey: true });
+  expect(document.activeElement).toBe(
+    screen.getByRole("button", { name: "Close" }),
+  );
+  fireEvent.keyDown(document.activeElement ?? dialog, { key: "Tab" });
   expect(document.activeElement).toBe(
     screen.getByRole("textbox", { name: "Family name" }),
   );
