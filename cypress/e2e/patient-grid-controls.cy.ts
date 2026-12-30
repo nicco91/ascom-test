@@ -1,0 +1,62 @@
+describe("Patient grid controls", () => {
+  beforeEach(() => {
+    cy.intercept("GET", "/api/patients", {
+      body: [
+        {
+          id: 1,
+          familyName: "Vale",
+          givenName: "Alex",
+          birthDate: "2002-01-01T00:00:00",
+          parameters: Array.from({ length: 10 }, () => ({ alarm: true })),
+        },
+        {
+          id: 2,
+          familyName: "Alexander",
+          givenName: "Sam",
+          birthDate: "1980-12-31T00:00:00",
+          parameters: [{}, {}],
+        },
+        {
+          id: 3,
+          familyName: "Hill",
+          birthDate: "1990-03-15T00:00:00",
+          parameters: [{ alarm: true }],
+        },
+      ],
+    });
+    cy.visit("/");
+  });
+  it("combines filters, distinguishes no matches and clears both controls", () => {
+    cy.viewport(375, 667);
+    cy.get('input[type="search"]').type("aLeX");
+    cy.contains("2 of 3 patients");
+    cy.get('[role="combobox"]').click();
+    cy.contains('[role="option"]', /^Alarm$/).click();
+    cy.contains("1 of 3 patients");
+    cy.get("tbody tr").should("have.length", 1).and("contain", "Vale");
+    cy.get('[role="combobox"]').click();
+    cy.contains('[role="option"]', "No alarm").click();
+    cy.get("tbody tr").should("have.length", 1).and("contain", "Alexander");
+    cy.get('input[type="search"]').type("z");
+    cy.contains("No matching patients");
+    cy.contains("button", "Clear filters").click();
+    cy.get('input[type="search"]').should("have.value", "");
+    cy.get('[role="combobox"]').should("contain", "All statuses");
+    cy.get("tbody tr").should("have.length", 3);
+  });
+  it("orders calendar dates, numeric counts and alarm state", () => {
+    cy.contains("button", "Birth date").click();
+    cy.get("tbody tr").first().should("contain", "Alexander");
+    cy.contains("button", "Parameters").click();
+    cy.get("tbody tr").first().should("contain", "Hill");
+    cy.get("tbody tr").last().should("contain", "Vale");
+    cy.contains("button", "Parameters").click();
+    cy.get("tbody tr").last().should("contain", "Hill");
+    cy.contains("button", "Status").click();
+    cy.get("tbody tr").first().should("contain", "Alexander");
+    cy.contains("button", "Status").click();
+    cy.get("tbody tr").last().should("contain", "Alexander");
+    cy.contains("button", "Status").click();
+    cy.get("tbody tr").first().should("contain", "Vale");
+  });
+});

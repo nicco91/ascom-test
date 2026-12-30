@@ -245,3 +245,7 @@ PR #11 review updated family name weight, sex labels, date and count alignment a
 ## Patient grid controls breakdown approved
 
 PR #11 merged at `3d30e8a`. Control table state, implement name and alarm filters, build the toolbar, enable accessible sorting, display counts and no matches, then verify combined flows in Cypress.
+
+Implemented controlled filters and single-column sorting, the responsive toolbar, result announcements and synthetic grid scenarios. No additional dependencies were needed.
+
+Local verification passed lint, formatting, type checks, 77 Vitest tests, coverage gates (95% branches), Storybook and production builds and nine Cypress tests.
