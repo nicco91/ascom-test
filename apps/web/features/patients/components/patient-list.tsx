@@ -8,7 +8,7 @@ import {
 } from "@ascom/ui";
 import { HttpError } from "@/lib/http/http-error";
 import { usePatients } from "@/features/patients/hooks/use-patients";
-import { PatientTable } from "./patient-table";
+import { PatientGrid } from "./patient-grid";
 
 export function PatientList() {
   const query = usePatients();
@@ -75,7 +75,7 @@ export function PatientList() {
           </AlertDescription>
         </Alert>
       )}
-      <PatientTable patients={query.data} />
+      <PatientGrid patients={query.data} />
     </>
   );
 }
