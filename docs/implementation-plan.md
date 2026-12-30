@@ -255,3 +255,7 @@ PR #12 review moved the count below the grid and placed an always-visible reset 
 PR #12 review added distinct in-table messages for an empty dataset and no matching patients.
 
 PR #12 review moved date and count alignment into typed column metadata. The existing Cypress assertions cover both headers and cells.
+
+## Patient details breakdown approved
+
+PR #12 merged at `cb44387`. Configure React Hook Form, Zod and @hookform/resolvers, render a separately scrollable parameter table, add demographics, compose the dialog, activate patient rows, confirm dirty dismissal and verify with Cypress. Keep writes for patient-edit.
