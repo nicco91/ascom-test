@@ -17,7 +17,7 @@ describe("Patient details", () => {
         { id: 2, familyName: "Lane", parameters: null },
       ],
     });
-    cy.intercept("POST", "/api/**", { statusCode: 405 }).as("writes");
+    cy.intercept("PATCH", "/api/**", { statusCode: 405 }).as("writes");
     cy.visit("/");
   });
   afterEach(() => {

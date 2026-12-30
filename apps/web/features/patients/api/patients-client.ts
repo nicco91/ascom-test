@@ -3,11 +3,11 @@ import { validatePatients, type PatientUpdate } from "@ascom/patient-core";
 export const patientsClient = {
   async update(input: PatientUpdate) {
     const response = await fetch(
-      new URL("/api/patients", window.location.origin),
+      new URL(`/api/patients/${input.id}`, window.location.origin),
       {
-        method: "POST",
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(input),
+        body: JSON.stringify(input.changes),
         cache: "no-store",
         redirect: "error",
       },

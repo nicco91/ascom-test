@@ -11,15 +11,15 @@ const UPDATED = { ...ORIGINAL, familyName: "Stone", sex: "F" };
 describe("Patient editing", () => {
   beforeEach(() => {
     cy.intercept("GET", "/api/patients", { body: [ORIGINAL] }).as("list");
-    cy.intercept("POST", "/api/patients", { statusCode: 500 }).as("unexpected");
+    cy.intercept("PATCH", "/api/**", { statusCode: 500 }).as("unexpected");
     cy.visit("/");
     cy.wait("@list");
   });
   afterEach(() => {
     cy.get("@unexpected.all").should("have.length", 0);
   });
-  it("validates changed names, posts once and preserves active controls", () => {
-    cy.intercept("POST", "/api/patients", { delay: 700, body: UPDATED }).as(
+  it("validates changed names, saves once and preserves active controls", () => {
+    cy.intercept("PATCH", "/api/patients/1", { delay: 700, body: UPDATED }).as(
       "save",
     );
     cy.get('input[type="search"]').type("alex");
@@ -37,12 +37,10 @@ describe("Patient editing", () => {
     cy.contains("button", "Save changes").click();
     cy.contains("button", "Saving").should("be.disabled");
     cy.contains("button", "Cancel").should("be.disabled");
-    cy.wait("@save")
-      .its("request.body")
-      .should("deep.equal", {
-        id: 1,
-        changes: { familyName: "Stone", sex: "F" },
-      });
+    cy.wait("@save").its("request.body").should("deep.equal", {
+      familyName: "Stone",
+      sex: "F",
+    });
     cy.wait("@refresh");
     cy.contains("Changes saved.").should("be.visible");
     cy.get('[role="dialog"]').should("not.exist");
@@ -58,11 +56,11 @@ describe("Patient editing", () => {
     cy.get("@save.all").should("have.length", 1);
   });
   it("retains edits after failure and retries only on request", () => {
-    cy.intercept("POST", "/api/patients", {
+    cy.intercept("PATCH", "/api/patients/1", {
       body: { ...ORIGINAL, familyName: "Stone" },
     }).as("retry");
     cy.intercept(
-      { method: "POST", url: "/api/patients", times: 1 },
+      { method: "PATCH", url: "/api/patients/1", times: 1 },
       { statusCode: 502 },
     ).as("failure");
     cy.contains("button", "Vale").click();

@@ -64,17 +64,17 @@ test("accepts Next.js loopback normalization only for the matching port", () => 
   expect(check("http://localhost:4173")).toBe(403);
 });
 
-test("requires a matching origin on POST", () => {
+test("requires a matching origin on PATCH", () => {
   vi.stubEnv("APP_ORIGIN", undefined);
   const origin = "http://127.0.0.1:3000";
-  const post = (headers: Record<string, string>) =>
+  const patch = (headers: Record<string, string>) =>
     validateRequestOrigin(
       new Request(origin + "/api/patients", {
-        method: "POST",
+        method: "PATCH",
         headers: { host: "127.0.0.1:3000", ...headers },
       }),
     );
-  expect(post({})?.status).toBe(403);
-  expect(post({ origin: "https://example.org" })?.status).toBe(403);
-  expect(post({ origin })).toBeUndefined();
+  expect(patch({})?.status).toBe(403);
+  expect(patch({ origin: "https://example.org" })?.status).toBe(403);
+  expect(patch({ origin })).toBeUndefined();
 });

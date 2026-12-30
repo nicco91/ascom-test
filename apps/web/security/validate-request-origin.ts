@@ -34,7 +34,7 @@ export function validateRequestOrigin(request: Request) {
   if (
     url.origin !== trustedOrigin(url) ||
     host !== url.host ||
-    (request.method === "POST" && !origin) ||
+    (request.method === "PATCH" && !origin) ||
     (origin !== null && origin !== url.origin) ||
     (site !== null && site !== "same-origin")
   ) {

@@ -21,9 +21,10 @@ describe("Patient API boundary", () => {
     });
   });
 
-  it("rejects PATCH", () => {
+  it("rejects PATCH on the collection", () => {
     cy.request({
       method: "PATCH",
+      headers: { Origin: "http://127.0.0.1:4173" },
       url: "/api/patients",
       failOnStatusCode: false,
     })

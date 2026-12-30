@@ -10,7 +10,7 @@ import {
   test,
   vi,
 } from "vitest";
-import { GET, HEAD, POST } from "./route";
+import { GET, HEAD } from "./route";
 
 const server = setupServer();
 const endpoint = "https://mobile.digistat.it/CandidateApi/Patient/GetList";
@@ -61,66 +61,6 @@ test.each([
 ] as const)("suppresses %s", async (_, upstream) => {
   server.use(http.get(endpoint, () => upstream));
   const response = await GET(request());
-  expect(response.status).toBe(502);
-  expect(await response.text()).toBe("");
-});
-
-const updateUrl = "https://mobile.digistat.it/CandidateApi/Patient/Update";
-function post(body: string, type = "application/json", query = "") {
-  return POST(
-    new Request(request(query), {
-      method: "POST",
-      headers: { "Content-Type": type },
-      body,
-    }),
-  );
-}
-const edit = JSON.stringify({ id: 1, changes: { givenName: "Ari" } });
-test("forwards the latest complete record and returns only the merged patient", async () => {
-  const original = {
-    id: 1,
-    familyName: null,
-    parameters: [{ value: 0 }],
-    sex: "X",
-  };
-  const expected = { ...original, givenName: "Ari" };
-  const received = vi.fn();
-  server.use(
-    http.get(endpoint, () => HttpResponse.json([original])),
-    http.post(updateUrl, async ({ request }) => {
-      received(await request.json());
-      return new HttpResponse("undocumented");
-    }),
-  );
-  const response = await post(edit);
-  expect(response.status).toBe(200);
-  expect(received).toHaveBeenCalledExactlyOnceWith(expected);
-  expect(await response.json()).toEqual(expected);
-  expect(response.headers.get("cache-control")).toContain("no-store");
-});
-test("rejects malformed, unauthorized fields and missing records before writing", async () => {
-  const write = vi.fn(() => new HttpResponse());
-  server.use(
-    http.get(endpoint, () => HttpResponse.json([])),
-    http.post(updateUrl, write),
-  );
-  expect((await post(edit, "text/plain")).status).toBe(415);
-  expect((await post(edit, "application/json", "?extra")).status).toBe(400);
-  expect((await post("{")).status).toBe(400);
-  expect(
-    (await post(JSON.stringify({ id: 1, changes: { parameters: [] } }))).status,
-  ).toBe(400);
-  expect((await post(edit)).status).toBe(404);
-  vi.stubEnv("PATIENT_API_PASSWORD", "");
-  expect((await post(edit)).status).toBe(503);
-  expect(write).not.toHaveBeenCalled();
-});
-test("never exposes an upstream update error", async () => {
-  server.use(
-    http.get(endpoint, () => HttpResponse.json([{ id: 1 }])),
-    http.post(updateUrl, () => new HttpResponse("private", { status: 500 })),
-  );
-  const response = await post(edit);
   expect(response.status).toBe(502);
   expect(await response.text()).toBe("");
 });

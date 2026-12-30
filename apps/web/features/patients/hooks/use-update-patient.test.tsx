@@ -7,7 +7,7 @@ import { useUpdatePatient } from "./use-update-patient";
 import { PATIENTS_KEY } from "./use-patients";
 
 const server = setupServer();
-const url = new URL("/api/patients", window.location.origin).href;
+const url = new URL("/api/patients/1", window.location.origin).href;
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 afterEach(() => {
   cleanup();
@@ -25,11 +25,11 @@ function setup() {
   });
   return { client, save: result.current.mutateAsync };
 }
-test("posts only the changes and refreshes the matching cached row", async () => {
+test("sends only the changes and refreshes the matching cached row", async () => {
   const record = { id: 1, familyName: "Lane", parameters: null };
   const sent = vi.fn();
   server.use(
-    http.post(url, async ({ request }) => {
+    http.patch(url, async ({ request }) => {
       sent(await request.json());
       return HttpResponse.json(record);
     }),
@@ -38,7 +38,7 @@ test("posts only the changes and refreshes the matching cached row", async () =>
   await act(async () => {
     await save(input);
   });
-  expect(sent).toHaveBeenCalledExactlyOnceWith(input);
+  expect(sent).toHaveBeenCalledExactlyOnceWith(input.changes);
   expect(client.getQueryData(PATIENTS_KEY)).toEqual([record, { id: 2 }]);
   expect(client.getQueryState(PATIENTS_KEY)?.isInvalidated).toBe(true);
 });
@@ -48,7 +48,7 @@ test.each([
   new HttpResponse("private", { status: 502 }),
 ])("does not retry or cache a failed update", async (response) => {
   const handler = vi.fn(() => response);
-  server.use(http.post(url, handler));
+  server.use(http.patch(url, handler));
   const { client, save } = setup();
   await act(async () => {
     await expect(save(input)).rejects.toThrow();
