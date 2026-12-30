@@ -10,12 +10,14 @@
   },
   "dependencies": {
     "@ascom/patient-core": "workspace:*",
+    "@ascom/patient-infrastructure-digistat": "workspace:*",
     "@ascom/ui": "workspace:*",
     "@tanstack/react-query": "^5.109.0",
+    "@tanstack/react-table": "^8.21.3",
+    "lucide-react": "catalog:",
     "next": "^16.5.3",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "@ascom/patient-infrastructure-digistat": "workspace:*"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
