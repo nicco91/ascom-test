@@ -324,3 +324,11 @@ Reproduced draft loss before the fix. Verified refresh and PATCH 404 scenarios w
 [PR #17](https://github.com/nicco91/ascom-test/pull/17) merged at `77c4012` after approval of `438f46a` and successful checks. Extracted the media query hook, column definitions, controlled grid model, desktop rendering, empty states and selection with focus restoration. The production build identified a missing client directive on the shared hook. Added the directive and reran the build successfully.
 
 Local lint, formatting, type checks, 151 Vitest tests, coverage gates (89.22% branches), Storybook and production builds and 31 Cypress tests passed. Synthetic browser flows restored focus to the same patient after switching layouts in both directions and discarding a draft.
+
+### Architecture enforcement
+
+[PR #18](https://github.com/nicco91/ascom-test/pull/18) merged at `27134b4` after approval of `9d802ab` and successful checks. Added direct workspace and server import checks to ESLint, tested permitted and rejected references and documented module responsibilities and static analysis limits. No new dependencies were required.
+
+Local lint, formatting, type checks, 197 Vitest tests including 46 import checks, coverage gates (89.22% branches), Storybook and production builds and 31 Cypress tests passed. No live writes were performed.
+
+The four architecture review features now cover domain and HTTP consistency, draft preservation, responsive grid composition and automated import checks. The final feature awaits PR review. Upstream write concurrency and indirect dependency paths remain outside these guarantees.

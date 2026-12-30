@@ -104,3 +104,9 @@ Confirm dismissal of a changed draft even immediately after typing. Restoring th
 ## Patient grid architecture
 
 Preserve filters, sorting and the open draft across desktop and mobile layout changes. After closing or discarding, focus the currently mounted button for the selected patient. If the patient has left the results, focus the desktop grid or mobile search field. When the mobile dataset is empty, focus its empty state. Keep Actions out of the mobile sort options.
+
+## Architecture enforcement
+
+Workspace lint must reject direct imports that cross project directories or bypass public package exports. Keep UI and core independent of other workspace packages. The Digistat adapter may depend on core and must enter the web application through the composition root. Keep React and Next.js out of both patient libraries.
+
+Browser features and shared browser utilities must access patient data through local REST operations. Reject direct references to server configuration, composition, Route Handlers, request guards and Node APIs. Keep server configuration independent of presentation code. Verify allowed and forbidden imports using the active ESLint configuration, including relative paths and the web alias.
