@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, ArrowUpDown, SearchX, Users } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
   Button,
@@ -24,11 +24,14 @@ import {
 } from "@tanstack/react-table";
 import {
   formatBirthDate,
+  formatSex,
+  patientName,
   hasAlarm,
   parameterCount,
 } from "@/features/patients/lib/patient-display";
 import { matchesName } from "@/features/patients/lib/patient-filter";
 import { PatientDetailsDialog } from "./patient-details-dialog";
+import { PatientCard } from "./patient-card";
 import { PatientToolbar } from "./patient-toolbar";
 import { AlarmIndicator } from "./alarm-indicator";
 
@@ -54,12 +57,7 @@ const COLUMNS: ColumnDef<Patient>[] = [
   {
     header: "Sex",
     accessorKey: "sex",
-    cell: ({ row }) => {
-      const { sex } = row.original;
-      if (sex === "M") return "Male";
-      if (sex === "F") return "Female";
-      return sex ?? "—";
-    },
+    cell: ({ row }) => formatSex(row.original.sex),
   },
   {
     header: "Birth date",
@@ -87,7 +85,18 @@ const COLUMNS: ColumnDef<Patient>[] = [
   },
 ];
 
+const MOBILE_QUERY = "(width < 48rem)";
+function subscribeLayout(notify: () => void) {
+  const media = window.matchMedia?.(MOBILE_QUERY);
+  media?.addEventListener("change", notify);
+  return () => media?.removeEventListener("change", notify);
+}
+function isMobile() {
+  return window.matchMedia?.(MOBILE_QUERY).matches ?? false;
+}
+
 export function PatientTable({ patients }: { patients: Patient[] }) {
+  const mobile = useSyncExternalStore(subscribeLayout, isMobile, () => false);
   const [selection, setSelection] = useState<{
     id: number;
     trigger: HTMLButtonElement;
@@ -123,10 +132,57 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
   const emptyList = patients.length === 0;
   const EmptyIcon = emptyList ? Users : SearchX;
   const rows = table.getRowModel().rows;
+  const sort = sorting[0];
+  const sortOptions = mobile
+    ? table.getAllLeafColumns().flatMap((column) =>
+        [false, true].map((desc) => ({
+          value: column.id + (desc ? "-desc" : "-asc"),
+          label: String(column.columnDef.header) + (desc ? " ↓" : " ↑"),
+          id: column.id,
+          desc,
+        })),
+      )
+    : [];
+  const emptyState = (
+    <div
+      role="status"
+      className="flex md:sticky md:left-4 md:w-[calc(100cqw-2rem)] flex-col items-center gap-1 px-3 py-12 text-center"
+    >
+      <div className="mb-2 rounded-xl bg-muted p-3 text-muted-foreground">
+        <EmptyIcon aria-hidden="true" className="size-6" />
+      </div>
+      <p className="font-medium">
+        {emptyList ? "No patients available." : "No matching patients"}
+      </p>
+      <p className="text-muted-foreground">
+        {emptyList
+          ? "Patients will appear here when records are available."
+          : "Try a different name or reset the filters."}
+      </p>
+    </div>
+  );
   return (
-    <div className="space-y-4">
+    <div className="md:overflow-hidden md:rounded-xl md:border md:bg-card md:shadow-xs">
       {!emptyList && (
         <PatientToolbar
+          mobileSort={
+            mobile
+              ? {
+                  value: sort
+                    ? sort.id + (sort.desc ? "-desc" : "-asc")
+                    : "original",
+                  options: sortOptions,
+                  onChange: (value) => {
+                    const match = sortOptions.find(
+                      (option) => option.value === value,
+                    );
+                    setSorting(
+                      match ? [{ id: match.id, desc: match.desc }] : [],
+                    );
+                  },
+                }
+              : undefined
+          }
           search={String(nameColumn?.getFilterValue() ?? "")}
           alarm={typeof alarm === "boolean" ? alarm : undefined}
           onSearch={(value) => nameColumn?.setFilterValue(value)}
@@ -135,128 +191,133 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
         />
       )}
 
-      <div className="@container overflow-hidden rounded-xl border">
-        <Table
-          aria-label="Patients"
-          className="[&_td]:px-4 [&_td]:py-3 [&_th]:px-4"
-        >
-          <TableCaption className="sr-only">
-            Patient demographics and parameter alarms
-          </TableCaption>
-          <TableHeader className="bg-muted">
-            {table.getHeaderGroups().map((group) => (
-              <TableRow key={group.id}>
-                {group.headers.map((header) => {
-                  const direction = header.column.getIsSorted();
-                  const Icon =
-                    direction === "asc"
-                      ? ArrowUp
-                      : direction === "desc"
-                        ? ArrowDown
-                        : ArrowUpDown;
-                  return (
-                    <TableHead
-                      scope="col"
-                      aria-sort={
-                        direction === "asc"
-                          ? "ascending"
-                          : direction === "desc"
-                            ? "descending"
-                            : undefined
-                      }
-                      className={columnClassName(header.column)}
-                      key={header.id}
-                    >
-                      <Button
-                        type="button"
-                        disabled={emptyList}
-                        size="sm"
-                        variant="ghost"
-                        className="-mx-2"
-                        onClick={header.column.getToggleSortingHandler()}
-                      >
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                        <Icon
-                          aria-hidden="true"
-                          className="size-3.5 text-muted-foreground"
-                        />
-                      </Button>
-                    </TableHead>
-                  );
-                })}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {rows.length === 0 && (
-              <TableRow className="hover:bg-transparent">
-                <TableCell
-                  colSpan={table.getVisibleLeafColumns().length}
-                  className="whitespace-normal"
-                >
-                  <div
-                    role="status"
-                    className="sticky left-4 flex w-[calc(100cqw-2rem)] flex-col items-center gap-1 px-3 py-12 text-center"
-                  >
-                    <div className="mb-2 rounded-xl bg-muted p-3 text-muted-foreground">
-                      <EmptyIcon aria-hidden="true" className="size-6" />
-                    </div>
-                    <p className="font-medium">
-                      {emptyList
-                        ? "No patients available."
-                        : "No matching patients"}
-                    </p>
-                    <p className="text-muted-foreground">
-                      {emptyList
-                        ? "Patients will appear here when records are available."
-                        : "Try a different name or reset the filters."}
-                    </p>
-                  </div>
-                </TableCell>
-              </TableRow>
-            )}
+      {mobile ? (
+        rows.length ? (
+          <ul aria-label="Patients" className="space-y-3">
             {rows.map((row) => (
-              <TableRow
-                key={row.id}
-                className="cursor-pointer focus-within:bg-muted"
-                onClick={(event) => {
-                  const trigger = event.currentTarget.querySelector("button");
-                  if (trigger) setSelection({ id: row.original.id, trigger });
-                }}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={columnClassName(cell.column)}
-                  >
-                    {cell.column.id === "familyName" ? (
-                      <button
-                        type="button"
-                        aria-haspopup="dialog"
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter") {
-                            event.preventDefault();
-                            if (!event.repeat) event.currentTarget.click();
-                          }
-                        }}
-                        className="min-h-6 max-w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                        aria-label={`View details for ${[row.original.givenName, row.original.familyName].filter(Boolean).join(" ") || "patient " + row.original.id}`}
-                      >
-                        {row.original.familyName || "—"}
-                      </button>
-                    ) : (
-                      flexRender(cell.column.columnDef.cell, cell.getContext())
-                    )}
-                  </TableCell>
-                ))}
-              </TableRow>
+              <li key={row.id}>
+                <PatientCard
+                  patient={row.original}
+                  onOpen={(trigger) =>
+                    setSelection({ id: row.original.id, trigger })
+                  }
+                />
+              </li>
             ))}
-          </TableBody>
-        </Table>
-      </div>
+          </ul>
+        ) : (
+          <div className="rounded-xl border bg-card">{emptyState}</div>
+        )
+      ) : (
+        <div className="@container overflow-hidden">
+          <Table
+            aria-label="Patients"
+            className="[&_td]:px-5 [&_td]:py-4 [&_th]:h-11 [&_th]:px-5"
+          >
+            <TableCaption className="sr-only">
+              Patient demographics and parameter alarms
+            </TableCaption>
+            <TableHeader className="bg-muted">
+              {table.getHeaderGroups().map((group) => (
+                <TableRow key={group.id}>
+                  {group.headers.map((header) => {
+                    const direction = header.column.getIsSorted();
+                    const Icon =
+                      direction === "asc"
+                        ? ArrowUp
+                        : direction === "desc"
+                          ? ArrowDown
+                          : ArrowUpDown;
+                    return (
+                      <TableHead
+                        scope="col"
+                        aria-sort={
+                          direction === "asc"
+                            ? "ascending"
+                            : direction === "desc"
+                              ? "descending"
+                              : undefined
+                        }
+                        className={columnClassName(header.column)}
+                        key={header.id}
+                      >
+                        <Button
+                          type="button"
+                          disabled={emptyList}
+                          size="sm"
+                          variant="ghost"
+                          className="-mx-2"
+                          onClick={header.column.getToggleSortingHandler()}
+                        >
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext(),
+                          )}
+                          <Icon
+                            aria-hidden="true"
+                            className="size-3.5 text-muted-foreground"
+                          />
+                        </Button>
+                      </TableHead>
+                    );
+                  })}
+                </TableRow>
+              ))}
+            </TableHeader>
+            <TableBody>
+              {rows.length === 0 && (
+                <TableRow className="hover:bg-transparent">
+                  <TableCell
+                    colSpan={table.getVisibleLeafColumns().length}
+                    className="whitespace-normal"
+                  >
+                    {emptyState}
+                  </TableCell>
+                </TableRow>
+              )}
+              {rows.map((row) => (
+                <TableRow
+                  key={row.id}
+                  className="cursor-pointer focus-within:bg-muted"
+                  onClick={(event) => {
+                    const trigger = event.currentTarget.querySelector("button");
+                    if (trigger) setSelection({ id: row.original.id, trigger });
+                  }}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={columnClassName(cell.column)}
+                    >
+                      {cell.column.id === "familyName" ? (
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter") {
+                              event.preventDefault();
+                              if (!event.repeat) event.currentTarget.click();
+                            }
+                          }}
+                          className="min-h-6 max-w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                          aria-label={`View details for ${patientName(row.original)}`}
+                        >
+                          {row.original.familyName || "—"}
+                        </button>
+                      ) : (
+                        flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )
+                      )}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
       {selection && selectedPatient && (
         <PatientDetailsDialog
           key={selection.id}
@@ -268,7 +329,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
       {rows.length > 0 && (
         <p
           role="status"
-          className="text-right text-sm text-muted-foreground tabular-nums"
+          className="pt-4 text-right text-sm text-muted-foreground tabular-nums md:border-t md:px-5 md:py-4"
         >
           {rows.length} of {patients.length}{" "}
           {patients.length === 1 ? "patient" : "patients"}

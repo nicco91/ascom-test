@@ -16,3 +16,15 @@ export function parameterCount(patient: Patient) {
 export function hasAlarm(patient: Patient) {
   return patient.parameters?.some((parameter) => parameter.alarm) ?? false;
 }
+
+export function formatSex(sex: Patient["sex"]) {
+  if (sex === "M") return "Male";
+  if (sex === "F") return "Female";
+  return sex || "—";
+}
+export function patientName(patient: Patient) {
+  return (
+    [patient.givenName, patient.familyName].filter(Boolean).join(" ").trim() ||
+    "Patient " + patient.id
+  );
+}

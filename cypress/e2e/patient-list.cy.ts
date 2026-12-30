@@ -1,6 +1,6 @@
 describe("Patient list", () => {
   it("keeps all columns accessible on narrow screens", () => {
-    cy.viewport(375, 667);
+    cy.viewport(768, 1024);
     cy.intercept("GET", "/api/patients", {
       body: [
         {
@@ -35,6 +35,16 @@ describe("Patient list", () => {
       .should("have.focus")
       .scrollTo("right");
     cy.contains("Alarm").should("be.visible");
+    cy.viewport(320, 480);
+    cy.get('table[aria-label="Patients"]').should("not.exist");
+    cy.contains("li", "Alex Vale")
+      .should("contain", "29 Feb 2000")
+      .and("contain", "2 parameters")
+      .and("contain", "Alarm");
+    cy.contains("li", "Lane").should("contain", "0 parameters");
+    cy.get("main").should((main) =>
+      expect(main.get(0).scrollWidth).to.equal(main.get(0).clientWidth),
+    );
   });
   it("retries a failed request and displays an empty list", () => {
     cy.intercept("GET", "/api/patients", { body: [] });

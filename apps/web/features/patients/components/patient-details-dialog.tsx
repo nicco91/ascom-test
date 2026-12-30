@@ -92,11 +92,14 @@ export function PatientDetailsDialog({
           requestAnimationFrame(() => {
             if (trigger.isConnected) trigger.focus();
             else
-              document
-                .querySelector<HTMLElement>(
+              (
+                document.querySelector<HTMLElement>(
                   '[role="group"][aria-label="Patients"]',
+                ) ??
+                document.querySelector<HTMLInputElement>(
+                  'input[name="patient-search"]',
                 )
-                ?.focus();
+              )?.focus();
           });
         }}
       >

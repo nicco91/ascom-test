@@ -37,7 +37,7 @@ describe("Patient details", () => {
       cy.get("main").should((main) =>
         expect(main.get(0).scrollWidth).to.equal(main.get(0).clientWidth),
       );
-      cy.contains("td", "Alex").click();
+      cy.contains(width < 768 ? "button" : "td", "Alex").click();
       cy.get('[role="dialog"] header, [data-slot="dialog-header"]')
         .contains("Alarm")
         .should("be.visible");

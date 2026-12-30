@@ -27,7 +27,7 @@ describe("Patient grid controls", () => {
     cy.visit("/");
   });
   it("combines filters, distinguishes no matches and clears both controls", () => {
-    cy.viewport(375, 667);
+    cy.viewport(768, 1024);
     cy.get("table").then((table) => {
       cy.contains('[role="status"]', "3 of 3 patients")
         .should((summary) => {
@@ -66,7 +66,7 @@ describe("Patient grid controls", () => {
       .and((message) => {
         const rect = message.get(0).getBoundingClientRect();
         expect(rect.left).to.be.greaterThan(0);
-        expect(rect.right).to.be.lessThan(375);
+        expect(rect.right).to.be.lessThan(768);
       });
     cy.contains("button", "Reset filters").click();
     cy.contains("button", "Reset filters")
@@ -76,6 +76,40 @@ describe("Patient grid controls", () => {
     cy.get('input[type="search"]').should("have.value", "");
     cy.get('[role="combobox"]').should("contain", "All statuses");
     cy.get("tbody tr").should("have.length", 3);
+  });
+  it("keeps search, alarm and sort when switching between cards and table", () => {
+    cy.viewport(375, 667);
+    cy.get('input[type="search"]').type("ale");
+    cy.get('button[aria-label="Filters and sorting"]').click();
+    cy.get('[aria-label="Filter by status"]').click();
+    cy.contains('[role="option"]', /^Alarm$/).click();
+    cy.get('[aria-label="Sort patients"]').click();
+    cy.contains('[role="option"]', "Parameters ↓").click();
+    cy.get('button[aria-label="Filters and sorting"]').click();
+    cy.get('ul[aria-label="Patients"] li')
+      .should("have.length", 1)
+      .and("contain", "Vale");
+    cy.viewport(1280, 720);
+    cy.contains("th", "Parameters").should(
+      "have.attr",
+      "aria-sort",
+      "descending",
+    );
+    cy.get('input[type="search"]').should("have.value", "ale");
+    cy.get("tbody tr").should("have.length", 1);
+    cy.viewport(375, 667);
+    cy.contains("button", "Remove filter").click();
+    cy.get('ul[aria-label="Patients"] li')
+      .should("have.length", 2)
+      .first()
+      .should("contain", "Vale");
+    cy.contains("button", "Clear sort").click();
+    cy.get("input[type=search]").type("zz");
+    cy.contains("No matching patients").should("be.visible");
+    cy.get('button[aria-label="Filters and sorting"]').click();
+    cy.contains("button", "Reset filters").click();
+    cy.get("input[type=search]").should("have.focus");
+    cy.get('ul[aria-label="Patients"] li').should("have.length", 3);
   });
   it("orders calendar dates, numeric counts and alarm state", () => {
     cy.contains("button", "Birth date").click();

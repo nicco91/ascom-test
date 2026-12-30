@@ -8,7 +8,7 @@ export const metadata = { title: "Patient management" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body className="min-h-dvh bg-muted/60">
         <QueryProvider>{children}</QueryProvider>
         <Toaster />
       </body>
