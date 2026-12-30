@@ -177,3 +177,22 @@ PatientGrid composes the toolbar, desktop PatientTable, mobile cards, empty stat
 The shared useMediaQuery hook subscribes to the active media query and uses a desktop server snapshot. Mark the hook as a client module because Next.js also resolves the public UI exports from server components.
 
 The selection hook registers the mounted action buttons by patient ID. After the dialog closes, resolve the current opener so a layout switch can replace the original button. Fall back to the desktop scroll area, search input or empty mobile results. Explicit refs require an optional containerRef on the shared shadcn Table but avoid global selectors tied to accessible labels or input names. Keep the existing table ref on the native table.
+
+## Automated import checks
+
+The local ESLint rule `workspace/import-boundaries` checks direct module references under apps and packages. It resolves relative paths from the importing file and `@/` from apps/web. A path must stay in its own project. For workspace names the rule reads exact export keys from the three library manifests, including the public UI stylesheet and utilities.
+
+| Importer             | Allowed workspace dependencies and responsibilities                                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| UI                   | Shared presentation and hooks. No other workspace packages.                                                                            |
+| Patient core         | Models, validation and use cases. No other workspace packages, Node built-ins, Ky, openapi-fetch, React or Next.js.                    |
+| Digistat adapter     | Core contracts and models. Keep React and Next.js out of transport and mapping.                                                        |
+| Web composition root | Assemble core operations and the Digistat repository using server configuration.                                                       |
+| Web browser modules  | Use UI and core. Access server data through REST. The patient feature selects validators and the shared HTTP module handles transport. |
+| Web configuration    | Read server settings without importing UI, app routes, components or features.                                                         |
+
+Browser checks cover web features, lib, components and files declaring `"use client"`. They reject direct imports of config, composition-root, app/api, security, proxy, Node built-ins, server-only, next/headers and next/server. Route Handlers can still import the composition root. Only the composition root can import the adapter.
+
+Name-only restrictions missed relative paths and required duplicate lists of public subpaths. A local rule handles normalized paths and existing manifest exports without an additional dependency graph tool. The trade-off is maintaining the library list and path conventions when introducing packages or aliases. Tests run ESLint against in-memory samples using real workspace paths and the active configuration.
+
+The rule inspects literal imports, re-exports, TypeScript import types, dynamic imports and direct require calls. It does not follow transitive dependencies, resolve symlinks, evaluate computed expressions or inspect CSS. Keep server-only runtime controls and production builds as separate checks.
