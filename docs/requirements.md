@@ -57,7 +57,7 @@ Apply origin validation before routing all API paths, including nested paths. Ac
 
 ## Patient list display
 
-Use regular weight for family names. Display M as Male and F as Female. Right-align birth dates and parameter counts including their headings. Label the alarm column “Status”. Show an em dash for missing demographics and preserve unfamiliar sex codes. Count absent, null and empty parameter arrays as zero. Show one red warning icon with “Alarm” per affected patient and “None” otherwise. Allow retry after a failed read. Below 48rem show patient cards with names, sex, birth date, parameter count and any active alarm. Keep horizontal scrolling inside tables.
+Use regular weight for family names. Display M as Male and F as Female. Right-align birth dates and parameter counts including their headings. Label the alarm column “Status”. Show an em dash for missing demographics and preserve unfamiliar sex codes. Count absent, null and empty parameter arrays as zero. Show one red warning icon with “Alarm” per affected patient and “None” otherwise. Allow retry after a failed read. Below 48rem show fully clickable, keyboard-accessible patient cards with names, sex, birth date, parameter count and any active alarm. Keep horizontal scrolling inside tables.
 
 ## Patient grid controls
 

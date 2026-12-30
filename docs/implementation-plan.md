@@ -289,3 +289,5 @@ Chrome checks covered Enter and Space, tab containment, radio navigation, filter
 Local lint, formatting, types, 119 Vitest tests, coverage (94.88% branches), Storybook and production builds and 25 Cypress tests passed. The focused Chrome run passed all 15 scenarios. No live writes were performed.
 
 PR #15 review, option B. Integrate desktop controls and results in one panel, switch to cards and compact filters on mobile, and split demographics from readings in wide dialogs. Check transitions between layouts, reading scroll containment and focus after discard with synthetic patient data.
+
+PR #15 follow-up. Adopt the shared shadcn Card for mobile patient results and cover the container in Storybook and component tests.

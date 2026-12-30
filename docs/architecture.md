@@ -147,3 +147,5 @@ Use shared tokens for stronger control boundaries, focus and muted text. A reduc
 Use one TanStack row model for both the desktop table and mobile cards. Subscribe to the 48rem media query with useSyncExternalStore so only one set of patient controls is mounted. A table snapshot during server rendering can briefly precede the mobile layout at hydration. Filters, sorting and selection live above the responsive views.
 
 Use a 56rem container query for the dialog because viewport width alone does not account for modal margins. Stack sections below that threshold and bound each scroll area independently to keep the footer accessible. Skip form refocusing on discard so nested dialogs do not compete for focus restoration.
+
+Use the root Card from the shadcn new-york-v4 registry (CLI 4.24.1) with the shared cn import and project exports. Omit unused subcomponents. A single native button fills the unpadded card, preserving keyboard activation and focus restoration without adding interactive roles to the container.
