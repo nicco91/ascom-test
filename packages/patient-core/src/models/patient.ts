@@ -21,3 +21,9 @@ export function validatePatients(input: unknown) {
   if (!result.success) throw new Error("Invalid patient list.");
   return result.data;
 }
+
+export function validatePatient(input: unknown): Patient {
+  const result = patient.safeParse(input);
+  if (!result.success) throw new Error("Invalid patient.");
+  return result.data;
+}
