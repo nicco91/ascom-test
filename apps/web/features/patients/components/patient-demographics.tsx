@@ -1,14 +1,14 @@
 import { useId } from "react";
 import { Controller } from "react-hook-form";
 import { Input, Label, RadioGroup, RadioGroupItem } from "@ascom/ui";
-import type { useDemographics } from "@/features/patients/hooks/use-demographics";
+import type { useDemographicsForm } from "@/features/patients/hooks/use-demographics-form";
 import { formatBirthDate } from "@/features/patients/lib/patient-display";
 
 export function PatientDemographics({
   form,
   birthDate,
 }: {
-  form: ReturnType<typeof useDemographics>;
+  form: ReturnType<typeof useDemographicsForm>;
   birthDate: string | undefined;
 }) {
   const id = useId();

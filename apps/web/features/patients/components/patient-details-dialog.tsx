@@ -25,7 +25,7 @@ import {
   DialogClose,
 } from "@ascom/ui";
 import { useUpdatePatient } from "@/features/patients/hooks/use-update-patient";
-import { useDemographics } from "@/features/patients/hooks/use-demographics";
+import { useDemographicsForm } from "@/features/patients/hooks/use-demographics-form";
 import { PatientDemographics } from "./patient-demographics";
 import { ParameterTable } from "./parameter-table";
 
@@ -41,7 +41,7 @@ export function PatientDetailsDialog({
   trigger,
 }: PatientDetailsProps) {
   const [original] = useState(patient);
-  const form = useDemographics(original);
+  const form = useDemographicsForm(original);
   const { isDirty, isValid, isSubmitting } = form.formState;
   const update = useUpdatePatient();
   const saving = useRef(false);

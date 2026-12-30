@@ -13,7 +13,7 @@ const DEMOGRAPHICS = z.object({
   sex: z.string(),
 });
 
-export function useDemographics(patient: Patient) {
+export function useDemographicsForm(patient: Patient) {
   return useForm({
     mode: "onChange",
     resolver: zodResolver(
