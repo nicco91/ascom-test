@@ -1,23 +1,11 @@
 import { hasAlarm } from "@/features/patients/lib/patient-display";
 import { AlarmIndicator } from "./alarm-indicator";
-import { type SubmitEvent, useRef, useState } from "react";
+import { DiscardChangesDialog } from "./discard-changes-dialog";
+import type { Patient } from "@ascom/patient-core";
+import { usePatientEdit } from "@/features/patients/hooks/use-patient-edit";
 import {
-  changedFields,
-  patientUpdate,
-  type Patient,
-} from "@ascom/patient-core";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogCancel,
-  AlertDialogAction,
   Button,
   Spinner,
-  toast,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -26,63 +14,41 @@ import {
   DialogFooter,
   DialogClose,
 } from "@ascom/ui";
-import { useUpdatePatient } from "@/features/patients/hooks/use-update-patient";
-import { useDemographicsForm } from "@/features/patients/hooks/use-demographics-form";
 import { PatientDemographics } from "./patient-demographics";
 import { ParameterTable } from "./parameter-table";
 
 type PatientDetailsProps = {
   patient: Patient;
+  unavailable?: boolean;
+  parameters?: Patient["parameters"];
   onClose: () => void;
   trigger: HTMLButtonElement;
 };
 
 export function PatientDetailsDialog({
   patient,
+  unavailable = false,
+  parameters = patient.parameters,
   onClose,
   trigger,
 }: PatientDetailsProps) {
-  const alarmActive = hasAlarm(patient);
-  const [original] = useState(patient);
-  const form = useDemographicsForm(original);
-  const { isDirty, isValid, isSubmitting } = form.formState;
-  const update = useUpdatePatient();
-  const saving = useRef(false);
-  async function submit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (saving.current || pending) return;
-    saving.current = true;
-    try {
-      await form.handleSubmit(async (draft) => {
-        const input = patientUpdate.safeParse({
-          id: original.id,
-          changes: changedFields(original, draft),
-        });
-        if (!input.success) return;
-        try {
-          await update.mutateAsync(input.data);
-        } catch {
-          // The mutation exposes the error until the next attempt.
-          return;
-        }
-        toast.success("Changes saved.");
-        onClose();
-      })();
-    } finally {
-      saving.current = false;
-    }
-  }
-  const pending = isSubmitting || update.isPending;
-  const discarding = useRef(false);
-  const [confirming, setConfirming] = useState(false);
+  const alarmActive = hasAlarm({ parameters });
+  const {
+    form,
+    canSave,
+    pending,
+    submit,
+    saveError,
+    confirming,
+    setConfirming,
+    requestClose,
+  } = usePatientEdit(patient, unavailable, onClose);
+
   return (
     <Dialog
       open
       onOpenChange={(open) => {
-        if (open || pending) return;
-        if (Object.keys(changedFields(original, form.getValues())).length)
-          setConfirming(true);
-        else onClose();
+        if (!open) requestClose();
       }}
     >
       <DialogContent
@@ -124,14 +90,14 @@ export function PatientDetailsDialog({
               </h3>
               <PatientDemographics form={form} birthDate={patient.birthDate} />
             </div>
-            <ParameterTable parameters={patient.parameters} />
+            <ParameterTable parameters={parameters} />
           </div>
-          {update.isError && (
+          {saveError && (
             <p
               role="alert"
               className="shrink-0 px-4 pb-2 text-sm text-destructive @4xl:px-7"
             >
-              Unable to save changes. Please try again.
+              {saveError}
             </p>
           )}
           <DialogFooter className="shrink-0 flex-row justify-end border-t bg-muted/40 px-4 py-4 @4xl:px-7 [@media(max-height:500px)]:py-2 [&>button]:flex-1 @sm:[&>button]:flex-initial">
@@ -140,7 +106,7 @@ export function PatientDetailsDialog({
                 Cancel
               </Button>
             </DialogClose>
-            <Button type="submit" disabled={!isDirty || !isValid || pending}>
+            <Button type="submit" disabled={!canSave}>
               {pending ? (
                 <>
                   <Spinner aria-hidden="true" />
@@ -152,33 +118,12 @@ export function PatientDetailsDialog({
             </Button>
           </DialogFooter>
         </form>
-        <AlertDialog open={confirming} onOpenChange={setConfirming}>
-          <AlertDialogContent
-            onCloseAutoFocus={(event) => {
-              event.preventDefault();
-              if (!discarding.current) form.setFocus("familyName");
-            }}
-          >
-            <AlertDialogHeader>
-              <AlertDialogTitle>Discard changes?</AlertDialogTitle>
-              <AlertDialogDescription>
-                Your changes to this patient will be lost.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Keep editing</AlertDialogCancel>
-              <AlertDialogAction
-                variant="destructive"
-                onClick={() => {
-                  discarding.current = true;
-                  onClose();
-                }}
-              >
-                Discard changes
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <DiscardChangesDialog
+          open={confirming}
+          onOpenChange={setConfirming}
+          onKeepEditing={() => form.setFocus("familyName")}
+          onDiscard={onClose}
+        />
       </DialogContent>
     </Dialog>
   );

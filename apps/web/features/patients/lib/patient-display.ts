@@ -13,7 +13,7 @@ export function parameterCount(patient: Patient) {
   return patient.parameters?.length ?? 0;
 }
 
-export function hasAlarm(patient: Patient) {
+export function hasAlarm(patient: Pick<Patient, "parameters">) {
   return patient.parameters?.some((parameter) => parameter.alarm) ?? false;
 }
 

@@ -312,3 +312,9 @@ Implemented the five approved tasks. Regression tests reproduced the loss of exi
 Local lint, formatting, type checks, 135 Vitest tests, coverage gates (86.85% branches), Storybook and production builds and 27 Cypress tests passed. No live writes were performed.
 
 PR #16 review approved Ky 2.3.0 for the shared browser transport. Replaced the patient client object with getPatients and updatePatient functions. Verified cancellation during reads, redirect policy, JSON serialization and disabled transport retries. Local lint, type checks, 136 Vitest tests, coverage gates (87.5% branches), both builds and 27 Cypress tests passed.
+
+### Patient editing lifecycle
+
+[PR #16](https://github.com/nicco91/ascom-test/pull/16) merged at `1e2209b` after approval of `147705d` and successful checks. Completed the six approved tasks covering session retention, missing patients, draft conversion, edit orchestration, discard confirmation and actionable failure feedback.
+
+Reproduced draft loss before the fix. Verified refresh and PATCH 404 scenarios with synthetic Cypress data. Local lint, formatting, type checks, 146 Vitest tests, coverage gates (87.34% branches), Storybook and production builds and 29 Cypress tests passed. No live writes were performed.

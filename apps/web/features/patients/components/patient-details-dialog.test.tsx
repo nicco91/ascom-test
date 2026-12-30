@@ -155,3 +155,62 @@ test.each([0, 1, 2])("shows a single summary for %i active alarms", (count) => {
   expect(screen.queryAllByText("Alarm")).toHaveLength(count + (count ? 1 : 0));
   expect(screen.getByRole("dialog", { name: "Patient details" })).toBeTruthy();
 });
+
+test("blocks button and form submission while the selected patient is unavailable", async () => {
+  const send = vi.fn();
+  vi.stubGlobal("fetch", send);
+  const props = {
+    patient: { id: 1 },
+    trigger: document.createElement("button"),
+    onClose: vi.fn(),
+  };
+  const view = render(<PatientDetailsDialog {...props} />, {
+    wrapper: QueryProvider,
+  });
+  fireEvent.change(screen.getByRole("textbox", { name: "Given name" }), {
+    target: { value: "Ari" },
+  });
+  const save = screen.getByRole("button", { name: "Save changes" });
+  await waitFor(() => expect(save.hasAttribute("disabled")).toBe(false));
+  view.rerender(<PatientDetailsDialog {...props} unavailable />);
+  expect(screen.getByRole("alert").textContent).toContain(
+    "no longer available",
+  );
+  expect(save.hasAttribute("disabled")).toBe(true);
+  const form = save.closest("form");
+  if (!form) throw new Error("Missing form");
+  fireEvent.submit(form);
+  view.rerender(<PatientDetailsDialog {...props} />);
+  expect(save.hasAttribute("disabled")).toBe(false);
+  expect(screen.getByDisplayValue("Ari")).toBeTruthy();
+  expect(send).not.toHaveBeenCalled();
+});
+
+test.each([
+  [400, "Check the edited fields"],
+  [403, "Save blocked"],
+  [503, "Check the server credentials"],
+  [502, "Verify the record"],
+  [404, "no longer available"],
+] as const)("retains edits and explains PATCH %i", async (status, message) => {
+  const send = vi.fn().mockResolvedValue(new Response("private", { status }));
+  vi.stubGlobal("fetch", send);
+  render(
+    <PatientDetailsDialog
+      patient={{ id: 1 }}
+      trigger={document.createElement("button")}
+      onClose={vi.fn()}
+    />,
+    { wrapper: QueryProvider },
+  );
+  fireEvent.change(screen.getByRole("textbox", { name: "Given name" }), {
+    target: { value: "Ari" },
+  });
+  const save = screen.getByRole("button", { name: "Save changes" });
+  await waitFor(() => expect(save.hasAttribute("disabled")).toBe(false));
+  fireEvent.click(save);
+  expect((await screen.findByRole("alert")).textContent).toContain(message);
+  expect(screen.getByDisplayValue("Ari")).toBeTruthy();
+  expect(save.hasAttribute("disabled")).toBe(status === 404);
+  expect(send).toHaveBeenCalledOnce();
+});

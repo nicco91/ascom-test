@@ -171,3 +171,39 @@ test("opens a patient once with Enter and ignores key repeats", () => {
   fireEvent.keyDown(button, { key: "Enter" });
   expect(screen.getByRole("dialog", { name: "Patient details" })).toBeTruthy();
 });
+
+test("keeps the original draft and latest readings across refreshes until explicit dismissal", () => {
+  stubRadioMeasurements();
+  const original = { id: 1, familyName: "Vale", givenName: "Alex" };
+  const view = render(<PatientTable patients={[original]} />, {
+    wrapper: QueryProvider,
+  });
+  fireEvent.click(
+    screen.getByRole("button", { name: "View details for Alex Vale" }),
+  );
+  fireEvent.change(screen.getByRole("textbox", { name: "Family name" }), {
+    target: { value: "Lane" },
+  });
+  view.rerender(
+    <PatientTable
+      patients={[
+        {
+          ...original,
+          givenName: "Remote",
+          parameters: [{ name: "Pulse", value: 72 }],
+        },
+      ]}
+    />,
+  );
+  expect(screen.getByDisplayValue("Alex")).toBeTruthy();
+  expect(screen.getByRole("cell", { name: "Pulse" })).toBeTruthy();
+  view.rerender(<PatientTable patients={[]} />);
+  expect(screen.getByDisplayValue("Lane")).toBeTruthy();
+  expect(screen.getByRole("alert").textContent).toContain(
+    "no longer available",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  fireEvent.click(screen.getByRole("button", { name: "Discard changes" }));
+  view.rerender(<PatientTable patients={[original]} />);
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
