@@ -1,5 +1,5 @@
-import { SearchX, Users } from "lucide-react";
 import { useMediaQuery } from "@ascom/ui";
+import { PatientEmptyState } from "./patient-empty-state";
 import { PatientTable } from "./patient-table";
 import { useState } from "react";
 import type { Patient } from "@ascom/patient-core";
@@ -28,27 +28,10 @@ export function PatientGrid({ patients }: { patients: Patient[] }) {
   );
   const { table, toolbar } = usePatientGrid(patients, columns, mobile);
   const emptyList = patients.length === 0;
-  const EmptyIcon = emptyList ? Users : SearchX;
+
   const rows = table.getRowModel().rows;
 
-  const emptyState = (
-    <div
-      role="status"
-      className="flex md:sticky md:left-4 md:w-[calc(100cqw-2rem)] flex-col items-center gap-1 px-3 py-12 text-center"
-    >
-      <div className="mb-2 rounded-xl bg-muted p-3 text-muted-foreground">
-        <EmptyIcon aria-hidden="true" className="size-6" />
-      </div>
-      <p className="font-medium">
-        {emptyList ? "No patients available." : "No matching patients"}
-      </p>
-      <p className="text-muted-foreground">
-        {emptyList
-          ? "Patients will appear here when records are available."
-          : "Try a different name or reset the filters."}
-      </p>
-    </div>
-  );
+  const emptyState = <PatientEmptyState emptyList={emptyList} />;
   return (
     <div className="md:overflow-hidden md:rounded-xl md:border md:bg-card md:shadow-xs">
       {!emptyList && <PatientToolbar {...toolbar} />}
