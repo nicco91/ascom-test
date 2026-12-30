@@ -115,3 +115,5 @@ Use TanStack row models for local filtering and sorting because GetList already 
 Keep the reset button after the status selector to prevent layout shifts. Disable it when inactive and return focus to search after reset so keyboard focus stays on an enabled control.
 
 Use a shared TableCell spanning all columns for empty results. Size its message against the table viewport and use sticky positioning to keep it readable during horizontal scrolling. This preserves table semantics without a separate overlay.
+
+The web app extends TanStack ColumnMeta with an optional className shared by headers and cells. This keeps alignment in each column definition and removes ID checks from rendering. The extension applies to all web tables.

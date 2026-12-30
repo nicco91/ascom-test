@@ -253,3 +253,5 @@ Local verification passed lint, formatting, type checks, 77 Vitest tests, covera
 PR #12 review moved the count below the grid and placed an always-visible reset action after the status selector. It is disabled without active filters.
 
 PR #12 review added distinct in-table messages for an empty dataset and no matching patients.
+
+PR #12 review moved date and count alignment into typed column metadata. The existing Cypress assertions cover both headers and cells.

@@ -16,6 +16,7 @@ import {
   type SortingState,
   type ColumnFiltersState,
   flexRender,
+  type Column,
   createTable,
   getCoreRowModel,
   getSortedRowModel,
@@ -30,10 +31,9 @@ import { matchesName } from "@/features/patients/lib/patient-filter";
 import { PatientToolbar } from "./patient-toolbar";
 import { AlarmIndicator } from "./alarm-indicator";
 
-function columnAlignment(id: string) {
-  return id === "birthDate" || id === "count"
-    ? "text-right tabular-nums"
-    : undefined;
+function columnClassName(column: Column<Patient>) {
+  const className = column.columnDef.meta?.className;
+  return typeof className === "function" ? className(column) : className;
 }
 
 const COLUMNS: ColumnDef<Patient>[] = [
@@ -56,6 +56,7 @@ const COLUMNS: ColumnDef<Patient>[] = [
   {
     header: "Birth date",
     id: "birthDate",
+    meta: { className: "text-right tabular-nums" },
     accessorFn: (patient) => patient.birthDate?.slice(0, 10),
     sortingFn: "basic",
     sortUndefined: "last",
@@ -64,6 +65,7 @@ const COLUMNS: ColumnDef<Patient>[] = [
   {
     header: "Parameters",
     id: "count",
+    meta: { className: "text-right tabular-nums" },
     sortingFn: "basic",
     accessorFn: parameterCount,
   },
@@ -148,7 +150,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                             ? "descending"
                             : undefined
                       }
-                      className={columnAlignment(header.column.id)}
+                      className={columnClassName(header.column)}
                       key={header.id}
                     >
                       <Button
@@ -207,7 +209,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={columnAlignment(cell.column.id)}
+                    className={columnClassName(cell.column)}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
