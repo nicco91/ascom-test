@@ -293,3 +293,5 @@ PR #15 review, option B. Integrate desktop controls and results in one panel, sw
 PR #15 follow-up. Adopt the shared shadcn Card for mobile patient results and cover the container in Storybook and component tests.
 
 PR #15 mobile sorting review. Separate sorting from filters, place direction beside the field and verify filter reset, default order and layout transitions.
+
+PR #15 desktop review. Move the details trigger to a non-sortable Actions column. Verify mouse and keyboard access, focus restoration, full-width empty states and exclusion from mobile sorting.

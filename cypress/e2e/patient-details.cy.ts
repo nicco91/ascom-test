@@ -71,7 +71,7 @@ describe("Patient details", () => {
     });
   }
   it("opens on Enter, traps Tab and moves between radio choices", () => {
-    cy.contains("button", "Vale").focus();
+    cy.get('button[aria-label="View details for Alex Vale"]').focus();
     cy.press(Cypress.Keyboard.Keys.ENTER);
     cy.focused().should("have.value", "Vale");
     cy.get('[role="dialog"] button[aria-checked="true"]').focus();
@@ -88,11 +88,11 @@ describe("Patient details", () => {
     cy.contains("button", "Parameters").click();
     cy.contains("button", "Status").focus();
     cy.press(Cypress.Keyboard.Keys.TAB);
-    cy.contains("button", "Lane").should("have.focus");
+    cy.get('button[aria-label="View details for Lane"]').should("have.focus");
     cy.press(Cypress.Keyboard.Keys.SPACE);
     cy.contains("No parameters available.").should("be.visible");
     cy.focused().should("have.value", "Lane").type("{esc}");
-    cy.contains("button", "Lane").should("have.focus");
+    cy.get('button[aria-label="View details for Lane"]').should("have.focus");
     cy.get('input[type="search"]').should("have.value", "lan");
     cy.contains("th", "Parameters").should(
       "have.attr",
@@ -101,7 +101,7 @@ describe("Patient details", () => {
     );
   });
   it("keeps edits on request and discards without saving", () => {
-    cy.contains("button", "Vale").click();
+    cy.get('button[aria-label="View details for Alex Vale"]').click();
     cy.get('[role="dialog"] input').first().clear().type("Stone");
     cy.contains("label", "Male")
       .find('[role="radio"]')
@@ -117,7 +117,9 @@ describe("Patient details", () => {
       .should("have.value", "Stone")
       .type("{esc}");
     cy.contains("button", "Discard changes").click();
-    cy.contains("button", "Vale").should("have.focus");
+    cy.get('button[aria-label="View details for Alex Vale"]').should(
+      "have.focus",
+    );
     cy.contains("td", "Male").should("be.visible");
   });
 });

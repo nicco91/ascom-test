@@ -20,7 +20,7 @@ describe("Patient editing", () => {
   });
   it("returns focus to the grid when the edited row leaves the filter", () => {
     cy.get('input[type="search"]').type("vale");
-    cy.contains("button", "Vale").click();
+    cy.get('button[aria-label="View details for Alex Vale"]').click();
     cy.get('[role="dialog"] input').first().clear().type("Stone");
     const updated = { ...ORIGINAL, familyName: "Stone" };
     cy.intercept("PATCH", "/api/patients/1", { body: updated });
@@ -35,7 +35,7 @@ describe("Patient editing", () => {
     );
     cy.get('input[type="search"]').type("alex");
     cy.contains("button", "Parameters").click();
-    cy.contains("button", "Vale").click();
+    cy.get('button[aria-label="View details for Alex Vale"]').click();
     cy.contains("button", "Save changes").should("be.disabled");
     cy.get('[role="dialog"] input').first().clear().type("  ");
     cy.contains("Enter a name.").should("be.visible");
@@ -74,7 +74,7 @@ describe("Patient editing", () => {
       { method: "PATCH", url: "/api/patients/1", times: 1 },
       { statusCode: 502 },
     ).as("failure");
-    cy.contains("button", "Vale").click();
+    cy.get('button[aria-label="View details for Alex Vale"]').click();
     cy.get('[role="dialog"] input').first().clear().type("Stone");
     cy.contains("button", "Save changes").click();
     cy.wait("@failure");

@@ -63,7 +63,7 @@ Use regular weight for family names. Display M as Male and F as Female. Right-al
 
 Combine case-insensitive name search across both names in either order with All statuses, Alarm or No alarm. Show the visible count and total or announce “No matching patients”. Keep controls during data refresh. Reset filters restores all patients while retaining sorting.
 
-Each column heading cycles through ascending, descending and original order. Sort one column at a time and expose its direction to assistive technology. Compare calendar dates, numeric counts and boolean alarm states. Keep the table unpaginated.
+Each data column heading cycles through ascending, descending and original order. Sort one column at a time and expose its direction to assistive technology. Compare calendar dates, numeric counts and boolean alarm states. Keep the table unpaginated.
 
 Right-align the result summary below the results. On mobile, keep search and sorting visible outside the collapsible status and reset panel. Offer each sort field once. Start ascending and place a direction toggle immediately after the selector. Default order restores the original sequence and disables the toggle. With controls expanded, show Reset filters with a reset icon after the status selector. Enable it only for nonblank searches or an active status filter. Return focus to search after reset.
 
@@ -71,7 +71,7 @@ In table view, show an empty dataset or no matches in a single cell spanning all
 
 ## Patient details
 
-Open the selected record by activating a card, row or its keyboard button. Focus the family name on entry and restore focus to the opener on close. Preserve grid controls. Show editable names and sex, a read-only calendar date and a parameter count. Show read-only parameter names, right-aligned values and text alarm states. Handle missing parameters and zero values.
+Open the selected record by activating a card, row or its named chevron button in a final unsortable Actions column with a visually hidden heading. Focus the family name on entry and restore focus to the opener on close. Preserve grid controls. Show editable names and sex, a read-only calendar date and a parameter count. Show read-only parameter names, right-aligned values and text alarm states. Handle missing parameters and zero values.
 
 Place demographics beside readings when the dialog content is at least 56rem wide and above them otherwise. Keep the dialog stationary for long lists. Scroll readings independently with sticky headings and keep cancellation accessible. Confirm dismissal of a changed draft, with Keep editing initially focused. Discarding sends no request.
 

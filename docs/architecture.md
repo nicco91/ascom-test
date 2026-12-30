@@ -120,7 +120,7 @@ The web app extends TanStack ColumnMeta with an optional className shared by hea
 
 ## Patient details
 
-A native button in the family name cell supports keyboard activation. The row handles clicks from this button and the other cells without covering their contents. This keeps table semantics and native keyboard activation without keyboard handlers on rows. Store the selected ID and opener for focus return. Resolve the record independently of sorting and filters.
+A shadcn icon button in a dedicated Actions display column supports keyboard activation. Keep the column definitions stable to preserve the opener across renders. Register button refs by patient ID so row activation does not depend on DOM queries. The row handles clicks from this button and the other cells without covering their contents. This keeps table semantics and native keyboard activation without keyboard handlers on rows. Store the selected ID and opener for focus return. Resolve the record independently of sorting and filters.
 
 Use React Hook Form with the Zod resolver for a local draft. Normalize missing values to empty controls only in the draft and preserve unfamiliar sex codes. Keep the source record intact.
 

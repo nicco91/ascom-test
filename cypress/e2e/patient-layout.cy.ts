@@ -18,8 +18,8 @@ it("checks long values at increased zoom", () => {
   cy.intercept("PATCH", "/api/**", { statusCode: 500 });
   cy.visit("/");
   cy.get("html").invoke("css", "zoom", "200%");
-  cy.contains("button", "Vale").should("be.visible");
-  cy.contains("button", "Vale").click();
+  cy.contains("td", "Vale").should("be.visible");
+  cy.contains("td", "Vale").click();
   cy.get("[role=dialog]").should("be.visible");
   cy.get("[role=dialog]").should((dialog) => {
     const node = dialog.get(0);

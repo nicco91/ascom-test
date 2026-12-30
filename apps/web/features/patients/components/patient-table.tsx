@@ -1,5 +1,12 @@
-import { ArrowDown, ArrowUp, ArrowUpDown, SearchX, Users } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import {
+  ChevronRight,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  SearchX,
+  Users,
+} from "lucide-react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
   Button,
@@ -42,10 +49,11 @@ function columnClassName(column: Column<Patient>) {
 
 const NAME_STYLE = "max-w-64 whitespace-normal wrap-anywhere";
 
-const COLUMNS: ColumnDef<Patient>[] = [
+const DATA_COLUMNS: ColumnDef<Patient>[] = [
   {
     header: "Family name",
     accessorKey: "familyName",
+    cell: ({ row }) => row.original.familyName || "—",
     meta: { className: NAME_STYLE },
     filterFn: (row, _id, value: string) => matchesName(row.original, value),
   },
@@ -105,6 +113,38 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
     selection && patients.find((patient) => patient.id === selection.id);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const triggers = useRef(new Map<number, HTMLButtonElement>());
+  const [columns] = useState<ColumnDef<Patient>[]>(() => [
+    ...DATA_COLUMNS,
+    {
+      id: "actions",
+      header: () => <span className="sr-only">Actions</span>,
+      enableSorting: false,
+      meta: { className: "w-px" },
+      cell: ({ row }) => (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="-my-2 -mx-2"
+          aria-haspopup="dialog"
+          aria-label={`View details for ${patientName(row.original)}`}
+          ref={(button) => {
+            if (button) triggers.current.set(row.original.id, button);
+            else triggers.current.delete(row.original.id);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              if (!event.repeat) event.currentTarget.click();
+            }
+          }}
+        >
+          <ChevronRight aria-hidden="true" />
+        </Button>
+      ),
+    },
+  ]);
   const table = createTable<Patient>({
     state: {},
     onStateChange: () => {},
@@ -115,7 +155,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
     sortDescFirst: false,
     defaultColumn: { sortingFn: "text" },
     autoResetPageIndex: false,
-    columns: COLUMNS,
+    columns,
     data: patients,
     getRowId: (patient) => String(patient.id),
     getCoreRowModel: getCoreRowModel(),
@@ -160,10 +200,13 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
               ? {
                   value: sort?.id ?? "original",
                   descending: sort?.desc ?? false,
-                  options: table.getAllLeafColumns().map((column) => ({
-                    value: column.id,
-                    label: String(column.columnDef.header),
-                  })),
+                  options: table
+                    .getAllLeafColumns()
+                    .filter((column) => column.getCanSort())
+                    .map((column) => ({
+                      value: column.id,
+                      label: String(column.columnDef.header),
+                    })),
                   onChange: (id, desc) =>
                     setSorting(id === "original" ? [] : [{ id, desc }]),
                 }
@@ -207,6 +250,10 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
               {table.getHeaderGroups().map((group) => (
                 <TableRow key={group.id}>
                   {group.headers.map((header) => {
+                    const label = flexRender(
+                      header.column.columnDef.header,
+                      header.getContext(),
+                    );
                     const direction = header.column.getIsSorted();
                     const Icon =
                       direction === "asc"
@@ -227,23 +274,24 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                         className={columnClassName(header.column)}
                         key={header.id}
                       >
-                        <Button
-                          type="button"
-                          disabled={emptyList}
-                          size="sm"
-                          variant="ghost"
-                          className="-mx-2"
-                          onClick={header.column.getToggleSortingHandler()}
-                        >
-                          {flexRender(
-                            header.column.columnDef.header,
-                            header.getContext(),
-                          )}
-                          <Icon
-                            aria-hidden="true"
-                            className="size-3.5 text-muted-foreground"
-                          />
-                        </Button>
+                        {header.column.getCanSort() ? (
+                          <Button
+                            type="button"
+                            disabled={emptyList}
+                            size="sm"
+                            variant="ghost"
+                            className="-mx-2"
+                            onClick={header.column.getToggleSortingHandler()}
+                          >
+                            {label}
+                            <Icon
+                              aria-hidden="true"
+                              className="size-3.5 text-muted-foreground"
+                            />
+                          </Button>
+                        ) : (
+                          label
+                        )}
                       </TableHead>
                     );
                   })}
@@ -265,8 +313,8 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                 <TableRow
                   key={row.id}
                   className="cursor-pointer focus-within:bg-muted"
-                  onClick={(event) => {
-                    const trigger = event.currentTarget.querySelector("button");
+                  onClick={() => {
+                    const trigger = triggers.current.get(row.original.id);
                     if (trigger) setSelection({ id: row.original.id, trigger });
                   }}
                 >
@@ -275,26 +323,9 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                       key={cell.id}
                       className={columnClassName(cell.column)}
                     >
-                      {cell.column.id === "familyName" ? (
-                        <button
-                          type="button"
-                          aria-haspopup="dialog"
-                          onKeyDown={(event) => {
-                            if (event.key === "Enter") {
-                              event.preventDefault();
-                              if (!event.repeat) event.currentTarget.click();
-                            }
-                          }}
-                          className="min-h-6 max-w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                          aria-label={`View details for ${patientName(row.original)}`}
-                        >
-                          {row.original.familyName || "—"}
-                        </button>
-                      ) : (
-                        flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext(),
-                        )
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
