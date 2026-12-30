@@ -91,3 +91,36 @@ test("requires a real valid change without forcing missing fields", async () => 
   fireEvent.change(field, { target: { value: "Vale" } });
   await waitFor(() => expect(save.hasAttribute("disabled")).toBe(true));
 });
+
+test("prevents duplicate submissions and retains the draft for a manual retry", async () => {
+  const onClose = vi.fn();
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(new Response(null, { status: 502 }))
+    .mockResolvedValueOnce(Response.json({ id: 1, givenName: "Ari" }));
+  vi.stubGlobal("fetch", send);
+  render(
+    <PatientDetailsDialog
+      patient={{ id: 1 }}
+      trigger={document.createElement("button")}
+      onClose={onClose}
+    />,
+    { wrapper: QueryProvider },
+  );
+  fireEvent.change(screen.getByRole("textbox", { name: "Given name" }), {
+    target: { value: "Ari" },
+  });
+  const save = screen.getByRole("button", { name: "Save changes" });
+  await waitFor(() => expect(save.hasAttribute("disabled")).toBe(false));
+  const form = save.closest("form");
+  if (!form) throw new Error("Missing form");
+  fireEvent.submit(form);
+  fireEvent.submit(form);
+  expect(await screen.findByRole("alert")).toBeTruthy();
+  expect(send).toHaveBeenCalledOnce();
+  expect(screen.getByDisplayValue("Ari")).toBeTruthy();
+  expect(onClose).not.toHaveBeenCalled();
+  fireEvent.click(save);
+  await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+  expect(send).toHaveBeenCalledTimes(2);
+});

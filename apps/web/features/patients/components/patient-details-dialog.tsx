@@ -15,6 +15,7 @@ import {
   AlertDialogAction,
   Button,
   Spinner,
+  toast,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -57,12 +58,12 @@ export function PatientDetailsDialog({
         if (!input.success) return;
         try {
           await update.mutateAsync(input.data);
-          onClose();
         } catch {
-          form.setError("root", {
-            message: "Unable to save changes. Please try again.",
-          });
+          // The mutation exposes the error until the next attempt.
+          return;
         }
+        toast.success("Changes saved.");
+        onClose();
       })();
     } finally {
       saving.current = false;
@@ -85,7 +86,15 @@ export function PatientDetailsDialog({
         className="flex max-h-[calc(100dvh-1rem)] max-w-[calc(100%-1rem)] flex-col gap-3 overflow-hidden p-4 sm:max-w-2xl sm:p-6 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3"
         onCloseAutoFocus={(event) => {
           event.preventDefault();
-          requestAnimationFrame(() => trigger.focus());
+          requestAnimationFrame(() => {
+            if (trigger.isConnected) trigger.focus();
+            else
+              document
+                .querySelector<HTMLElement>(
+                  '[role="group"][aria-label="Patients"]',
+                )
+                ?.focus();
+          });
         }}
       >
         <DialogHeader className="shrink-0 text-left">
@@ -102,9 +111,9 @@ export function PatientDetailsDialog({
             <PatientDemographics form={form} birthDate={patient.birthDate} />
           </div>
           <ParameterTable parameters={patient.parameters} />
-          {form.formState.errors.root && (
+          {update.isError && (
             <p role="alert" className="text-sm text-destructive">
-              {form.formState.errors.root.message}
+              Unable to save changes. Please try again.
             </p>
           )}
           <DialogFooter className="shrink-0 flex-row justify-end">

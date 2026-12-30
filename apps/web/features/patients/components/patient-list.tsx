@@ -20,7 +20,7 @@ export function PatientList() {
         ))}
       </div>
     );
-  if (query.isError)
+  if (query.isLoadingError)
     return (
       <Alert variant="destructive">
         <AlertTitle>Unable to load patients</AlertTitle>
@@ -32,5 +32,25 @@ export function PatientList() {
         </AlertDescription>
       </Alert>
     );
-  return <PatientTable patients={query.data} />;
+  return (
+    <>
+      {query.isRefetchError && (
+        <Alert variant="destructive">
+          <AlertTitle>Unable to refresh patients</AlertTitle>
+          <AlertDescription>
+            Showing the last available data.
+            <Button
+              type="button"
+              variant="outline"
+              disabled={query.isFetching}
+              onClick={() => void query.refetch()}
+            >
+              Retry refresh
+            </Button>
+          </AlertDescription>
+        </Alert>
+      )}
+      <PatientTable patients={query.data} />
+    </>
+  );
 }
