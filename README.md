@@ -15,7 +15,7 @@ Run these commands from the workspace root.
 - `pnpm test` runs Vitest once with jsdom and Node environments.
 - `pnpm build` writes the production bundle to `apps/web/.next`.
 
-The shell requires no credentials. For local patient reads copy `apps/web/.env.example` to `apps/web/.env.local`, set both Basic Auth values and restart Next.js. The browser requests `GET /api/patients` on 127.0.0.1. Missing credentials return 503. Keep the application local.
+The page shows a retry action when credentials are missing. For local patient reads copy `apps/web/.env.example` to `apps/web/.env.local`, set both Basic Auth values and restart Next.js. The browser requests `GET /api/patients` on 127.0.0.1. Missing credentials return 503. Keep the application local.
 
 Leave `APP_ORIGIN` unset for HTTP on 127.0.0.1 with the current port. To restrict requests to a specific origin, set it to the full origin including scheme and non-default port, e.g. `http://127.0.0.1:3000`. HTTPS requires a matching HTTPS server. This setting does not enable TLS or authenticate users.
 

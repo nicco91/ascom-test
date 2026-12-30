@@ -231,3 +231,13 @@ Local verification passed frozen installation, lint, formatting, types, 63 Vites
 Inject DigistatConfig at the composition root and move browser HTTP validation into a dedicated client. The adapter owns credential requirements and authentication. The application checks both environment values before creating the repository.
 
 The patients client now owns HTTP status handling, no-store requests and validation of BFF responses. The hook forwards cancellation and applies cache and retry policy.
+
+## Patient list breakdown approved
+
+PR #10 merged at `4836b35`. Add TanStack Table and Lucide to the web app, derive display values, build the alarm indicator, render the responsive table, integrate query states and verify the flows with Cypress. Leave controls and patient details for their own PRs.
+
+Implemented the patient table, date and parameter helpers, alarm indicator and query states. Synthetic Cypress cases cover mobile overflow, multiple alarms, empty parameters and recovery from a failed read.
+
+Local lint, formatting, type checks, 71 Vitest tests, coverage thresholds, Storybook and production builds and seven Cypress tests passed.
+
+PR #11 review updated family name weight, sex labels, date and count alignment and the Status column with an Alarm badge.

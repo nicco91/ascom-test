@@ -54,3 +54,7 @@ Reject malformed lists and missing or duplicate patient identities. Preserve nul
 GET /api/patients is the only supported browser operation. Return 503 for missing credentials and 502 for invalid or failed upstream responses. Never cache patient data in HTTP caches.
 
 Apply origin validation before routing all API paths, including nested paths. Accept same-origin patient reads on the configured HTTP or HTTPS origin. Reject invalid origin configuration, conflicting Host or Origin headers and foreign fetch metadata with 403 before contacting Digistat. Keep loopback HTTP as the local default.
+
+## Patient list display
+
+Use regular weight for family names. Display M as Male and F as Female. Right-align birth dates and parameter counts including their headings. Label the alarm column “Status”. Show an em dash for missing demographics and preserve unfamiliar sex codes. Count absent, null and empty parameter arrays as zero. Show one red warning icon with “Alarm” per affected patient and “None” otherwise. Allow retry after a failed read. On narrow screens keep horizontal scrolling inside the table.
