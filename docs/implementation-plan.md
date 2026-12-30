@@ -239,3 +239,5 @@ PR #10 merged at `4836b35`. Add TanStack Table and Lucide to the web app, derive
 Implemented the patient table, date and parameter helpers, alarm indicator and query states. Synthetic Cypress cases cover mobile overflow, multiple alarms, empty parameters and recovery from a failed read.
 
 Local lint, formatting, type checks, 71 Vitest tests, coverage thresholds, Storybook and production builds and seven Cypress tests passed.
+
+PR #11 review updated family name weight, sex labels, date and count alignment and the Status column with an Alarm badge.

@@ -5,7 +5,7 @@ export function AlarmIndicator({ active }: { active: boolean }) {
   return active ? (
     <Badge variant="destructive">
       <TriangleAlert aria-hidden="true" />
-      Active alarm
+      Alarm
     </Badge>
   ) : (
     <span className="text-muted-foreground">None</span>

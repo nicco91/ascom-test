@@ -107,3 +107,5 @@ The typed upstream client stays in @ascom/patient-infrastructure-digistat. The b
 Use TanStack Table v8 createTable with the initial state for each read-only render. The React hook triggers the compiler compatibility lint rule because it exposes mutable state. Rebuilding the instance costs work on render but keeps the table independent of previous results. Revisit controlled state when adding sorting and filters. Use patient IDs as row keys and keep count and alarm accessors numeric and boolean.
 
 Format the validated calendar prefix with Intl in UTC and en-GB. Converting the full timestamp to local time could shift a birth date. Keep the shared semantic table and its focusable scroll region to preserve column relationships on narrow screens.
+
+Keep sex labels and column alignment local to the patient table so raw sex codes remain available for editing and shared table defaults stay unchanged.

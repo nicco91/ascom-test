@@ -21,10 +21,25 @@ import {
 } from "@/features/patients/lib/patient-display";
 import { AlarmIndicator } from "./alarm-indicator";
 
+function columnAlignment(id: string) {
+  return id === "birthDate" || id === "count"
+    ? "text-right tabular-nums"
+    : undefined;
+}
+
 const COLUMNS: ColumnDef<Patient>[] = [
   { header: "Family name", accessorKey: "familyName" },
   { header: "Given name", accessorKey: "givenName" },
-  { header: "Sex", accessorKey: "sex" },
+  {
+    header: "Sex",
+    accessorKey: "sex",
+    cell: ({ row }) => {
+      const { sex } = row.original;
+      if (sex === "M") return "Male";
+      if (sex === "F") return "Female";
+      return sex ?? "—";
+    },
+  },
   {
     header: "Birth date",
     accessorKey: "birthDate",
@@ -32,7 +47,7 @@ const COLUMNS: ColumnDef<Patient>[] = [
   },
   { header: "Parameters", id: "count", accessorFn: parameterCount },
   {
-    header: "Alarm",
+    header: "Status",
     id: "alarm",
     accessorFn: hasAlarm,
     cell: ({ getValue }) => <AlarmIndicator active={getValue() === true} />,
@@ -63,7 +78,11 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
           {table.getHeaderGroups().map((group) => (
             <TableRow key={group.id}>
               {group.headers.map((header) => (
-                <TableHead scope="col" key={header.id}>
+                <TableHead
+                  scope="col"
+                  className={columnAlignment(header.column.id)}
+                  key={header.id}
+                >
                   {flexRender(
                     header.column.columnDef.header,
                     header.getContext(),
@@ -79,7 +98,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
               {row.getVisibleCells().map((cell) => (
                 <TableCell
                   key={cell.id}
-                  className="first:font-medium tabular-nums"
+                  className={columnAlignment(cell.column.id)}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </TableCell>

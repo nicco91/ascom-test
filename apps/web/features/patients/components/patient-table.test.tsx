@@ -15,6 +15,8 @@ test("associates demographics, counts and alarms with the correct patient", () =
           parameters: [{ alarm: false }, { alarm: true }],
         },
         { id: 2, parameters: null },
+        { id: 3, sex: "M" },
+        { id: 4, sex: "F" },
       ]}
     />,
   );
@@ -25,11 +27,13 @@ test("associates demographics, counts and alarms with the correct patient", () =
     "Sex",
     "Birth date",
     "Parameters",
-    "Alarm",
+    "Status",
   ]);
   expect(
-    table.getByRole("row", { name: "Vale Alex X 4 May 1999 2 Active alarm" }),
+    table.getByRole("row", { name: "Vale Alex X 4 May 1999 2 Alarm" }),
   ).toBeTruthy();
   expect(table.getByRole("row", { name: "— — — — 0 None" })).toBeTruthy();
+  for (const name of ["Male", "Female"])
+    expect(table.getByRole("cell", { name })).toBeTruthy();
   expect(screen.getByRole("group", { name: "Patients" }).tabIndex).toBe(0);
 });

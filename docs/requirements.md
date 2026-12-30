@@ -57,4 +57,4 @@ Apply origin validation before routing all API paths, including nested paths. Ac
 
 ## Patient list display
 
-Show an em dash for missing demographics and preserve unfamiliar sex codes. Count absent, null and empty parameter arrays as zero. Show one red warning icon with “Active alarm” per affected patient and “None” otherwise. Allow retry after a failed read. On narrow screens keep horizontal scrolling inside the table.
+Use regular weight for family names. Display M as Male and F as Female. Right-align birth dates and parameter counts including their headings. Label the alarm column “Status”. Show an em dash for missing demographics and preserve unfamiliar sex codes. Count absent, null and empty parameter arrays as zero. Show one red warning icon with “Alarm” per affected patient and “None” otherwise. Allow retry after a failed read. On narrow screens keep horizontal scrolling inside the table.
