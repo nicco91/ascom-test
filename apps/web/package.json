@@ -1,0 +1,38 @@
+{
+  "name": "@ascom/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "typecheck": "next typegen && tsc",
+    "start": "next start --hostname 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "@ascom/patient-core": "workspace:*",
+    "@ascom/patient-infrastructure-digistat": "workspace:*",
+    "@ascom/ui": "workspace:*",
+    "@hookform/resolvers": "^5.9.2",
+    "@tanstack/react-query": "^5.109.0",
+    "@tanstack/react-table": "^8.21.3",
+    "ky": "^2.3.0",
+    "lucide-react": "catalog:",
+    "next": "^16.5.3",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-hook-form": "^7.94.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "msw": "^2.15.0",
+    "postcss": "^8.5.35",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

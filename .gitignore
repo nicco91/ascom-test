@@ -3,3 +3,14 @@
 .env
 .env.*
 !.env.example
+
+node_modules/
+dist/
+coverage/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+.next/
+next-env.d.ts
+*.tsbuildinfo

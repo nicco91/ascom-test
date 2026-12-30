@@ -1,0 +1,25 @@
+{
+  "name": "@ascom/patient-infrastructure-digistat",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "browser": null,
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "generate:api": "openapi-typescript https://mobile.digistat.it/CandidateApi/swagger/v1/swagger.json -o src/generated/openapi.generated.ts"
+  },
+  "dependencies": {
+    "@ascom/patient-core": "workspace:*",
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
