@@ -47,21 +47,24 @@ test("accepts an empty collection", async () => {
   await waitFor(() => expect(result.current.data).toEqual([]));
 });
 test.each([
-  ["unexpected success status", HttpResponse.json([], { status: 201 })],
-  ["malformed payload", HttpResponse.json({})],
-  ["invalid JSON", new HttpResponse("{")],
-  ["network failure", HttpResponse.error()],
-] as const)("reports %s", async (_, response) => {
+  [
+    "unexpected success status",
+    HttpResponse.json([], { status: 201 }),
+    "unexpected-status",
+  ],
+  ["malformed payload", HttpResponse.json({}), "invalid-response"],
+  ["invalid JSON", new HttpResponse("{"), "invalid-response"],
+  ["network failure", HttpResponse.error(), "network"],
+] as const)("reports %s", async (_, response, code) => {
   const result = read(response);
   await waitFor(() => expect(result.current.isError).toBe(true));
+  expect(result.current.error).toMatchObject({ code });
   expect(result.current.data).toBeUndefined();
 });
 
 test("reports the HTTP status without exposing the response body", async () => {
   const result = read(new HttpResponse("private", { status: 503 }));
   await waitFor(() => expect(result.current.isError).toBe(true));
-  expect(result.current.error?.message).toBe(
-    "Unable to load patients (HTTP 503).",
-  );
+  expect(result.current.error?.message).toBe("configuration (HTTP 503)");
   expect(result.current.data).toBeUndefined();
 });

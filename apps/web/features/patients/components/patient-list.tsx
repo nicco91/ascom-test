@@ -6,7 +6,7 @@ import {
   AlertTitle,
   AlertDescription,
 } from "@ascom/ui";
-import { PatientConfigurationError } from "@/features/patients/api/patients-client";
+import { PatientApiError } from "@/features/patients/api/patients-client";
 import { usePatients } from "@/features/patients/hooks/use-patients";
 import { PatientTable } from "./patient-table";
 
@@ -47,7 +47,8 @@ export function PatientList() {
       <Alert variant="destructive">
         <AlertTitle>Unable to load patients</AlertTitle>
         <AlertDescription>
-          {query.error instanceof PatientConfigurationError
+          {query.error instanceof PatientApiError &&
+          query.error.code === "configuration"
             ? "Patient access is not configured. Set the server credentials and restart the app."
             : "Check your connection and try again."}
           <Button variant="outline" onClick={() => void query.refetch()}>

@@ -18,9 +18,7 @@ test("requests uncached same-origin data with the caller's cancellation signal",
 
 test("rejects malformed BFF records before they reach the query cache", async () => {
   vi.stubGlobal("fetch", async () => Response.json([{ id: "invalid" }]));
-  await expect(patientsClient.getAll()).rejects.toThrow(
-    "Invalid patient list.",
-  );
+  await expect(patientsClient.getAll()).rejects.toThrow("invalid-response");
 });
 
 test("prevents redirects on writes", async () => {
@@ -30,5 +28,16 @@ test("prevents redirects on writes", async () => {
   expect(request).toHaveBeenCalledWith(
     new URL("/api/patients/1", window.location.origin),
     expect.objectContaining({ redirect: "error", method: "PATCH" }),
+  );
+});
+
+test("preserves caller cancellation", async () => {
+  const controller = new AbortController();
+  controller.abort();
+  vi.stubGlobal("fetch", async () => {
+    throw controller.signal.reason;
+  });
+  await expect(patientsClient.getAll(controller.signal)).rejects.toBe(
+    controller.signal.reason,
   );
 });

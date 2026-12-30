@@ -57,3 +57,26 @@ test.each([
   expect(handler).toHaveBeenCalledOnce();
   expect(client.getQueryData(PATIENTS_KEY)).toEqual([{ id: 1 }, { id: 2 }]);
 });
+
+test.each([
+  [400, "invalid-request"],
+  [415, "invalid-request"],
+  [403, "forbidden"],
+  [404, "not-found"],
+  [502, "upstream"],
+  [503, "configuration"],
+  [500, "unexpected-status"],
+] as const)(
+  "classifies PATCH %i without exposing the body",
+  async (status, code) => {
+    server.use(http.patch(url, () => new HttpResponse("private", { status })));
+    const { save } = setup();
+    await act(async () => {
+      await expect(save(input)).rejects.toMatchObject({
+        code,
+        status,
+        message: `${code} (HTTP ${status})`,
+      });
+    });
+  },
+);
