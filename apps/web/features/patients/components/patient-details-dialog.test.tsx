@@ -185,3 +185,32 @@ test("blocks button and form submission while the selected patient is unavailabl
   expect(screen.getByDisplayValue("Ari")).toBeTruthy();
   expect(send).not.toHaveBeenCalled();
 });
+
+test.each([
+  [400, "Check the edited fields"],
+  [403, "Save blocked"],
+  [503, "Check the server credentials"],
+  [502, "Verify the record"],
+  [404, "no longer available"],
+] as const)("retains edits and explains PATCH %i", async (status, message) => {
+  const send = vi.fn().mockResolvedValue(new Response("private", { status }));
+  vi.stubGlobal("fetch", send);
+  render(
+    <PatientDetailsDialog
+      patient={{ id: 1 }}
+      trigger={document.createElement("button")}
+      onClose={vi.fn()}
+    />,
+    { wrapper: QueryProvider },
+  );
+  fireEvent.change(screen.getByRole("textbox", { name: "Given name" }), {
+    target: { value: "Ari" },
+  });
+  const save = screen.getByRole("button", { name: "Save changes" });
+  await waitFor(() => expect(save.hasAttribute("disabled")).toBe(false));
+  fireEvent.click(save);
+  expect((await screen.findByRole("alert")).textContent).toContain(message);
+  expect(screen.getByDisplayValue("Ari")).toBeTruthy();
+  expect(save.hasAttribute("disabled")).toBe(status === 404);
+  expect(send).toHaveBeenCalledOnce();
+});

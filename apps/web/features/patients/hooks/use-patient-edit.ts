@@ -9,6 +9,23 @@ import { toast } from "@ascom/ui";
 import { useUpdatePatient } from "./use-update-patient";
 import { useDemographicsForm } from "./use-demographics-form";
 
+function saveFailure(error: Error | null) {
+  if (!error) return null;
+  if (error instanceof HttpError) {
+    switch (error.code) {
+      case "invalid-request":
+        return "The server rejected these changes. Check the edited fields.";
+      case "forbidden":
+        return "Save blocked. Check that you opened the configured app address.";
+      case "service-unavailable":
+        return "Patient access is not configured. Check the server credentials.";
+      case "network":
+        return "Connection lost. Verify the record in another tab before retrying.";
+    }
+  }
+  return "Could not confirm the save. Verify the record in another tab before retrying.";
+}
+
 export function usePatientEdit(
   original: Patient,
   unavailable: boolean,
@@ -62,8 +79,9 @@ export function usePatientEdit(
     canSave,
     pending,
     submit,
-    missing,
-    saveError: update.error,
+    saveError: missing
+      ? "This patient is no longer available. Your draft cannot be saved."
+      : saveFailure(update.error),
     confirming,
     setConfirming,
     requestClose,

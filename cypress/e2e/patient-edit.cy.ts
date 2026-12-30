@@ -78,7 +78,7 @@ describe("Patient editing", () => {
     cy.get('[role="dialog"] input').first().clear().type("Stone");
     cy.contains("button", "Save changes").click();
     cy.wait("@failure");
-    cy.contains("Unable to save changes.").should("be.visible");
+    cy.contains("Could not confirm the save.").should("be.visible");
     cy.get('[role="dialog"] input').first().should("have.value", "Stone");
     cy.get("@retry.all").should("have.length", 0);
     cy.intercept("GET", "/api/patients", { statusCode: 502 });
@@ -92,5 +92,36 @@ describe("Patient editing", () => {
     cy.contains("button", "Retry refresh").click();
     cy.contains("Unable to refresh patients").should("not.exist");
     cy.get("@retry.all").should("have.length", 1);
+  });
+  it("keeps a draft but blocks writes when a refreshed list loses the patient", () => {
+    cy.get('button[aria-label="View details for Alex Vale"]').click();
+    cy.get('[role="dialog"] input').first().clear().type("Stone");
+    cy.intercept("GET", "/api/patients", { body: [] }).as("removed");
+    cy.document().trigger("visibilitychange");
+    cy.wait("@removed");
+    cy.contains("no longer available").should("be.visible");
+    cy.contains("button", "Save changes").should("be.disabled");
+    cy.get('[role="dialog"] input')
+      .first()
+      .should("have.value", "Stone")
+      .type("{enter}");
+    cy.contains("button", "Cancel").click();
+    cy.contains("button", "Discard changes").click();
+    cy.get('[role="dialog"]').should("not.exist");
+  });
+
+  it("prevents a second write after a missing patient response", () => {
+    cy.intercept("PATCH", "/api/patients/1", { statusCode: 404 }).as("missing");
+    cy.get('button[aria-label="View details for Alex Vale"]').click();
+    cy.get('[role="dialog"] input').first().clear().type("Stone");
+    cy.contains("button", "Save changes").click();
+    cy.wait("@missing");
+    cy.contains("no longer available").should("be.visible");
+    cy.contains("button", "Save changes").should("be.disabled");
+    cy.get('[role="dialog"] input')
+      .first()
+      .should("have.value", "Stone")
+      .type("{enter}");
+    cy.get("@missing.all").should("have.length", 1);
   });
 });

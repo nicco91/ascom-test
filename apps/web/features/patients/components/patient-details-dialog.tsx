@@ -38,7 +38,6 @@ export function PatientDetailsDialog({
     canSave,
     pending,
     submit,
-    missing,
     saveError,
     confirming,
     setConfirming,
@@ -93,14 +92,12 @@ export function PatientDetailsDialog({
             </div>
             <ParameterTable parameters={parameters} />
           </div>
-          {(missing || saveError) && (
+          {saveError && (
             <p
               role="alert"
               className="shrink-0 px-4 pb-2 text-sm text-destructive @4xl:px-7"
             >
-              {missing
-                ? "This patient is no longer available. Your draft cannot be saved."
-                : "Unable to save changes. Please try again."}
+              {saveError}
             </p>
           )}
           <DialogFooter className="shrink-0 flex-row justify-end border-t bg-muted/40 px-4 py-4 @4xl:px-7 [@media(max-height:500px)]:py-2 [&>button]:flex-1 @sm:[&>button]:flex-initial">
