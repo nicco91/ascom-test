@@ -49,7 +49,7 @@ export function PatientDetailsDialog({
         className="flex max-h-[calc(100dvh-1rem)] max-w-[calc(100%-1rem)] flex-col gap-3 overflow-hidden p-4 sm:max-w-2xl sm:p-6 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3"
         onCloseAutoFocus={(event) => {
           event.preventDefault();
-          trigger.focus();
+          requestAnimationFrame(() => trigger.focus());
         }}
       >
         <DialogHeader className="shrink-0 text-left">

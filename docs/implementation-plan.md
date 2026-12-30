@@ -259,3 +259,7 @@ PR #12 review moved date and count alignment into typed column metadata. The exi
 ## Patient details breakdown approved
 
 PR #12 merged at `cb44387`. Configure React Hook Form, Zod and @hookform/resolvers, render a separately scrollable parameter table, add demographics, compose the dialog, activate patient rows, confirm dirty dismissal and verify with Cypress. Keep writes for patient-edit.
+
+Implemented local demographics, scrollable readings, accessible row activation, focus restoration and confirmation before discarding edits. Synthetic browser checks cover 100 readings on desktop, narrow and landscape screens. No update endpoint is included.
+
+Local lint, formatting, types, 86 Vitest tests, coverage (94.47% branches), both builds and 14 Cypress tests passed. Cypress verified Tab and Space activation. Enter generated key events without a click in the test browser and remains unverified outside Cypress.

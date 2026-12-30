@@ -214,7 +214,11 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
             {rows.map((row) => (
               <TableRow
                 key={row.id}
-                className="relative cursor-pointer focus-within:bg-muted"
+                className="cursor-pointer focus-within:bg-muted"
+                onClick={(event) => {
+                  const trigger = event.currentTarget.querySelector("button");
+                  if (trigger) setSelection({ id: row.original.id, trigger });
+                }}
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
@@ -225,14 +229,8 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                       <button
                         type="button"
                         aria-haspopup="dialog"
-                        className="cursor-pointer text-left after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                        className="cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                         aria-label={`View details for ${[row.original.givenName, row.original.familyName].filter(Boolean).join(" ") || "patient " + row.original.id}`}
-                        onClick={(event) =>
-                          setSelection({
-                            id: row.original.id,
-                            trigger: event.currentTarget,
-                          })
-                        }
                       >
                         {row.original.familyName || "—"}
                       </button>

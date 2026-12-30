@@ -68,3 +68,9 @@ Each column heading cycles through ascending, descending and original order. Sor
 Right-align the result summary below the table. Always show Reset filters with a reset icon after the status selector. Enable it only for nonblank searches or an active status filter. Return focus to search after reset.
 
 Show an empty dataset or no matches in a single cell spanning all columns. Keep headers visible and hide the footer count in both cases. Keep filters available for no matches.
+
+## Patient details
+
+Open the selected record with a row click or its keyboard button. Focus the family name on entry and restore focus to the opener on close. Preserve grid controls. Show editable names and sex, a read-only calendar date and a parameter count. Show read-only parameter names, right-aligned values and text alarm states. Handle missing parameters and zero values.
+
+Keep the dialog stationary for long lists. Scroll readings independently with sticky headings and keep cancellation accessible. Confirm dismissal of a changed draft, with Keep editing initially focused. Discarding sends no request. Saving belongs to patient-edit.
