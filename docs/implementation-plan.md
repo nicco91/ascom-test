@@ -279,3 +279,7 @@ Local lint, formatting, type checks, 108 Vitest tests, coverage (95% branches), 
 Replace the local collection POST with PATCH on an individual patient, rename useDemographicsForm, unify the repository contract, separate core errors and verify the revised boundary. The upstream POST remains unchanged.
 
 Local verification passed lint, formatting, types, 114 Vitest tests, coverage (95.04% branches), Storybook and production builds and 17 Cypress tests. The production server rejected collection POST and malformed PATCH IDs.
+
+## Final UX review breakdown approved
+
+PR #14 merged at `aaa31e0`. Add the aggregate alarm, verify keyboard and focus, check responsive layouts, review accessibility, refine feedback states and run regression tests. Follow with the separate code review and delivery documentation features.

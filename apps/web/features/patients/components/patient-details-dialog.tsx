@@ -1,3 +1,5 @@
+import { hasAlarm } from "@/features/patients/lib/patient-display";
+import { AlarmIndicator } from "./alarm-indicator";
 import { type SubmitEvent, useRef, useState } from "react";
 import {
   changedFields,
@@ -98,7 +100,10 @@ export function PatientDetailsDialog({
         }}
       >
         <DialogHeader className="shrink-0 text-left">
-          <DialogTitle>Patient details</DialogTitle>
+          <div className="flex flex-wrap items-center gap-2 pr-7">
+            <DialogTitle>Patient details</DialogTitle>
+            {hasAlarm(patient) && <AlarmIndicator active />}
+          </div>
           <DialogDescription className="sr-only">
             Edit demographics and review read-only parameters.
           </DialogDescription>

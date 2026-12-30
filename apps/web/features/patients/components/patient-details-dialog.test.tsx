@@ -124,3 +124,19 @@ test("prevents duplicate submissions and retains the draft for a manual retry", 
   await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
   expect(send).toHaveBeenCalledTimes(2);
 });
+
+test.each([0, 1, 2])("shows a single summary for %i active alarms", (count) => {
+  const parameters = Array.from({ length: 3 }, (_, index) => ({
+    alarm: index < count,
+  }));
+  render(
+    <PatientDetailsDialog
+      patient={{ id: 1, parameters }}
+      trigger={document.createElement("button")}
+      onClose={vi.fn()}
+    />,
+    { wrapper: QueryProvider },
+  );
+  expect(screen.queryAllByText("Alarm")).toHaveLength(count + (count ? 1 : 0));
+  expect(screen.getByRole("dialog", { name: "Patient details" })).toBeTruthy();
+});
