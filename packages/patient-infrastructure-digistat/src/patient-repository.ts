@@ -1,7 +1,7 @@
 import {
   PatientReadError,
   PatientUpdateError,
-  type PatientUpdateRepository,
+  type PatientRepository,
 } from "@ascom/patient-core";
 import { createDigistatClient, type DigistatConfig } from "./client";
 import { mapPatients } from "./patient-mapper";
@@ -13,7 +13,7 @@ function requestSignal(signal?: AbortSignal) {
 
 export function createPatientRepository(
   config: DigistatConfig,
-): PatientUpdateRepository {
+): PatientRepository {
   const api = createDigistatClient(config);
   return {
     async getPatients(signal) {

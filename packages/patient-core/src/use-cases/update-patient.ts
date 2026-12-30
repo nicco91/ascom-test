@@ -1,7 +1,7 @@
-import type { PatientUpdateRepository } from "../repositories/patient-repository";
+import type { PatientRepository } from "../repositories/patient-repository";
 import { patientUpdate, type PatientUpdate } from "../models/patient-update";
 
-export function createUpdatePatient(repository: PatientUpdateRepository) {
+export function createUpdatePatient(repository: PatientRepository) {
   return async (input: PatientUpdate, signal?: AbortSignal) => {
     const { id, changes } = patientUpdate.parse(input);
     const patients = await repository.getPatients(signal);
