@@ -9,3 +9,13 @@ export class PatientReadError extends Error {
     super("Unable to read patients.");
   }
 }
+
+export interface PatientUpdateRepository extends PatientRepository {
+  updatePatient(patient: Patient, signal?: AbortSignal): Promise<void>;
+}
+
+export class PatientUpdateError extends Error {
+  constructor() {
+    super("Unable to update patient.");
+  }
+}

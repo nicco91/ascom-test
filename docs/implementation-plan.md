@@ -265,3 +265,7 @@ Implemented local demographics, scrollable readings, accessible row activation, 
 Local lint, formatting, types, 86 Vitest tests, coverage (94.47% branches), both builds and 14 Cypress tests passed. Cypress verified Tab and Space activation. Enter generated key events without a click in the test browser and remains unverified outside Cypress.
 
 PR #13 review replaced the sex selector with a shared radio group and added spacing between parameter values and status.
+
+## Patient edit breakdown approved
+
+PR #13 merged at `3a55e0a`. Implement domain validation and update, Digistat transport, local POST, client mutation, form submission, save feedback and refresh, then synthetic Cypress verification. Changed names must contain non-whitespace characters and changed sex must be M or F.
