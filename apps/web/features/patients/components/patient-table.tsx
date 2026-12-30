@@ -106,11 +106,12 @@ function isMobile() {
 export function PatientTable({ patients }: { patients: Patient[] }) {
   const mobile = useSyncExternalStore(subscribeLayout, isMobile, () => false);
   const [selection, setSelection] = useState<{
-    id: number;
+    patient: Patient;
     trigger: HTMLButtonElement;
   } | null>(null);
   const selectedPatient =
-    selection && patients.find((patient) => patient.id === selection.id);
+    selection &&
+    patients.find((patient) => patient.id === selection.patient.id);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const triggers = useRef(new Map<number, HTMLButtonElement>());
@@ -228,7 +229,7 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                 <PatientCard
                   patient={row.original}
                   onOpen={(trigger) =>
-                    setSelection({ id: row.original.id, trigger })
+                    setSelection({ patient: row.original, trigger })
                   }
                 />
               </li>
@@ -315,7 +316,8 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
                   className="cursor-pointer focus-within:bg-muted"
                   onClick={() => {
                     const trigger = triggers.current.get(row.original.id);
-                    if (trigger) setSelection({ id: row.original.id, trigger });
+                    if (trigger)
+                      setSelection({ patient: row.original, trigger });
                   }}
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -335,10 +337,11 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
           </Table>
         </div>
       )}
-      {selection && selectedPatient && (
+      {selection && (
         <PatientDetailsDialog
-          key={selection.id}
-          patient={selectedPatient}
+          key={selection.patient.id}
+          patient={selection.patient}
+          parameters={selectedPatient?.parameters ?? null}
           trigger={selection.trigger}
           onClose={() => setSelection(null)}
         />

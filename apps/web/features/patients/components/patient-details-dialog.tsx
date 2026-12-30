@@ -33,17 +33,19 @@ import { ParameterTable } from "./parameter-table";
 
 type PatientDetailsProps = {
   patient: Patient;
+  parameters?: Patient["parameters"];
   onClose: () => void;
   trigger: HTMLButtonElement;
 };
 
 export function PatientDetailsDialog({
   patient,
+  parameters = patient.parameters,
   onClose,
   trigger,
 }: PatientDetailsProps) {
-  const alarmActive = hasAlarm(patient);
-  const [original] = useState(patient);
+  const alarmActive = hasAlarm({ parameters });
+  const original = patient;
   const form = useDemographicsForm(original);
   const { isDirty, isValid, isSubmitting } = form.formState;
   const update = useUpdatePatient();
@@ -124,7 +126,7 @@ export function PatientDetailsDialog({
               </h3>
               <PatientDemographics form={form} birthDate={patient.birthDate} />
             </div>
-            <ParameterTable parameters={patient.parameters} />
+            <ParameterTable parameters={parameters} />
           </div>
           {update.isError && (
             <p
