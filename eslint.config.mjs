@@ -1,3 +1,4 @@
+import { importBoundaries } from "./tooling/import-boundaries.mjs";
 import next from "eslint-config-next/core-web-vitals";
 import js from "@eslint/js";
 import { defineConfig, globalIgnores } from "eslint/config";
@@ -40,36 +41,11 @@ export default defineConfig(
     rules: nextPlugin.configs["core-web-vitals"].rules,
   },
   {
-    files: ["packages/patient-core/src/**/*.ts"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            "@ascom/*",
-            "next",
-            "next/*",
-            "react",
-            "react/*",
-            "openapi-fetch",
-            "node:*",
-          ],
-        },
-      ],
+    files: ["{apps,packages}/*/**/*.{ts,tsx,js,jsx,mjs,cjs,mts,cts}"],
+    plugins: {
+      workspace: { rules: { "import-boundaries": importBoundaries } },
     },
-  },
-  {
-    files: [
-      "apps/web/proxy*.ts",
-      "apps/web/{app,features,lib,security,composition-root,config}/**/*.{ts,tsx}",
-    ],
-    ignores: ["apps/web/composition-root/**"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        "@ascom/patient-infrastructure-digistat",
-      ],
-    },
+    rules: { "workspace/import-boundaries": "error" },
   },
   prettier,
 );

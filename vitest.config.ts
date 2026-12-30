@@ -6,6 +6,7 @@ export default defineConfig({
     environment: "jsdom",
     include: [
       "apps/web/proxy.test.ts",
+      "tooling/**/*.test.ts",
       "apps/web/{app,features,lib,security,composition-root,config}/**/*.test.{ts,tsx}",
       "{apps,packages}/*/src/**/*.test.{ts,tsx}",
     ],
