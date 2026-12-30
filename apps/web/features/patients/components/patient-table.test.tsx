@@ -1,4 +1,10 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, test, expect } from "vitest";
 import { PatientTable } from "./patient-table";
 afterEach(cleanup);
@@ -45,4 +51,19 @@ test("uses fresh readings when the same patient is fetched again", () => {
   );
   expect(screen.getByRole("cell", { name: "Alarm" })).toBeTruthy();
   expect(screen.queryByRole("cell", { name: "None" })).toBeNull();
+});
+test("keeps the name filter across refresh and clears it", () => {
+  const patients = [
+    { id: 1, familyName: "Vale" },
+    { id: 2, givenName: "Ari" },
+  ];
+  const view = render(<PatientTable patients={patients} />);
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ari" } });
+  view.rerender(
+    <PatientTable patients={[...patients, { id: 3, givenName: "Marin" }]} />,
+  );
+  expect(screen.getByText("Marin")).toBeTruthy();
+  expect(screen.queryByText("Vale")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+  expect(screen.getByText("Vale")).toBeTruthy();
 });

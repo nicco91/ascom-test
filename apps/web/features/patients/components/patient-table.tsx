@@ -1,3 +1,4 @@
+import { PatientToolbar } from "./patient-toolbar";
 import { matchesName } from "@/features/patients/lib/patient-filter";
 import { useState } from "react";
 import type { Patient } from "@ascom/patient-core";
@@ -84,48 +85,60 @@ export function PatientTable({ patients }: { patients: Patient[] }) {
     ...options,
     state: { ...table.initialState, sorting, columnFilters },
   }));
+  const nameColumn = table.getColumn("familyName");
+  const alarmColumn = table.getColumn("alarm");
+  const alarm = alarmColumn?.getFilterValue();
   return (
-    <div className="overflow-hidden rounded-xl border">
-      <Table
-        aria-label="Patients"
-        className="[&_td]:px-4 [&_td]:py-3 [&_th]:px-4"
-      >
-        <TableCaption className="sr-only">
-          Patient demographics and parameter alarms
-        </TableCaption>
-        <TableHeader className="bg-muted">
-          {table.getHeaderGroups().map((group) => (
-            <TableRow key={group.id}>
-              {group.headers.map((header) => (
-                <TableHead
-                  scope="col"
-                  className={columnAlignment(header.column.id)}
-                  key={header.id}
-                >
-                  {flexRender(
-                    header.column.columnDef.header,
-                    header.getContext(),
-                  )}
-                </TableHead>
-              ))}
-            </TableRow>
-          ))}
-        </TableHeader>
-        <TableBody>
-          {table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id}>
-              {row.getVisibleCells().map((cell) => (
-                <TableCell
-                  key={cell.id}
-                  className={columnAlignment(cell.column.id)}
-                >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+    <div className="space-y-4">
+      <PatientToolbar
+        search={String(nameColumn?.getFilterValue() ?? "")}
+        alarm={typeof alarm === "boolean" ? alarm : undefined}
+        onSearch={(value) => nameColumn?.setFilterValue(value)}
+        onAlarm={(value) => alarmColumn?.setFilterValue(value)}
+        onClear={() => setColumnFilters([])}
+      />
+      <div className="overflow-hidden rounded-xl border">
+        <Table
+          aria-label="Patients"
+          className="[&_td]:px-4 [&_td]:py-3 [&_th]:px-4"
+        >
+          <TableCaption className="sr-only">
+            Patient demographics and parameter alarms
+          </TableCaption>
+          <TableHeader className="bg-muted">
+            {table.getHeaderGroups().map((group) => (
+              <TableRow key={group.id}>
+                {group.headers.map((header) => (
+                  <TableHead
+                    scope="col"
+                    className={columnAlignment(header.column.id)}
+                    key={header.id}
+                  >
+                    {flexRender(
+                      header.column.columnDef.header,
+                      header.getContext(),
+                    )}
+                  </TableHead>
+                ))}
+              </TableRow>
+            ))}
+          </TableHeader>
+          <TableBody>
+            {table.getRowModel().rows.map((row) => (
+              <TableRow key={row.id}>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    key={cell.id}
+                    className={columnAlignment(cell.column.id)}
+                  >
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   );
 }
