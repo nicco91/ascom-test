@@ -8,8 +8,12 @@ import {
 } from "@testing-library/react";
 import { afterEach, test, expect, vi } from "vitest";
 import { PatientTable } from "./patient-table";
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  // Let Radix finish deferred focus restoration before jsdom shuts down.
+  await new Promise<void>((resolve) =>
+    setTimeout(() => requestAnimationFrame(() => resolve()), 0),
+  );
   vi.unstubAllGlobals();
 });
 
@@ -39,11 +43,17 @@ test("associates demographics, counts and alarms with the correct patient", () =
     "Birth date",
     "Parameters",
     "Status",
+    "Actions",
   ]);
+  const row = within(
+    table.getByRole("row", { name: /^Vale Alex X 4 May 1999 2 Alarm/ }),
+  );
   expect(
-    table.getByRole("row", { name: "Vale Alex X 4 May 1999 2 Alarm" }),
-  ).toBeTruthy();
-  expect(table.getByRole("row", { name: "— — — — 0 None" })).toBeTruthy();
+    row
+      .getByRole("button", { name: "View details for Alex Vale" })
+      .closest("td"),
+  ).toBe(row.getAllByRole("cell").at(-1));
+  expect(table.getByRole("row", { name: /^— — — — 0 None/ })).toBeTruthy();
   for (const name of ["Male", "Female"])
     expect(table.getByRole("cell", { name })).toBeTruthy();
   expect(screen.getByRole("group", { name: "Patients" }).tabIndex).toBe(0);
@@ -72,7 +82,7 @@ test("keeps the name filter across refresh and clears it", () => {
   expect(screen.getByText("Vale")).toBeTruthy();
 });
 
-test("cycles ascending, descending and original order on all headers", () => {
+test("cycles ascending, descending and original order on data headers only", () => {
   render(
     <PatientTable
       patients={[
@@ -82,6 +92,10 @@ test("cycles ascending, descending and original order on all headers", () => {
     />,
   );
   for (const header of screen.getAllByRole("columnheader")) {
+    if (header.textContent === "Actions") {
+      expect(within(header).queryByRole("button")).toBeNull();
+      continue;
+    }
     const button = within(header).getByRole("button");
     for (const direction of ["ascending", "descending", null]) {
       fireEvent.click(button);
@@ -112,12 +126,12 @@ test("announces no matches and restores the sorted results on reset", () => {
     screen
       .getByRole("cell", { name: /No matching patients/ })
       .getAttribute("colspan"),
-  ).toBe("6");
+  ).toBe("7");
   fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
   expect(screen.getByRole("status").textContent).toBe("2 of 2 patients");
   expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
 });
-test("opens the sorted patient by identity and preserves the grid on cancel", async () => {
+function stubRadioMeasurements() {
   // Radix measures native form radios with ResizeObserver, missing in jsdom.
   vi.stubGlobal(
     "ResizeObserver",
@@ -127,6 +141,9 @@ test("opens the sorted patient by identity and preserves the grid on cancel", as
       disconnect() {}
     },
   );
+}
+test("opens the sorted patient by identity and preserves the grid on cancel", async () => {
+  stubRadioMeasurements();
   render(
     <PatientTable
       patients={[
@@ -142,4 +159,15 @@ test("opens the sorted patient by identity and preserves the grid on cancel", as
   fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.getAllByRole("cell")[0]?.textContent).toBe("Ari");
+});
+test("opens a patient once with Enter and ignores key repeats", () => {
+  stubRadioMeasurements();
+  render(<PatientTable patients={[{ id: 7, familyName: "Vale" }]} />, {
+    wrapper: QueryProvider,
+  });
+  const button = screen.getByRole("button", { name: "View details for Vale" });
+  fireEvent.keyDown(button, { key: "Enter", repeat: true });
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.keyDown(button, { key: "Enter" });
+  expect(screen.getByRole("dialog", { name: "Patient details" })).toBeTruthy();
 });

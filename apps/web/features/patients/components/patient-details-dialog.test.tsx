@@ -19,8 +19,12 @@ beforeEach(() => {
     },
   );
 });
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  // Let Radix finish deferred focus restoration before jsdom shuts down.
+  await new Promise<void>((resolve) =>
+    setTimeout(() => requestAnimationFrame(() => resolve()), 0),
+  );
   vi.unstubAllGlobals();
 });
 
@@ -37,6 +41,12 @@ test("opens on the first editable field and returns focus to the trigger", async
     { wrapper: QueryProvider },
   );
   const dialog = screen.getByRole("dialog", { name: "Patient details" });
+  const first = screen.getByRole("textbox", { name: "Family name" });
+  fireEvent.keyDown(first, { key: "Tab", shiftKey: true });
+  expect(document.activeElement).toBe(
+    screen.getByRole("button", { name: "Close" }),
+  );
+  fireEvent.keyDown(document.activeElement ?? dialog, { key: "Tab" });
   expect(document.activeElement).toBe(
     screen.getByRole("textbox", { name: "Family name" }),
   );
@@ -123,4 +133,25 @@ test("prevents duplicate submissions and retains the draft for a manual retry", 
   fireEvent.click(save);
   await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
   expect(send).toHaveBeenCalledTimes(2);
+});
+
+test.each([0, 1, 2])("shows a single summary for %i active alarms", (count) => {
+  const parameters = Array.from({ length: 3 }, (_, index) => ({
+    alarm: index < count,
+  }));
+  render(
+    <PatientDetailsDialog
+      patient={{ id: 1, parameters }}
+      trigger={document.createElement("button")}
+      onClose={vi.fn()}
+    />,
+    { wrapper: QueryProvider },
+  );
+  expect(
+    screen.getByRole("dialog", {
+      description: count ? /active alarm/ : /^Edit demographics/,
+    }),
+  ).toBeTruthy();
+  expect(screen.queryAllByText("Alarm")).toHaveLength(count + (count ? 1 : 0));
+  expect(screen.getByRole("dialog", { name: "Patient details" })).toBeTruthy();
 });

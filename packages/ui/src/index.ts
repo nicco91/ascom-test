@@ -16,3 +16,4 @@ export * from "./components/alert-dialog/alert-dialog";
 export * from "./components/sonner/sonner";
 export { toast } from "sonner";
 export * from "./components/radio-group/radio-group";
+export { Card } from "./components/card/card";

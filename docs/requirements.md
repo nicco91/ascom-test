@@ -5,7 +5,7 @@
 - Load all patients from `/Patient/GetList`. Show family name, given name, sex, readable birth date and parameter count. Show zero for an empty parameter list.
 - Display a red icon or label when at least one parameter has an active alarm. Include an accessible text equivalent. Show no alarm for an empty list or when all alarms are false.
 - Support filtering and sorting. Distinguish an empty dataset from a filter with no matches. Clearing filters restores all records.
-- Activating a row by pointer or keyboard opens a dialog with the same patient information and a read-only parameter table. Show parameter names, values and alarm status.
+- Activating a row or card by pointer or keyboard opens a dialog with the same patient information and a read-only parameter table. Show parameter names, values and alarm status.
 - Make family name, given name and sex editable immediately upon opening the dialog. Keep all other fields read-only. Save through `/Patient/Update` using the verified API contract. Preserve identity and all unedited data. Cancel sends no update.
 - Prevent duplicate submissions. On success, show the saved data in the list. On failure, retain edits and provide actionable feedback.
 
@@ -57,23 +57,23 @@ Apply origin validation before routing all API paths, including nested paths. Ac
 
 ## Patient list display
 
-Use regular weight for family names. Display M as Male and F as Female. Right-align birth dates and parameter counts including their headings. Label the alarm column “Status”. Show an em dash for missing demographics and preserve unfamiliar sex codes. Count absent, null and empty parameter arrays as zero. Show one red warning icon with “Alarm” per affected patient and “None” otherwise. Allow retry after a failed read. On narrow screens keep horizontal scrolling inside the table.
+Use regular weight for family names. Display M as Male and F as Female. Right-align birth dates and parameter counts including their headings. Label the alarm column “Status”. Show an em dash for missing demographics and preserve unfamiliar sex codes. Count absent, null and empty parameter arrays as zero. Show one red warning icon with “Alarm” per affected patient and “None” otherwise. Allow retry after a failed read. Below 48rem show fully clickable, keyboard-accessible patient cards with names, sex, birth date, parameter count and any active alarm. Keep horizontal scrolling inside tables.
 
 ## Patient grid controls
 
 Combine case-insensitive name search across both names in either order with All statuses, Alarm or No alarm. Show the visible count and total or announce “No matching patients”. Keep controls during data refresh. Reset filters restores all patients while retaining sorting.
 
-Each column heading cycles through ascending, descending and original order. Sort one column at a time and expose its direction to assistive technology. Compare calendar dates, numeric counts and boolean alarm states. Keep the table unpaginated.
+Each data column heading cycles through ascending, descending and original order. Sort one column at a time and expose its direction to assistive technology. Compare calendar dates, numeric counts and boolean alarm states. Keep the table unpaginated.
 
-Right-align the result summary below the table. Always show Reset filters with a reset icon after the status selector. Enable it only for nonblank searches or an active status filter. Return focus to search after reset.
+Right-align the result summary below the results. On mobile, keep search and sorting visible outside the collapsible status and reset panel. Offer each sort field once. Start ascending and place a direction toggle immediately after the selector. Default order restores the original sequence and disables the toggle. With controls expanded, show Reset filters with a reset icon after the status selector. Enable it only for nonblank searches or an active status filter. Return focus to search after reset.
 
-Show an empty dataset or no matches in a single cell spanning all columns. Keep headers visible and hide the footer count in both cases. Keep filters available for no matches.
+In table view, show an empty dataset or no matches in a single cell spanning all columns. Keep headers visible and hide the footer count in both cases. Keep filters available for no matches.
 
 ## Patient details
 
-Open the selected record with a row click or its keyboard button. Focus the family name on entry and restore focus to the opener on close. Preserve grid controls. Show editable names and sex, a read-only calendar date and a parameter count. Show read-only parameter names, right-aligned values and text alarm states. Handle missing parameters and zero values.
+Open the selected record by activating a card, row or its named chevron button in a final unsortable Actions column with a visually hidden heading. Focus the family name on entry and restore focus to the opener on close. Preserve grid controls. Show editable names and sex, a read-only calendar date and a parameter count. Show read-only parameter names, right-aligned values and text alarm states. Handle missing parameters and zero values.
 
-Keep the dialog stationary for long lists. Scroll readings independently with sticky headings and keep cancellation accessible. Confirm dismissal of a changed draft, with Keep editing initially focused. Discarding sends no request.
+Place demographics beside readings when the dialog content is at least 56rem wide and above them otherwise. Keep the dialog stationary for long lists. Scroll readings independently with sticky headings and keep cancellation accessible. Confirm dismissal of a changed draft, with Keep editing initially focused. Discarding sends no request.
 
 Show Male and Female as radio buttons. Preserve unknown codes until explicitly changed. Keep numeric values right-aligned with extra space before Status.
 
@@ -82,3 +82,7 @@ Show Male and Female as radio buttons. Preserve unknown codes until explicitly c
 Enable Save changes only for a valid modified draft. Changed names must contain at least one non-whitespace character. Changed sex must be M or F. Preserve untouched missing, null or unusual values. Display field errors inline. Lock submission and dismissal during a save. Allow a manual retry with the draft intact after failure.
 
 On success close the dialog, announce success, update the cached record and refresh while preserving grid controls. If refresh fails keep the last data visible and allow retrying the read alone.
+
+## Final UX review
+
+Display one aggregate Alarm badge next to the dialog title only when at least one reading is in alarm. Include the alert in the accessible description. Support Enter and Space on patient buttons and return focus to the grid when the edited record leaves the current filter. Keep long names readable, the dialog footer reachable at increased zoom and loading feedback consistent with the grid. Distinguish missing server configuration from other load errors.

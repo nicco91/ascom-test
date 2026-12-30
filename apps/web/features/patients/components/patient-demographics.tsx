@@ -15,17 +15,18 @@ export function PatientDemographics({
   const { errors, isSubmitting } = form.formState;
 
   return (
-    <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
+    <div className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-4 @4xl:grid-cols-1 @4xl:gap-5 [@media(max-height:500px)]:gap-y-2">
       {(["familyName", "givenName"] as const).map((key) => {
         const error = errors[key];
         const fieldId = id + key;
         return (
-          <div key={key} className="grid content-start gap-1.5">
+          <div key={key} className="grid content-start gap-2">
             <Label htmlFor={fieldId}>
               {key === "familyName" ? "Family name" : "Given name"}
             </Label>
             <Input
               id={fieldId}
+              className="h-10"
               autoComplete="off"
               readOnly={isSubmitting}
               aria-invalid={!!error}
@@ -44,7 +45,7 @@ export function PatientDemographics({
           </div>
         );
       })}
-      <div className="grid min-w-0 gap-1.5">
+      <div className="grid min-w-0 gap-2">
         <span id={id + "-sex"} className="text-sm font-medium">
           Sex
         </span>
@@ -79,9 +80,9 @@ export function PatientDemographics({
           )}
         />
       </div>
-      <div className="grid content-start gap-1.5 text-sm">
+      <div className="grid content-start gap-2 text-sm">
         <span className="font-medium">Birth date</span>
-        <span className="flex min-h-9 items-center tabular-nums">
+        <span className="flex min-h-9 items-center tabular-nums @4xl:min-h-6">
           {formatBirthDate(birthDate)}
         </span>
       </div>

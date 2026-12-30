@@ -120,7 +120,7 @@ The web app extends TanStack ColumnMeta with an optional className shared by hea
 
 ## Patient details
 
-A native button in the family name cell supports keyboard activation. The row handles clicks from this button and the other cells without covering their contents. This keeps table semantics and native keyboard activation without keyboard handlers on rows. Store the selected ID and opener for focus return. Resolve the record independently of sorting and filters.
+A shadcn icon button in a dedicated Actions display column supports keyboard activation. Keep the column definitions stable to preserve the opener across renders. Register button refs by patient ID so row activation does not depend on DOM queries. The row handles clicks from this button and the other cells without covering their contents. This keeps table semantics and native keyboard activation without keyboard handlers on rows. Store the selected ID and opener for focus return. Resolve the record independently of sorting and filters.
 
 Use React Hook Form with the Zod resolver for a local draft. Normalize missing values to empty controls only in the draft and preserve unfamiliar sex codes. Keep the source record intact.
 
@@ -135,3 +135,19 @@ Use the shadcn new-york-v4 radio-group registry component with the existing Radi
 Accept only upstream HTTP 200 and ignore the undocumented body. Return the merged record locally, then invalidate the list for authoritative data. Keep cached rows on refresh failure and offer a read-only retry. Never retry a write automatically because a timeout may follow a committed change.
 
 The core owns one PatientRepository contract and separate transport-independent error classes. The read use case uses Pick to require only getPatients. The update use case needs both operations. This keeps read-only consumers independent of writes without a second repository interface.
+
+## Final UX review
+
+Keep the native patient button and its Space behavior. Handle Enter once on keydown and prevent the default action to avoid a second click. Browser tests reproduced a missing click for Enter in Cypress. The dialog reuses the patient alarm predicate and renders the summary outside its title to retain a stable accessible name.
+
+Limit dialog height by both the containing viewport percentage and dynamic viewport units because CSS zoom can scale viewport lengths beyond the visible area. Allow the demographics area to shrink and scroll independently while reserving space for the readings and actions. Bound the parameter section and wrap long names instead of truncating patient information.
+
+Use shared tokens for stronger control boundaries, focus and muted text. A reduced-motion media rule covers shared data-slot components including portalled overlays without duplicating overrides in registry transitions. Keep patient searches out of the URL and browser autocomplete.
+
+Use one TanStack row model for both the desktop table and mobile cards. Subscribe to the 48rem media query with useSyncExternalStore so only one set of patient controls is mounted. A table snapshot during server rendering can briefly precede the mobile layout at hydration. Filters, sorting and selection live above the responsive views.
+
+Use a 56rem container query for the dialog because viewport width alone does not account for modal margins. Stack sections below that threshold and bound each scroll area independently to keep the footer accessible. Skip form refocusing on discard so nested dialogs do not compete for focus restoration.
+
+Use the root Card from the shadcn new-york-v4 registry (CLI 4.24.1) with the shared cn import and project exports. Omit unused subcomponents. A single native button fills the unpadded card, preserving keyboard activation and focus restoration without adding interactive roles to the container.
+
+Keep mobile sorting outside the search landmark. Map field and direction directly to the shared TanStack sorting state so a filter reset preserves order and switching layouts preserves direction.

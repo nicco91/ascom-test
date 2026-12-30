@@ -1,5 +1,11 @@
 import { validatePatients, type PatientUpdate } from "@ascom/patient-core";
 
+export class PatientConfigurationError extends Error {
+  constructor() {
+    super("Unable to load patients (HTTP 503).");
+  }
+}
+
 export const patientsClient = {
   async update(input: PatientUpdate) {
     const response = await fetch(
@@ -23,6 +29,7 @@ export const patientsClient = {
       new URL("/api/patients", window.location.origin),
       { signal, cache: "no-store" },
     );
+    if (response.status === 503) throw new PatientConfigurationError();
     if (!response.ok) {
       throw new Error(`Unable to load patients (HTTP ${response.status}).`);
     }

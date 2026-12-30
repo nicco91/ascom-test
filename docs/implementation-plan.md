@@ -279,3 +279,19 @@ Local lint, formatting, type checks, 108 Vitest tests, coverage (95% branches), 
 Replace the local collection POST with PATCH on an individual patient, rename useDemographicsForm, unify the repository contract, separate core errors and verify the revised boundary. The upstream POST remains unchanged.
 
 Local verification passed lint, formatting, types, 114 Vitest tests, coverage (95.04% branches), Storybook and production builds and 17 Cypress tests. The production server rejected collection POST and malformed PATCH IDs.
+
+## Final UX review breakdown approved
+
+PR #14 merged at `aaa31e0`. Add the aggregate alarm, verify keyboard and focus, check responsive layouts, review accessibility, refine feedback states and run regression tests. Follow with the separate code review and delivery documentation features.
+
+Chrome checks covered Enter and Space, tab containment, radio navigation, filtered focus restoration and independently scrolling readings. The responsive matrix includes 320×480, 375×667, 667×375, 768×1024, 1280×720 and 1920×1080. A separate CSS zoom regression covers 200% at 1280×720 with long names. This is not a native browser zoom or screen reader certification.
+
+Local lint, formatting, types, 119 Vitest tests, coverage (94.88% branches), Storybook and production builds and 25 Cypress tests passed. The focused Chrome run passed all 15 scenarios. No live writes were performed.
+
+PR #15 review, option B. Integrate desktop controls and results in one panel, switch to cards and compact filters on mobile, and split demographics from readings in wide dialogs. Check transitions between layouts, reading scroll containment and focus after discard with synthetic patient data.
+
+PR #15 follow-up. Adopt the shared shadcn Card for mobile patient results and cover the container in Storybook and component tests.
+
+PR #15 mobile sorting review. Separate sorting from filters, place direction beside the field and verify filter reset, default order and layout transitions.
+
+PR #15 desktop review. Move the details trigger to a non-sortable Actions column. Verify mouse and keyboard access, focus restoration, full-width empty states and exclusion from mobile sorting.
