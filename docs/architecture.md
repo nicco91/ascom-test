@@ -242,7 +242,7 @@ The display primitives use New York registry output from the shadcn CLI. Skeleto
 
 Use the official shadcn New York Neutral light theme as the baseline in both consumers. The global border rule maps uncolored borders to the border token. Otherwise Tailwind uses currentColor and makes table dividers as dark as text.
 
-Keep the shadcn Table semantic and independent of grid state. Its scroll container accepts keyboard focus with a visible inset outline so narrow tables remain usable across browsers. This adds a tab stop even when all columns fit. Pass aria-labelledby referencing the caption to name the group.
+Keep the shadcn Table semantic and independent of grid state. Its scroll container accepts keyboard focus with a visible inset outline so narrow tables remain usable across browsers. This adds a tab stop even when all columns fit. The container inherits the accessible name from the table via aria-label or aria-labelledby.
 
 Use shadcn New York registry primitives and keep validation in consumers. This requires explicit associations between controls and messages but avoids coupling the shared package to a form library. Use a solid, offset focus ring for text and select controls to maintain contrast on the Neutral theme.
 

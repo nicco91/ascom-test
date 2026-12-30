@@ -1,8 +1,81 @@
-# Implementation plan
+# Implementation plan and delivery status
 
-**Overall plan approved.** Repository bootstrap is complete. Confirm each task breakdown separately before coding. Each row represents a separate PR from `feature/<name>` to `develop`. Start only after approval of the overall plan and the current breakdown. Merge by merge commit after green checks and explicit user approval of the reviewed revision.
+## Delivery summary
 
-## Approved sequence
+The patient application and all four architecture review features are merged into `develop` at `bd95570`. The delivery documentation is a separate review. Publication to `main` requires a separate decision. Start with the [local setup](../README.md#getting-started), [acceptance matrix](requirements.md#traceability) or [architecture decisions](architecture.md#architecture-decisions).
+
+## Completed milestones
+
+Each row records a verified merge into `develop`. The initial Vite app was replaced by Next.js in PR #10. Vite still supports Storybook and Vitest.
+
+| PR                                                   | Delivered work                             | Merge                                                                                              |
+| ---------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| [#1](https://github.com/nicco91/ascom-test/pull/1)   | Optional agent configuration               | [`952acf7`](https://github.com/nicco91/ascom-test/commit/952acf73ad51a1db6fe196805019bf60069c987e) |
+| [#2](https://github.com/nicco91/ascom-test/pull/2)   | Project requirements and development plan  | [`84598e3`](https://github.com/nicco91/ascom-test/commit/84598e3a75891e1230de4b822b5854a4f6681c57) |
+| [#3](https://github.com/nicco91/ascom-test/pull/3)   | Workspace and TypeScript baseline          | [`06f10ca`](https://github.com/nicco91/ascom-test/commit/06f10ca285c126856eb18e3e8614406081aa1558) |
+| [#4](https://github.com/nicco91/ascom-test/pull/4)   | Local quality checks and CI                | [`f0cea97`](https://github.com/nicco91/ascom-test/commit/f0cea970f41ddd0c19ee4d6c0468b3fbb5580f05) |
+| [#5](https://github.com/nicco91/ascom-test/pull/5)   | UI theme and Storybook foundation          | [`953050a`](https://github.com/nicco91/ascom-test/commit/953050a97556389ea6895ad925aaafdd5ecf611d) |
+| [#6](https://github.com/nicco91/ascom-test/pull/6)   | Shared display primitives                  | [`1d0e335`](https://github.com/nicco91/ascom-test/commit/1d0e335af52351ce6de62e2e1b0231af42d1f953) |
+| [#7](https://github.com/nicco91/ascom-test/pull/7)   | Shared form controls                       | [`6204187`](https://github.com/nicco91/ascom-test/commit/620418771a090d069d6a54a0ab4c5c92c270b244) |
+| [#8](https://github.com/nicco91/ascom-test/pull/8)   | Dialogs, alerts and notifications          | [`affeeb6`](https://github.com/nicco91/ascom-test/commit/affeeb602e0e8eb32ebac6ea04250c45d138b934) |
+| [#9](https://github.com/nicco91/ascom-test/pull/9)   | Initial patient API integration            | [`2a1b11d`](https://github.com/nicco91/ascom-test/commit/2a1b11ddea5ee1a84728ff183fadf6e9e69322a5) |
+| [#10](https://github.com/nicco91/ascom-test/pull/10) | Next.js migration and server boundary      | [`4836b35`](https://github.com/nicco91/ascom-test/commit/4836b3502df61d9688abdc88a6fc7d19288ae683) |
+| [#11](https://github.com/nicco91/ascom-test/pull/11) | Patient list and alarms                    | [`3d30e8a`](https://github.com/nicco91/ascom-test/commit/3d30e8a18b334cefd3b842d6767e11ca8e6b7734) |
+| [#12](https://github.com/nicco91/ascom-test/pull/12) | Search, sorting and filters                | [`cb44387`](https://github.com/nicco91/ascom-test/commit/cb4438751a8906a847b2a8d44167e3cfb32e2aaa) |
+| [#13](https://github.com/nicco91/ascom-test/pull/13) | Patient details and draft editing          | [`3a55e0a`](https://github.com/nicco91/ascom-test/commit/3a55e0a9179bd3270e3b40d8a7b6afc7d2ada528) |
+| [#14](https://github.com/nicco91/ascom-test/pull/14) | Demographic updates and refresh            | [`aaa31e0`](https://github.com/nicco91/ascom-test/commit/aaa31e0daeea2e1f99a3f7a23615294f3bcfad83) |
+| [#15](https://github.com/nicco91/ascom-test/pull/15) | Responsive layout and accessibility review | [`67ddd54`](https://github.com/nicco91/ascom-test/commit/67ddd5407a57b4e63f99c29cba4dea8ad9f019b4) |
+| [#16](https://github.com/nicco91/ascom-test/pull/16) | Domain and HTTP consistency with Ky        | [`1e2209b`](https://github.com/nicco91/ascom-test/commit/1e2209b8c0bd410268ce9abcf128b436a5c817d9) |
+| [#17](https://github.com/nicco91/ascom-test/pull/17) | Editing lifecycle and draft preservation   | [`77c4012`](https://github.com/nicco91/ascom-test/commit/77c40129b1b68c3473515e902508352bbbc2990c) |
+| [#18](https://github.com/nicco91/ascom-test/pull/18) | Responsive grid and focus restoration      | [`27134b4`](https://github.com/nicco91/ascom-test/commit/27134b4a76bd67841ac341ef3426ffb9115339d8) |
+| [#19](https://github.com/nicco91/ascom-test/pull/19) | Automated architecture checks              | [`bd95570`](https://github.com/nicco91/ascom-test/commit/bd955705dfe4a3311955a71e8e27b56cf350c4ec) |
+
+## Verification results
+
+Local verification on macOS used Node.js 26.15.1 and pnpm 12.30.1. The application code is identical to `bd95570`. Documentation changes do not change the runtime. The [Linux job for PR #19](https://github.com/nicco91/ascom-test/actions/runs/52826642379) passed on `10d074a`. Each subsequent documentation PR has its own check run.
+
+| Area           | Result                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| Clean checkout | Cloned develop, installed with the frozen lockfile and built Next.js without credentials         |
+| Local servers  | Development and production returned 200 for the page and 503 for unconfigured patient access     |
+| Static checks  | ESLint, Prettier and workspace TypeScript checks passed                                          |
+| Vitest         | 197 tests passed across 52 files, including 46 import checks                                     |
+| V8 coverage    | Statements 95.95%, lines 96.46%, functions 93.20%, branches 89.22%                               |
+| Cypress        | 31 tests passed across seven production browser specs using synthetic data                       |
+| Storybook      | Development story index returned 200 and static build passed                                     |
+| API generation | Regenerating from the public Swagger document produced no tracked differences in the clean clone |
+
+The development server selected port 3001 and Storybook offered 6007 because the default ports were occupied. The production server and Cypress used 4173 in separate runs. Storybook 11 ignored the legacy `--no-open` flag. No shared patient records were written.
+
+## Architecture review
+
+1. **Domain and HTTP.** Preserve untouched values, check response identity and share Ky transport across feature operations.
+2. **Editing.** Keep drafts across refreshes and block writes to unavailable patients.
+3. **Grid.** Preserve filtering and sorting across layouts and return keyboard focus by patient ID.
+4. **Enforcement.** Check direct module boundaries with ESLint using both passing and failing examples.
+
+## Known limitations
+
+Simultaneous edits can conflict and a missing response can leave the outcome of a write uncertain. The checks use synthetic data. They do not certify live write behavior or formal WCAG conformance. See [technical limits](architecture.md#limits-and-possible-extensions).
+
+## Delivery checklist
+
+- [x] Verify clean installation, local configuration, both server modes and Storybook.
+- [x] Verify builds, automated checks and coverage thresholds.
+- [x] Record keyboard, focus and responsive evidence, including layout changes with the dialog open.
+- [x] Capture and review desktop and mobile previews with intercepted synthetic records.
+- [x] Check internal Markdown links and render the five Mermaid diagrams locally.
+- [x] Check tracked files and the delivery diff for credential material, real records and the excluded source document.
+- [x] Record remaining limitations and link the accepted milestones.
+
+## Implementation history
+
+The following archive preserves approvals, intermediate decisions and test counts from each stage. The current [requirements](requirements.md) and [architecture](architecture.md) supersede earlier implementation notes.
+
+<details>
+<summary>Original approved sequence and feature reviews</summary>
+
+### Approved sequence
 
 | Branch suffix         | Deliverable                                                                                                  | Acceptance evidence                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -21,7 +94,7 @@
 
 Add colocated component tests, UI stories and documentation alongside each change. Run the entire available suite on every PR, including new checks as they land. Record verification, PR links and merge status here. Keep live writes out of automated tests.
 
-## Workspace breakdown approved
+### Workspace breakdown approved
 
 1. **chore(workspace)** Pin Node and pnpm, define workspace globs, shared catalog and lockfile, and document prerequisites. Verify a frozen install.
 2. **chore(ui)** Add shared strict TypeScript configuration and the UI package with an explicit public entry point. Verify package resolution and type checking.
@@ -29,7 +102,7 @@ Add colocated component tests, UI stories and documentation alongside each chang
 
 Before installation, list any additional direct tooling dependencies for approval. Keep local agent tooling separate from the application PR. The initial CI and hook setup must not be reported as passing before it exists.
 
-## Interaction defaults
+### Interaction defaults
 
 - One case-insensitive search across given and family names, plus an alarm filter. Combine filters, preserve them on refresh and allow clearing both.
 - Sort all displayed fields, using the original date, numeric count and alarm boolean. Keep selection tied to patient ID.
@@ -38,11 +111,11 @@ Before installation, list any additional direct tooling dependencies for approva
 - Offer Male (M) and Female (F). Preserve null or unfamiliar codes when editing other fields.
 - Open the form directly without an Edit step. Keep parameters read-only. Confirm dismissal of unsaved changes.
 
-## Workspace verification
+### Workspace verification
 
 Verified a clean frozen install with Node.js 26.15.1 and pnpm 12.30.1, UI entry point resolution from the web app, strict type checking, one passing component test, browser startup on loopback and the production build. Merged in [PR #3](https://github.com/nicco91/ascom-test/pull/3) at `06f10ca`.
 
-## Quality checks breakdown approved
+### Quality checks breakdown approved
 
 1. Configure workspace ESLint and standalone Prettier.
 2. Check staged files and Conventional Commits through Husky.
@@ -58,7 +131,7 @@ The Cypress smoke test passed against the production preview without credentials
 
 The Workspace quality job targets PRs to develop and main. Register it as a required check after its first run. Verify protection before merging.
 
-## UI foundation breakdown approved
+### UI foundation breakdown approved
 
 Quality checks merged in PR #4 at `f0cea97`.
 
@@ -81,11 +154,11 @@ Replaced the handwritten Button with shadcn New York registry source. The showca
 
 Split Button examples into separate Sizes and Icons stories under Atoms/Button.
 
-## UI foundation completion and approved sequence revision
+### UI foundation completion and approved sequence revision
 
 [PR #5](https://github.com/nicco91/ascom-test/pull/5) merged into develop at `953050a`. Complete the three shared UI features before patient-api. Confirm component scope and any additional dependencies in each breakdown. Keep patient-specific composition, grid behavior and form validation in apps/web.
 
-## UI data display breakdown approved
+### UI data display breakdown approved
 
 Build reusable display components in packages/ui and document them with synthetic examples in apps/showcase. Each task includes public exports, colocated tests and stories.
 
@@ -96,7 +169,7 @@ Build reusable display components in packages/ui and document them with syntheti
 
 Run focused tests per component, inspect Storybook at desktop and mobile widths, then run all workspace checks and both builds before opening the PR.
 
-## UI data display verification
+### UI data display verification
 
 Added Table, Badge, Skeleton and Separator from the official shadcn registry. The approved radix-ui package supplies both Slot and Separator. Nine new stories cover the four components.
 
@@ -106,7 +179,7 @@ Applied the default shadcn Neutral light theme. Compared Table against the regis
 
 Showcase review renamed the populated table story to Default. Empty keeps its accessible caption visually hidden and Narrow demonstrates horizontal scrolling in a constrained container. Variants stories label each example with its variant name.
 
-## UI forms breakdown approved
+### UI forms breakdown approved
 
 [PR #6](https://github.com/nicco91/ascom-test/pull/6) merged at `1d0e335`. Deliver four independent shadcn components with colocated tests and showcase stories.
 
@@ -117,7 +190,7 @@ Showcase review renamed the populated table story to Default. Empty keeps its ac
 
 Added 15 stories across Atoms and Molecules. Verified label focus, keyboard selection, disabled option skipping and Escape focus restoration in the browser. At 320 px the horizontal field, grouped fields and invalid Input, Select and Field examples fit without page overflow. The keyboard unit test stubs only the missing jsdom scrollIntoView method.
 
-## UI feedback breakdown approved
+### UI feedback breakdown approved
 
 [PR #7](https://github.com/nicco91/ascom-test/pull/7) merged at `6204187`. Add official shadcn primitives with tests and stories in five commits.
 
@@ -129,7 +202,7 @@ Added 15 stories across Atoms and Molecules. Verified label focus, keyboard sele
 
 Verified focus cycling with Tab and Shift+Tab, Escape restoration, initial Cancel focus for destructive confirmation and a visible dismissible toast. The scrollable dialog fits a 320 × 480 viewport. Restarted the local showcase and matched all 44 stories to the static build, including 15 new feedback stories.
 
-## Patient API breakdown approved
+### Patient API breakdown approved
 
 [PR #8](https://github.com/nicco91/ascom-test/pull/8) merged at `affeeb6`.
 
@@ -157,7 +230,7 @@ Centralized proxy actions and verified that unlisted reads and writes never reac
 
 PR #9 Linux coverage reported a late React update after Sonner dismissal. The regression test now disables automatic dismissal, flushes scheduled work inside act and unmounts before restoring real timers.
 
-## Next.js migration breakdown approved
+### Next.js migration breakdown approved
 
 PR #9 merged at `2a1b11d`. Insert the migration before patient-list. Approved dependencies are next, @tailwindcss/postcss, postcss and eslint-config-next.
 
@@ -180,7 +253,7 @@ Run Cypress against next start on loopback. Check that the actual server rejects
 
 Verified credential-free development returns 503 for GET /api/patients. The browser assets excluded synthetic build credentials and the upstream host. Production Cypress passed all four cases.
 
-## PR #10 review breakdown approved
+### PR #10 review breakdown approved
 
 1. Move app, features and shared to the web root and align tooling.
 2. Extract independent patient models, validation and repository contract.
@@ -201,11 +274,11 @@ The Route Handler composes the repository and maps errors to private HTTP respon
 
 Both libraries passed independent type checks and ten focused tests. ESLint probes rejected framework imports in the domain and Digistat imports in browser features. The browser export was inaccessible and the static build excluded synthetic credentials. Frozen install, lint, formatting, types, 62 tests with 96.8% branch coverage, both builds and four Cypress checks passed.
 
-## PR #10 frontend simplification
+### PR #10 frontend simplification
 
 Move repository composition to shared/server and group client reads and hooks under features/patients/api and features/patients/hooks. Remove the intermediate view model. The query regression test verifies the entire domain record, including omitted, null and empty parameter lists.
 
-## PR #10 composition and proxy review approved
+### PR #10 composition and proxy review approved
 
 1. Rename the core and Digistat infrastructure packages and group models and contracts.
 2. Resolve web imports through the same alias in Next.js and Vitest.
@@ -226,13 +299,13 @@ The browser hook owns the same-origin fetch. Its MSW tests verify failures do no
 
 Local verification passed frozen installation, lint, formatting, types, 63 Vitest tests with 96.73% branch coverage, both builds and five Cypress checks. The development server returned 503 without credentials. Static assets contained neither the synthetic credentials nor the upstream hostname.
 
-## PR #10 configuration and client review
+### PR #10 configuration and client review
 
 Inject DigistatConfig at the composition root and move browser HTTP validation into a dedicated client. The adapter owns credential requirements and authentication. The application checks both environment values before creating the repository.
 
 The patients client now owns HTTP status handling, no-store requests and validation of BFF responses. The hook forwards cancellation and applies cache and retry policy.
 
-## Patient list breakdown approved
+### Patient list breakdown approved
 
 PR #10 merged at `4836b35`. Add TanStack Table and Lucide to the web app, derive display values, build the alarm indicator, render the responsive table, integrate query states and verify the flows with Cypress. Leave controls and patient details for their own PRs.
 
@@ -242,7 +315,7 @@ Local lint, formatting, type checks, 71 Vitest tests, coverage thresholds, Story
 
 PR #11 review updated family name weight, sex labels, date and count alignment and the Status column with an Alarm badge.
 
-## Patient grid controls breakdown approved
+### Patient grid controls breakdown approved
 
 PR #11 merged at `3d30e8a`. Control table state, implement name and alarm filters, build the toolbar, enable accessible sorting, display counts and no matches, then verify combined flows in Cypress.
 
@@ -256,7 +329,7 @@ PR #12 review added distinct in-table messages for an empty dataset and no match
 
 PR #12 review moved date and count alignment into typed column metadata. The existing Cypress assertions cover both headers and cells.
 
-## Patient details breakdown approved
+### Patient details breakdown approved
 
 PR #12 merged at `cb44387`. Configure React Hook Form, Zod and @hookform/resolvers, render a separately scrollable parameter table, add demographics, compose the dialog, activate patient rows, confirm dirty dismissal and verify with Cypress. Keep writes for patient-edit.
 
@@ -266,7 +339,7 @@ Local lint, formatting, types, 86 Vitest tests, coverage (94.47% branches), both
 
 PR #13 review replaced the sex selector with a shared radio group and added spacing between parameter values and status.
 
-## Patient edit breakdown approved
+### Patient edit breakdown approved
 
 PR #13 merged at `3a55e0a`. Implement domain validation and update, Digistat transport, local POST, client mutation, form submission, save feedback and refresh, then synthetic Cypress verification. Changed names must contain non-whitespace characters and changed sex must be M or F.
 
@@ -274,13 +347,13 @@ Rechecked public Swagger for the JSON Patient update and HTTP 200 response. Impl
 
 Local lint, formatting, type checks, 108 Vitest tests, coverage (95% branches), Storybook and production builds and 16 Cypress tests passed.
 
-## PR #14 review approved
+### PR #14 review approved
 
 Replace the local collection POST with PATCH on an individual patient, rename useDemographicsForm, unify the repository contract, separate core errors and verify the revised boundary. The upstream POST remains unchanged.
 
 Local verification passed lint, formatting, types, 114 Vitest tests, coverage (95.04% branches), Storybook and production builds and 17 Cypress tests. The production server rejected collection POST and malformed PATCH IDs.
 
-## Final UX review breakdown approved
+### Final UX review breakdown approved
 
 PR #14 merged at `aaa31e0`. Add the aggregate alarm, verify keyboard and focus, check responsive layouts, review accessibility, refine feedback states and run regression tests. Follow with the separate code review and delivery documentation features.
 
@@ -296,7 +369,7 @@ PR #15 mobile sorting review. Separate sorting from filters, place direction bes
 
 PR #15 desktop review. Move the details trigger to a non-sortable Actions column. Verify mouse and keyboard access, focus restoration, full-width empty states and exclusion from mobile sorting.
 
-## Architecture review approved
+### Architecture review approved
 
 PR #15 merged at `67ddd54`. Deliver four independent features in order, each with a separate review and merge into develop.
 
@@ -331,4 +404,10 @@ Local lint, formatting, type checks, 151 Vitest tests, coverage gates (89.22% br
 
 Local lint, formatting, type checks, 197 Vitest tests including 46 import checks, coverage gates (89.22% branches), Storybook and production builds and 31 Cypress tests passed. No live writes were performed.
 
-The four architecture review features now cover domain and HTTP consistency, draft preservation, responsive grid composition and automated import checks. The final feature awaits PR review. Upstream write concurrency and indirect dependency paths remain outside these guarantees.
+PR #19 merged at `bd95570` after approval of `10d074a` and successful checks.
+
+</details>
+
+### Delivery documentation
+
+The approved tasks cover requirement traceability, architecture diagrams, decision records, synthetic screenshots, reviewer setup, contributor guidance and final verification. The standalone delivery PR targets develop.
