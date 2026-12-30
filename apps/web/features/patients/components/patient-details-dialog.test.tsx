@@ -31,3 +31,24 @@ test("opens on the first editable field and returns focus to the trigger", async
   await waitFor(() => expect(document.activeElement).toBe(trigger));
   trigger.remove();
 });
+test("keeps the draft until discard is confirmed", async () => {
+  const onClose = vi.fn();
+  render(
+    <PatientDetailsDialog
+      patient={{ id: 1 }}
+      trigger={document.createElement("button")}
+      onClose={onClose}
+    />,
+  );
+  const name = screen.getByRole("textbox", { name: "Given name" });
+  fireEvent.change(name, { target: { value: "Ari" } });
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  const keep = screen.getByRole("button", { name: "Keep editing" });
+  expect(document.activeElement).toBe(keep);
+  fireEvent.click(keep);
+  expect(screen.getByDisplayValue("Ari")).toBeTruthy();
+  expect(onClose).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  fireEvent.click(screen.getByRole("button", { name: "Discard changes" }));
+  expect(onClose).toHaveBeenCalledOnce();
+});

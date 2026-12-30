@@ -1,5 +1,14 @@
+import { useState } from "react";
 import type { Patient } from "@ascom/patient-core";
 import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
   Button,
   Dialog,
   DialogContent,
@@ -25,11 +34,15 @@ export function PatientDetailsDialog({
   trigger,
 }: PatientDetailsProps) {
   const form = useDemographics(patient);
+  const { isDirty } = form.formState;
+  const [confirming, setConfirming] = useState(false);
   return (
     <Dialog
       open
       onOpenChange={(open) => {
-        if (!open) onClose();
+        if (open) return;
+        if (isDirty) setConfirming(true);
+        else onClose();
       }}
     >
       <DialogContent
@@ -57,6 +70,27 @@ export function PatientDetailsDialog({
             </Button>
           </DialogClose>
         </DialogFooter>
+        <AlertDialog open={confirming} onOpenChange={setConfirming}>
+          <AlertDialogContent
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              form.setFocus("familyName");
+            }}
+          >
+            <AlertDialogHeader>
+              <AlertDialogTitle>Discard changes?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Your changes to this patient will be lost.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Keep editing</AlertDialogCancel>
+              <AlertDialogAction variant="destructive" onClick={onClose}>
+                Discard changes
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </DialogContent>
     </Dialog>
   );
